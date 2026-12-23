@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily RE v13 — The Echo Chamber (XPC)</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#07080c;color:#e8eaf2;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:#5eead4}::selection{background:#f43f5e;color:#fff}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 22px;background:rgba(7,8,12,.94);border-bottom:2px solid #f43f5e;backdrop-filter:blur(8px)}
+.top a{text-decoration:none;font-weight:700}.badge{display:inline-block;padding:5px 10px;border:2px solid #facc15;color:#facc15;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.badge.hot{background:#f43f5e;border-color:#f43f5e;color:#fff}.badge.teal{border-color:#2dd4bf;color:#2dd4bf}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 70px}
+.dump{border:2px solid #f43f5e;background:linear-gradient(180deg,#1a0710,#0b0d14 55%);padding:28px;box-shadow:10px 10px 0 #f43f5e}
+.kicker{color:#fb7185;letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font:900 clamp(38px,7vw,76px)/.95 system-ui,sans-serif;letter-spacing:-.04em;margin:12px 0;text-transform:uppercase}
+h1 em{color:#facc15;font-style:normal}h2{font:900 30px/1.05 system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-transform:uppercase}
+h3{color:#5eead4;margin:22px 0 8px}.lede{font-size:19px;max-width:760px;color:#cbd5e1}
+.concept{margin:20px 0;padding:14px 16px;border-left:6px solid #facc15;background:#1c1603;color:#fef3c7}
+.frames{margin:24px 0 4px;border-top:1px dashed #475569}
+.frame{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:10px 4px;border-bottom:1px dashed #334155;align-items:baseline}
+.frame b{color:#f43f5e}.frame span{color:#94a3b8;font-size:13px}.frame a{color:#e8eaf2;text-decoration:none}.frame a:hover{color:#5eead4}
+.stage{margin-top:30px;border:2px solid #334155;background:#0b0d14;padding:26px;position:relative}
+.stage::before{content:attr(data-frame);position:absolute;top:-14px;left:18px;background:#f43f5e;color:#fff;font-weight:900;padding:3px 10px;font-size:12px;letter-spacing:.12em}
+.stage.locked{opacity:.42;filter:saturate(.3)}.stage.locked .body{display:none}
+.lockmsg{display:none;color:#facc15;font-weight:700}.stage.locked .lockmsg{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}.frame{grid-template-columns:42px 1fr}.frame span{display:none}}
+.card{border:1px solid #334155;padding:18px;background:#0f1220}.card h3{margin-top:0}
+pre{overflow:auto;background:#05060a;border:1px solid #26304a;border-left:5px solid #2dd4bf;padding:16px;font-size:13.5px;line-height:1.55;color:#dbeafe}
+code{color:#fde68a}ul,ol{padding-left:22px}li{margin:7px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input,textarea{width:100%;background:#05060a;color:#fff;border:1.5px solid #475569;padding:12px;font:inherit}input:focus,textarea:focus{outline:3px solid #facc15;border-color:#facc15}
+button{cursor:pointer;border:0;background:#facc15;color:#111;font:900 15px system-ui;padding:13px 20px;margin-top:18px;box-shadow:5px 5px 0 #f43f5e}button:hover{transform:translate(-1px,-1px)}button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #f43f5e}
+.result{margin-top:18px;padding:16px;border:2px dashed #475569;min-height:58px}.pass{border-color:#2dd4bf;color:#99f6e4}.fail{border-color:#f43f5e;color:#fecdd3}
+.bar{height:14px;background:#1e293b;margin-top:10px}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#facc15 0 12px,#f43f5e 12px 24px);transition:width .5s}
+.note{color:#94a3b8;font-size:14px}footer{margin-top:44px;border-top:2px solid #334155;padding-top:20px;color:#94a3b8;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+svg{display:block;max-width:100%}
+</style></head><body>
+<header class="top"><a href="../../">← Daily RE index</a><span><span class="badge">Variant v13</span> <span class="badge hot">Boss · Half-day</span> <span class="badge teal">Pass 80</span></span></header>
+<main class="wrap">
+<section class="dump">
+<div class="kicker">Process terminated — politely, and entirely on purpose</div>
+<h1>Signal 11:<br><em>The Echo</em><br>Chamber</h1>
+<p class="lede"><strong>Goal:</strong> identify, from a benign echo service and its client, how an XPC connection is created, how a message dictionary is built and read, and where the reply lands. Identification only — name the moving parts, prove each name twice.</p>
+<div class="concept"><strong>CONCEPT — UNVERIFIED.</strong> This exercise is a design concept. The target, service name, and dictionary keys have not been verified against a real binary. Treat every specific below as a hypothesis to check when a real sample is issued, not as a finding.</div>
+<svg width="100%" height="64" viewBox="0 0 900 64" role="img" aria-label="Client and service exchanging a message and a reply"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#facc15"/></marker></defs><rect x="10" y="12" width="170" height="40" fill="none" stroke="#2dd4bf" stroke-width="3"/><text x="34" y="38" fill="#e8eaf2" font-family="monospace" font-weight="bold">CLIENT</text><rect x="720" y="12" width="170" height="40" fill="none" stroke="#f43f5e" stroke-width="3"/><text x="742" y="38" fill="#e8eaf2" font-family="monospace" font-weight="bold">ECHO SERVICE</text><line x1="190" y1="24" x2="705" y2="24" stroke="#facc15" stroke-width="3" marker-end="url(#a)"/><text x="330" y="18" fill="#facc15" font-family="monospace" font-size="13">message dictionary →</text><line x1="705" y1="46" x2="190" y2="46" stroke="#2dd4bf" stroke-width="3" marker-end="url(#a)"/><text x="360" y="62" fill="#5eead4" font-family="monospace" font-size="13">← reply dictionary</text></svg>
+<nav class="frames" aria-label="Backtrace">
+<div class="frame"><b>#0</b><a href="#predict">predict_before_you_peek()</a><span>stage 1 · gate</span></div>
+<div class="frame"><b>#1</b><a href="#static">static_identification()</a><span>stage 2 · Binary Ninja / Ghidra / IDA</span></div>
+<div class="frame"><b>#2</b><a href="#dynamic">dynamic_lldb()</a><span>stage 3 · benign harness</span></div>
+<div class="frame"><b>#3</b><a href="#submit">submit_and_grade()</a><span>pass ≥ 80</span></div>
+</nav></section>
+
+<section class="stage" id="predict" data-frame="FRAME #0 · STAGE 1 OF 3">
+<h2>Predict</h2><p class="lockmsg">Locked.</p><div class="body">
+<p>Before opening any tool, write what an echo service <em>must</em> do. A wrong prediction you wrote down teaches more than a right answer you copied.</p>
+<div class="grid"><div class="card"><h3>Commit to paper</h3><ol>
+<li>Which object represents the connection, and who owns its lifetime?</li>
+<li>What type is the message? What key would you expect for the echoed text?</li>
+<li>Is the reply synchronous, a block, or a second message? How will you tell?</li>
+<li>What has to happen before the connection delivers anything at all?</li></ol></div>
+<div class="card"><h3>Your prediction</h3>
+<label for="pred">Three sentences, minimum. Name APIs if you dare.</label>
+<textarea id="pred" rows="6" placeholder="I expect the client to create… set… send… and read the reply by…"></textarea>
+<button id="unlock1" type="button">Lock prediction · unlock Static →</button>
+<p class="note" id="predmsg">Stage 2 stays sealed until a prediction exists. That is the whole point.</p></div></div>
+</div></section>
+
+<section class="stage locked" id="static" data-frame="FRAME #1 · STAGE 2 OF 3">
+<h2>Static</h2><p class="lockmsg">🔒 Sealed — finish Stage 1 (Predict) to unwind this frame.</p><div class="body">
+<p>In Binary Ninja, Ghidra, or IDA, work the import / symbol list first, then follow cross-references. You are mapping a conversation, not hunting a fault.</p>
+<div class="grid"><div class="card"><h3>Find &amp; annotate</h3><ul>
+<li>Connection creation: service-name string, flags argument, return value storage.</li>
+<li>Event handler registration and the call that starts delivery.</li>
+<li>Dictionary construction: creation, each key/value setter, value types.</li>
+<li>Send call: reply handler shape — block, callback, or none.</li>
+<li>Reply reads: getter per key, and what happens on a missing key.</li></ul></div>
+<div class="card"><h3>Candidate symbols to confirm or eliminate</h3>
+<pre>xpc_connection_create_mach_service
+xpc_connection_set_event_handler
+xpc_connection_resume
+xpc_dictionary_create
+xpc_dictionary_set_string
+xpc_dictionary_get_string
+xpc_connection_send_message
+xpc_connection_send_message_with_reply
+xpc_connection_send_message_with_reply_sync</pre>
+<p class="note">Presence in this list is not evidence. Each name earns its place only with an xref you can point at.</p></div></div>
+<label for="staticnote">Static evidence note — one xref or address per claim</label>
+<textarea id="staticnote" rows="4" placeholder="e.g. creation call at … , service-name string referenced from …"></textarea>
+<button id="unlock2" type="button">Record static evidence · unlock Dynamic →</button>
+<p class="note" id="staticmsg"></p>
+</div></section>
+
+<section class="stage locked" id="dynamic" data-frame="FRAME #2 · STAGE 3 OF 3">
+<h2>Dynamic — LLDB</h2><p class="lockmsg">🔒 Sealed — finish Stage 2 (Static) to unwind this frame.</p><div class="body">
+<p>Run only the supplied benign echo harness, with ordinary text you typed yourself. Watch values cross the boundary; change nothing about the message shape.</p>
+<h3>Benign harness (illustrative shape)</h3>
+<pre>// echo_client.c — concept harness, benign input only
+#include &lt;xpc/xpc.h&gt;
+#include &lt;stdio.h&gt;
+int main(void) {
+    // connection + dictionary are created by the sample under study;
+    // the harness supplies one ordinary string and prints the reply.
+    printf("echo reply received\n");
+    return 0;
+}</pre>
+<h3>Breakpoints &amp; inspection</h3>
+<pre>(lldb) breakpoint set --name xpc_connection_create_mach_service
+(lldb) breakpoint set --name xpc_dictionary_set_string
+(lldb) breakpoint set --name xpc_connection_send_message_with_reply
+(lldb) breakpoint set --name xpc_dictionary_get_string
+(lldb) run
+(lldb) register read
+(lldb) frame variable
+(lldb) bt
+(lldb) continue</pre>
+<div class="grid"><div class="card"><h3>Record at each hit</h3><ul><li>Argument registers: service name, dictionary, key, value.</li><li>Return register after creation and after each getter.</li><li>Which thread the reply handler runs on.</li><li>Order of hits vs. your Stage 1 prediction.</li></ul></div>
+<div class="card"><h3>Verdict discipline</h3><p>Label each claim <strong>TRANSCRIBED</strong> (read it), <strong>DERIVED</strong> (worked it out), or <strong>OBSERVED</strong> (saw the value live). Only OBSERVED settles an argument about behaviour.</p></div></div>
+</div></section>
+
+<section class="stage" id="submit" data-frame="FRAME #3 · SUBMIT">
+<h2>Submit</h2>
+<p><strong>Demo grading — labelled as demo.</strong> The grader below checks hashed expected identifiers in your browser; no plaintext answer key is embedded in this page. Because this is an unverified concept, treat the score as a rehearsal of the real submit flow, not a result. Pass mark: <strong>80 / 100</strong>. Boss rules: half a day, all three stages, evidence notes included.</p>
+<form id="grade">
+<label>1 · API that creates the Mach-service connection (20)</label><input name="q1" autocomplete="off" placeholder="xpc_…">
+<label>2 · API that puts the echoed string into the dictionary (20)</label><input name="q2" autocomplete="off" placeholder="xpc_dictionary_…">
+<label>3 · API that sends and registers a reply handler (20)</label><input name="q3" autocomplete="off" placeholder="xpc_connection_…">
+<label>4 · API that reads a string back out of a dictionary (20)</label><input name="q4" autocomplete="off" placeholder="xpc_dictionary_…">
+<label>5 · API that starts delivery on the connection (20)</label><input name="q5" autocomplete="off" placeholder="xpc_connection_…">
+<button type="submit">Grade my submission (demo)</button>
+<div class="result" id="result" aria-live="polite">No submission yet. The stack is patient.</div>
+<div class="bar"><i id="barfill"></i></div>
+</form></section>
+
+<footer><span>Daily RE · v13 · Boss · half-day · pass 80</span><span>Defensive identification only · benign samples · no trigger / PoC content</span><a href="../../">← All exercises</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('unlock1').onclick=()=>{const v=$('pred').value.trim();
+ if(v.length<40){$('predmsg').textContent='Too thin — give it at least a few real sentences ('+v.length+'/40 characters).';return;}
+ $('static').classList.remove('locked');$('predmsg').textContent='Prediction locked. Frame #1 unwound — Static is open.';
+ $('static').scrollIntoView({behavior:'smooth'});};
+$('unlock2').onclick=()=>{const v=$('staticnote').value.trim();
+ if(v.length<20){$('staticmsg').textContent='Add at least one concrete xref/address note first.';return;}
+ $('dynamic').classList.remove('locked');$('staticmsg').textContent='Evidence recorded. Frame #2 unwound — Dynamic is open.';
+ $('dynamic').scrollIntoView({behavior:'smooth'});};
+// Demo grading: SHA-256 hashes only — no plaintext answers in this file.
+const EXPECTED=[
+ ['49578f34af24d141911bad93bd9bf1d98a88ec29697149bfda9e6bace29223ea',20],
+ ['bac2c22fdcf98a85430c81923f62bfb42e8832f116146e766ead9f085c7ac4a4',20],
+ ['3841129bd950943e83f95c1cdf09cc6cf81d11aba846dbdded8e893fdb45e1d4',20],
+ ['1278d2fa9d008a87458b4bbc46913f0607df239930a71873fcae30f94c31fa9c',20],
+ ['652898b05fe2d2196fd9e2359afc8ab9bdbc056bf37ea97f74c8b23dc8a7ecfc',20]];
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+$('grade').onsubmit=async e=>{e.preventDefault();let score=0;const marks=[];
+ for(let i=0;i<5;i++){const v=e.target['q'+(i+1)].value.trim().toLowerCase().replace(/\s+/g,'');
+  const ok=v&&(await sha(v))===EXPECTED[i][0];if(ok)score+=EXPECTED[i][1];marks.push(ok?'✓':'✗');}
+ const r=$('result');$('barfill').style.width=score+'%';
+ r.className='result '+(score>=80?'pass':'fail');
+ r.innerHTML='<strong>Demo score: '+score+' / 100</strong> — '+(score>=80?'PASS (≥80). Stack fully unwound.':'below the Boss pass mark of 80. Revisit the frames marked ✗.')+'<br>Per question: '+marks.map((m,i)=>'Q'+(i+1)+' '+m).join(' · ');};
+</script></body></html>

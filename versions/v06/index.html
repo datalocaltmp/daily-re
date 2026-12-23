@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V06 — Creature Glyph · Daily RE Day 005 CGImageSource</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1116;color:#eef2f5;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#4cc9f0}.wrap{max-width:1040px;margin:auto;padding:0 20px 54px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid #26303c;font-family:ui-monospace,Menlo,monospace}
+.brand{letter-spacing:.2em;text-transform:uppercase;font-size:12px}.brand b{color:#f72585;font-size:15px}
+nav a{border:1px solid #3a4756;padding:7px 12px;text-decoration:none;color:#eef2f5;border-radius:999px}nav a:hover{background:#4cc9f0;color:#081018}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:36px 0 10px}
+.kicker{font-family:ui-monospace,Menlo,monospace;color:#80ed99;letter-spacing:.22em;text-transform:uppercase;font-size:11px}
+h1{font-size:clamp(36px,6vw,64px);line-height:.98;margin:12px 0}h1 em{color:#f72585;font-style:normal}h1 .b{color:#4cc9f0}
+.badge{display:inline-block;background:#7209b7;color:#fff;font:700 13px ui-monospace,Menlo,monospace;padding:6px 14px;border-radius:999px;letter-spacing:.08em}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.meta div{background:#151c26;border:1px solid #26303c;border-radius:14px;padding:16px}.meta small{display:block;color:#93a5b8;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px}.meta strong{font-size:21px}
+.predict{background:#1a1024;border:1px solid #7209b7;border-radius:18px;padding:22px 26px;margin:26px 0}
+h2{font-size:30px;margin:4px 0}h3{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffd166}
+section{margin:34px 0;background:#121922;border:1px solid #26303c;border-radius:20px;overflow:hidden}
+.sec-head{display:flex;gap:20px;align-items:center;padding:20px 24px;background:#16202e;border-bottom:1px solid #26303c}
+.sec-head svg{flex:none}.sec-body{padding:24px}
+ol.tasks li{margin:13px 0}code{font-family:ui-monospace,Menlo,monospace;color:#80ed99;background:#0a0f16;padding:1px 6px;border-radius:5px}
+pre{background:#080d14;border:1px solid #26303c;border-left:6px solid #f72585;border-radius:12px;padding:18px;overflow:auto;color:#d6f5e3;font:13px/1.65 ui-monospace,Menlo,monospace}pre code{background:none;padding:0;color:inherit}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:12px 12px 12px 58px;border-bottom:1px dashed #2b394a}.steps li:before{content:counter(s);position:absolute;left:8px;top:9px;width:36px;height:36px;border-radius:12px;background:#4cc9f0;color:#081018;display:grid;place-items:center;font:700 16px ui-monospace,Menlo,monospace;transform:rotate(-4deg)}
+.board{width:100%;border-collapse:collapse;font-family:ui-monospace,Menlo,monospace;font-size:14px}.board th,.board td{padding:11px 12px;border-bottom:1px solid #26303c;text-align:left}.board th{color:#93a5b8;text-transform:uppercase;letter-spacing:.14em;font-size:11px}.board tr.you td{background:#241233;color:#ffd6f2}.rank{font-weight:700}.r1{color:#ffd166}.r2{color:#e0e6ec}.r3{color:#f4a261}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93a5b8}
+input,textarea{width:100%;margin-top:7px;background:#0a0f16;border:1px solid #3a4756;border-radius:10px;color:#fff;padding:12px;font:15px ui-monospace,Menlo,monospace}input:focus,textarea:focus{outline:2px solid #f72585}
+button{background:#f72585;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:700 15px ui-monospace,Menlo,monospace;cursor:pointer}button:hover{background:#4cc9f0;color:#081018}
+#result{display:none;margin-top:16px;padding:16px;border:1px solid #80ed99;border-radius:12px;color:#d9ffe2}
+footer{margin-top:40px;border-top:1px solid #26303c;padding-top:18px;color:#93a5b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><b>Daily RE</b> &nbsp; Creature-Glyph Edition</div><nav><a href="../../">← Gallery</a> <a href="#submit">Submit ↓</a></nav></header>
+
+<div class="hero"><div>
+<div class="kicker">Variant 06 · Day 005 · verified</div>
+<h1>ImageIO<br><em>CGImage</em><span class="b">Source</span></h1>
+<p><span class="badge">STANDARD · 60 MIN</span></p>
+<p><strong>Goal:</strong> Interrogate a PNG through <code>CGImageSource</code> — count, type, and dimensions — <em>before</em> any pixel decode. Learn what the container will confess from its header alone, and where that confession stops.</p>
+</div><div aria-hidden="true">
+<!-- original clean weird-creature: one-eyed keyhole beast -->
+<svg viewBox="0 0 320 260" width="100%">
+<path d="M70 210c-26-70 6-150 90-150s116 80 90 150c-14 18-44 8-58 24-12 14-44 14-56 0-14-16-52-6-66-24z" fill="#16202e" stroke="#4cc9f0" stroke-width="6"/>
+<circle cx="160" cy="118" r="46" fill="#0e1116" stroke="#f72585" stroke-width="7"/><circle cx="160" cy="118" r="18" fill="#ffd166"/><circle cx="166" cy="112" r="6" fill="#0e1116"/>
+<path d="M160 164v34" stroke="#80ed99" stroke-width="9" stroke-linecap="round"/>
+<path d="M96 66l-24-34M224 66l24-34" stroke="#7209b7" stroke-width="9" stroke-linecap="round"/><circle cx="68" cy="28" r="10" fill="#80ed99"/><circle cx="252" cy="28" r="10" fill="#f72585"/>
+<path d="M104 214l14 18M216 214l-14 18" stroke="#4cc9f0" stroke-width="8" stroke-linecap="round"/>
+</svg></div></div>
+
+<div class="meta"><div><small>Variant</small><strong>V06</strong></div><div><small>Difficulty</small><strong>Standard</strong></div><div><small>Timebox</small><strong>60 min</strong></div><div><small>Subject</small><strong>PNG, pre-decode</strong></div></div>
+
+<div class="predict"><h3>Predict first — the creature is listening</h3>
+<p>Before touching a tool: which of count, type, and dimensions do you expect <code>CGImageSource</code> to answer from container metadata alone, with no image decoded? Is there one you suspect secretly forces a decode — and how would you prove it either way?</p>
+<label>Your prediction<textarea rows="3" placeholder="Commit, then go prove yourself right or wrong."></textarea></label></div>
+
+<section><div class="sec-head">
+<svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><path d="M18 78c-8-28 4-58 32-58s40 30 32 58c-6 8-16 4-22 10-5 6-15 6-20 0-6-6-16-2-22-10z" fill="#0e1116" stroke="#80ed99" stroke-width="5"/><circle cx="50" cy="46" r="17" fill="none" stroke="#ffd166" stroke-width="5"/><circle cx="50" cy="46" r="6" fill="#f72585"/><path d="M34 24L24 10M66 24l10-14" stroke="#4cc9f0" stroke-width="5" stroke-linecap="round"/></svg>
+<div><div class="kicker">Section 1 · the watcher</div><h2>Static — what the header confesses</h2></div></div><div class="sec-body">
+<p>Open ImageIO / CoreGraphics in Binary Ninja, Ghidra, or IDA. The watcher only looks; it does not decode. Neither do you, yet.</p>
+<ol class="tasks">
+<li>Find how a <code>CGImageSource</code> is created from data or a URL, and what its type identifier (<code>CGImageSourceGetType</code> or equivalent) reports for a PNG.</li>
+<li>Find the count accessor. For a single-image PNG versus a multi-image container, what should the count mean?</li>
+<li>Find where pixel dimensions are exposed pre-decode (properties dictionary keys or accessors). Record the exact key names / calls.</li>
+<li>Trace which of these paths can reach a decoder and which stop at container parsing. Name the call-graph evidence.</li>
+<li>Note ownership rules for the source and for any properties dictionary you copy out.</li>
+</ol>
+</div></section>
+
+<section><div class="sec-head">
+<svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><path d="M14 70c0-30 16-50 36-50s36 20 36 50c0 12-14 18-36 18S14 82 14 70z" fill="#0e1116" stroke="#f72585" stroke-width="5"/><circle cx="36" cy="48" r="9" fill="none" stroke="#4cc9f0" stroke-width="4"/><circle cx="64" cy="48" r="9" fill="none" stroke="#4cc9f0" stroke-width="4"/><circle cx="36" cy="48" r="3" fill="#ffd166"/><circle cx="64" cy="48" r="3" fill="#ffd166"/><path d="M38 72h24M50 20V8" stroke="#80ed99" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="6" r="4" fill="#80ed99"/></svg>
+<div><div class="kicker">Section 2 · the two-eyed prober</div><h2>Dynamic — LLDB, still no decode</h2></div></div><div class="sec-body">
+<p>Build the benign harness against an ordinary PNG you already have. It asks the container three questions and stops — no image is created.</p>
+<pre><code>// harness.c — container questions only, no pixel decode
+#include &lt;ImageIO/ImageIO.h&gt;
+#include &lt;CoreFoundation/CoreFoundation.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(int argc, char **argv) {
+    if (argc &lt; 2) { puts("usage: harness file.png"); return 2; }
+    CFURLRef url = CFURLCreateFromFileSystemRepresentation(
+        NULL, (const UInt8 *)argv[1], strlen(argv[1]), false);
+    CGImageSourceRef src = CGImageSourceCreateWithURL(url, NULL);
+    if (!src) { puts("no source"); return 1; }
+
+    size_t count = CGImageSourceGetCount(src);
+    CFStringRef type = CGImageSourceGetType(src);
+    CFDictionaryRef props =
+        CGImageSourceCopyPropertiesAtIndex(src, 0, NULL);
+
+    printf("count=%zu\n", count);
+    if (type) CFShow(type);
+    if (props) CFShow(props);   // look for width / height keys
+    if (props) CFRelease(props);
+    CFRelease(src);
+    CFRelease(url);
+    return 0;
+}
+// cc harness.c -o harness -framework ImageIO -framework CoreFoundation</code></pre>
+<h3>Breakpoint steps</h3>
+<ol class="steps">
+<li><code>lldb ./harness</code> — break on <code>CGImageSourceCreateWithURL</code>, <code>CGImageSourceGetCount</code>, and <code>CGImageSourceCopyPropertiesAtIndex</code>; <code>run sample.png</code>.</li>
+<li>At each stop, record the source pointer. Same object throughout, or re-created?</li>
+<li>Step out of the count and type calls; record both return values exactly as observed.</li>
+<li>Inspect the properties dictionary in the debugger (<code>po</code> / <code>expr</code>). Which keys carry the dimensions, and what are their values for your PNG?</li>
+<li>Prove the negative: show that no <code>CGImageSourceCreateImageAtIndex</code> (or decoder entry) was reached — breakpoint set, never hit, is your evidence. Record it.</li>
+</ol>
+<p style="color:#93a5b8">Proof of completion: observed count, type, and dimension values, plus the never-hit decode breakpoint.</p>
+</div></section>
+
+<section><div class="sec-head">
+<svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><path d="M20 82c-6-34 8-62 30-62s36 28 30 62l-12-10-9 12-9-12-9 12-9-12z" fill="#0e1116" stroke="#ffd166" stroke-width="5"/><circle cx="50" cy="42" r="15" fill="none" stroke="#80ed99" stroke-width="5"/><path d="M43 42h14M50 35v14" stroke="#f72585" stroke-width="4" stroke-linecap="round"/></svg>
+<div><div class="kicker">Leaderboard · mock</div><h2>The roost</h2></div></div><div class="sec-body">
+<p style="color:#93a5b8">Mock board for layout only — names and times are placeholders, not real results.</p>
+<table class="board"><tr><th>Rank</th><th>Creature</th><th>Time</th><th>Proof</th></tr>
+<tr><td class="rank r1">1</td><td>keyhole-beast</td><td>38 min</td><td>count+type+dims, decode never hit</td></tr>
+<tr><td class="rank r2">2</td><td>two-eyed-prober</td><td>47 min</td><td>full witness, one key missed</td></tr>
+<tr><td class="rank r3">3</td><td>watcher</td><td>55 min</td><td>static complete, dynamic partial</td></tr>
+<tr class="you"><td class="rank">—</td><td>you</td><td id="yourTime">not submitted</td><td id="yourProof">awaiting demo grading</td></tr>
+</table>
+</div></section>
+
+<section id="submit"><div class="sec-head">
+<svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><circle cx="50" cy="52" r="34" fill="#0e1116" stroke="#4cc9f0" stroke-width="5"/><circle cx="50" cy="52" r="15" fill="none" stroke="#f72585" stroke-width="5"/><circle cx="50" cy="52" r="5" fill="#ffd166"/><path d="M50 18V6M26 30L16 20M74 30l10-10" stroke="#80ed99" stroke-width="5" stroke-linecap="round"/></svg>
+<div><div class="kicker">Submit · the gatekeeper</div><h2>Feed the gatekeeper</h2></div></div><div class="sec-body">
+<p>Answer with observed values and evidence pointers. The live site grades hashed answers; this page holds no answer key.</p>
+<div class="grid">
+<label>Creation &amp; type<textarea rows="2" data-q placeholder="How the source is made; type reported for PNG"></textarea></label>
+<label>Count semantics<textarea rows="2" data-q placeholder="What the count means, single vs multi-image"></textarea></label>
+<label>Dimensions pre-decode<textarea rows="2" data-q placeholder="Exact keys / calls carrying width and height"></textarea></label>
+<label>Decode boundary<textarea rows="2" data-q placeholder="Which paths reach a decoder, which stop at the container"></textarea></label>
+<label>Ownership<textarea rows="2" data-q placeholder="What you release, what you must not"></textarea></label>
+<label>Dynamic witness<textarea rows="2" data-q placeholder="Observed count, type, dimensions; decode breakpoint never hit"></textarea></label>
+</div>
+<p style="margin-top:20px"><button id="grade" type="button">Demo grading — check completeness</button></p>
+<div id="result" role="status"></div>
+</div></section>
+
+<footer><span>Daily RE · Variant 06 · Creature Glyph</span><span>Day 005 · CGImageSource · Standard · 60 min</span><a href="../../">← Back to gallery</a></footer>
+</div>
+<script>
+const t0=Date.now();
+document.getElementById('grade').addEventListener('click',()=>{
+ const qs=[...document.querySelectorAll('[data-q]')],filled=qs.filter(q=>q.value.trim().length>2).length,r=document.getElementById('result');
+ const mins=Math.max(1,Math.round((Date.now()-t0)/60000));
+ r.style.display='block';
+ r.textContent='Demo grading only — no answers are stored or checked on this page. '+filled+' of '+qs.length+' fields completed.'+(filled===qs.length?' Gatekeeper fed: ready for real grading on the live site. Mock board updated below.':' Fill every field before submitting for real.');
+ if(filled===qs.length){document.getElementById('yourTime').textContent=mins+' min (this session, mock)';document.getElementById('yourProof').textContent='sheet complete — pending real grading';}
+});
+</script></body></html>

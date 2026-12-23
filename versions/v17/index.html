@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily RE — v17 · Calendar ICS Invitation Parsing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0e12;color:#e9eef2;font:16px/1.55 ui-sans-system,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#2fd4ff}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.split{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:100vh}
+/* LEFT: archive */
+aside{background:#0e141b;border-right:3px solid #e63b2e;padding:26px 24px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:13px}.brand b{color:#ffb400}
+aside h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7f8f9b;margin:34px 0 10px}
+.day{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid #22303c;border-radius:10px;margin:8px 0;color:#c7d2da;text-decoration:none;background:#101922}
+.day:hover{border-color:#2fd4ff}.day.now{border-color:#ffb400;background:#1c1708;color:#fff}.day small{color:#7f8f9b}.day .st{font:700 10px ui-monospace,monospace;letter-spacing:.1em}
+.done{color:#35e0c8}.open{color:#ffb400}.lock{color:#5c6b76}
+.legend{font-size:13px;color:#8b9aa5;border-top:1px solid #22303c;margin-top:26px;padding-top:16px}
+svg{display:block;margin:22px 0 4px}
+/* RIGHT: workbench */
+main{padding:0 clamp(22px,4.5vw,64px) 70px;max-width:980px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #22303c;flex-wrap:wrap}
+.top a{text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border:1px solid #33434f;border-radius:999px}.badge.hot{background:#7c1d5e;border-color:#c93a9b;color:#fff}.badge.gold{background:#ffb400;color:#111;border-color:#ffb400}
+.kicker{color:#2fd4ff;font:800 12px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;margin-top:38px}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:.98;letter-spacing:-.035em;margin:10px 0 14px}h1 em{color:#ff5c8a;font-style:normal}
+.lede{font-size:18.5px;color:#b7c3cc;max-width:66ch}
+.concept{border:1px solid #ffb400;background:#191407;color:#ffe1a0;border-radius:12px;padding:14px 18px;margin:22px 0}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0}
+.stage{border:1px solid #283845;border-top:6px solid #33434f;border-radius:10px;padding:14px;background:#101922}.stage b{display:block;font-size:22px}.stage span{color:#8b9aa5;font-size:13px}
+.stage:nth-child(1){border-top-color:#2fd4ff}.stage:nth-child(2){border-top-color:#35e0c8}.stage:nth-child(3){border-top-color:#ffb400}.stage:nth-child(4){border-top-color:#ff5c8a}
+section{margin:44px 0}h2.sec{font-size:27px;letter-spacing:-.02em;margin:0 0 4px}h2.sec .n{color:#ff5c8a;font-family:ui-monospace,monospace;font-size:14px;vertical-align:super;margin-right:9px}
+.sub{color:#8b9aa5;margin-top:0;max-width:68ch}
+.card{background:#101922;border:1px solid #24333f;border-radius:14px;padding:20px 22px;margin:14px 0}
+pre{background:#070b0f;border:1px solid #24333f;border-radius:10px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.65;color:#cfe8ff}
+label{display:block;font-weight:700;margin:14px 0 6px}textarea,input{width:100%;background:#0a1016;color:#fff;border:1px solid #33434f;border-radius:9px;padding:12px;font:inherit}textarea{min-height:90px}textarea:focus,input:focus{outline:2px solid #2fd4ff;outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #24333f}th{color:#2fd4ff;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.rank{font:900 18px ui-monospace,monospace;color:#ffb400}.you{background:#152a24}
+.btn{background:#c93a9b;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:900;cursor:pointer;font-size:16px}.btn:hover{background:#e04cae}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#1a2a36;color:#9fd8f2;font:700 11px ui-monospace,monospace}
+.result{display:none;margin-top:18px;border:2px solid #35e0c8;border-radius:14px;padding:20px;background:#0a1a17}.score{font-size:52px;font-weight:900;line-height:1}.bar{height:12px;background:#24333f;border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fd4ff,#35e0c8,#ffb400);transition:width .6s}
+footer{border-top:1px solid #24333f;padding:26px 0 0;color:#7f8f9b;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.split{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:3px solid #e63b2e}}
+</style></head><body>
+<div class="split">
+<aside>
+<div class="brand">Daily RE <b>/ Archive</b></div>
+<svg width="120" height="54" viewBox="0 0 120 54" aria-hidden="true"><path d="M4 50 A26 26 0 0 1 56 50 Z" fill="#e63b2e"/><path d="M30 50 A13 13 0 0 1 56 50 Z" fill="#ffb400"/><rect x="64" y="24" width="52" height="26" fill="#0e7c86"/><path d="M64 24 L90 4 L116 24 Z" fill="#e9eef2"/></svg>
+<h2>Index</h2>
+<a class="day" href="../../"><span>Day 001<br><small>CoreFoundation · CFString</small></span><span class="st done">DONE</span></a>
+<a class="day" href="../../"><span>Day 002–006<br><small>Foundations set</small></span><span class="st done">DONE</span></a>
+<a class="day now" href="#top"><span>Boss concept<br><small>Calendar · ICS invitations</small></span><span class="st open">OPEN</span></a>
+<a class="day" href="../../"><span>Next boss<br><small>To be announced</small></span><span class="st lock">LOCKED</span></a>
+<h2>How boss days work</h2>
+<p class="legend">Half-day, multi-stage. Each stage unlocks the next question set — but you may read ahead. Team leaderboard is a mock in this variant. Defensive work only: benign, self-authored invitations throughout.</p>
+<p class="legend"><span class="pill">PASS 80</span> <span class="pill">4 STAGES</span> <span class="pill">TEAM</span></p>
+</aside>
+
+<main id="top">
+<header class="top"><a href="../../">← Back to archive</a><div class="badges"><span class="badge hot">Variant v17</span><span class="badge gold">Boss · Half-day</span><span class="badge">Pass 80</span></div></header>
+<p class="kicker">Boss concept · Calendar · Benign invitation parsing</p>
+<h1>An invitation arrives. <em>Who reads it first?</em></h1>
+<p class="lede"><strong>Goal:</strong> trace a benign calendar invitation (.ics) from arrival to rendered event — which component sniffs it, which parses it, where time zones and recurrence are resolved, and what is trusted before you tap Accept.</p>
+<div class="concept"><strong>CONCEPT — UNVERIFIED.</strong> This boss exercise is a design concept. Component names, entry points, and stage boundaries must be verified against the real system before it ships; nothing here is a confirmed claim about current behaviour.</div>
+<div class="stages">
+<div class="stage"><b>I</b><span>Arrival &amp; sniffing</span></div>
+<div class="stage"><b>II</b><span>Parse &amp; property census</span></div>
+<div class="stage"><b>III</b><span>Time &amp; recurrence</span></div>
+<div class="stage"><b>IV</b><span>Trust &amp; rendering</span></div>
+</div>
+
+<section><h2 class="sec"><span class="n">00</span>Predict</h2><p class="sub">Commit before you look. Boss days grade the delta between prediction and observation.</p>
+<div class="card">
+<label>Which process/component do you expect to parse the invitation first, and why?</label><textarea data-q></textarea>
+<label>Where do you expect time-zone conversion to happen — parse time or render time?</label><textarea data-q></textarea>
+<label>What single observation would most change your model?</label><textarea data-q></textarea>
+</div></section>
+
+<section><h2 class="sec"><span class="n">I–II</span>Static — stages 1 &amp; 2</h2><p class="sub">Census the benign property set (DTSTART, SUMMARY, ORGANIZER, RRULE, VALARM…) and map each to its handler. Identify gates before tracing consequences.</p>
+<div class="card"><label>Stage I — arrival routes: mail attachment, file open, share sheet. What gate selects the calendar path on each?</label><textarea data-q placeholder="Route → gate → evidence"></textarea>
+<label>Stage II — property census: recognised / transformed / ignored, with dispatch evidence.</label><textarea data-q></textarea></div></section>
+
+<section><h2 class="sec"><span class="n">III–IV</span>Static — stages 3 &amp; 4</h2><p class="sub">Recurrence expansion and rendering are where benign data gets interesting. Stay with ordinary, well-formed invitations you author yourself.</p>
+<div class="card"><label>Stage III — how are RRULE / EXDATE / VTIMEZONE resolved, and when is expansion materialised?</label><textarea data-q></textarea>
+<label>Stage IV — what is rendered before acceptance, and which fields reach the UI untouched?</label><textarea data-q></textarea></div></section>
+
+<section><h2 class="sec"><span class="n">LLDB</span>Dynamic — harness &amp; breakpoints</h2><p class="sub">Feed the harness benign invitations you wrote. Break at decision points; log argument values per stage.</p>
+<pre>// harness.m — concept sketch; wire to the verified entry point later
+#import &lt;Foundation/Foundation.h&gt;
+int main(int argc, char **argv) {
+  @autoreleasepool {
+    NSString *ics = [NSString stringWithContentsOfFile:@(argv[1])
+                      encoding:NSUTF8StringEncoding error:nil];
+    NSLog(@"chars=%lu", (unsigned long)ics.length);
+    // TODO(concept): invoke verified parser entry, log event summary.
+  }
+}</pre>
+<pre>breakpoint set -n &lt;sniff/gate-site&gt;
+breakpoint set -n &lt;property-dispatch-site&gt;
+breakpoint set -n &lt;recurrence-expansion-site&gt;
+breakpoint command add 1
+  register read x0 x1 x2
+  continue
+DONE</pre>
+<div class="card"><label>Observed values at each stage gate (benign variants: single event, recurring, with alarm, with time zone)</label><textarea data-q placeholder="Variant → stage → observed → route"></textarea></div></section>
+
+<section><h2 class="sec"><span class="n">★</span>Team leaderboard <span class="pill">MOCK</span></h2><p class="sub">Illustrative only — no real scores, no real people.</p>
+<div class="card" style="overflow:auto"><table>
+<tr><th>#</th><th>Team</th><th>Stages</th><th>Score</th></tr>
+<tr><td class="rank">1</td><td>Team Example A</td><td>IV / IV</td><td>91</td></tr>
+<tr><td class="rank">2</td><td>Team Example B</td><td>IV / IV</td><td>86</td></tr>
+<tr class="you"><td class="rank">3</td><td>Your team (demo)</td><td id="lb-stages">—</td><td id="lb-score">—</td></tr>
+<tr><td class="rank">4</td><td>Team Example C</td><td>III / IV</td><td>74</td></tr>
+</table></div></section>
+
+<section><h2 class="sec"><span class="n">✓</span>Submit</h2><p class="sub">Pass mark <strong>80 / 100</strong> across the four stages, with dynamic evidence required in at least two.</p>
+<div class="card"><label>Boss summary — the invitation's journey in one paragraph</label><textarea data-q></textarea>
+<p><button class="btn" id="grade">Submit for demo grading</button></p>
+<div class="result" id="result" role="status"><p class="pill">DEMO GRADING — illustrative only</p><div class="score" id="score">—</div><div class="bar"><i id="bar"></i></div><p id="verdict"></p><p style="color:#8b9aa5">Demo scores write-up completeness and updates the mock leaderboard. Real grading uses hashed answers server-side; no plaintext answers exist in this page.</p></div>
+</div></section>
+<footer><span>Daily RE · v17 split-archive · Defensive, benign-input parsing only</span><a href="../../">Archive ↑</a></footer>
+</main></div>
+<script>
+document.getElementById('grade').onclick=()=>{const qs=[...document.querySelectorAll('[data-q]')];const filled=qs.filter(q=>q.value.trim().length>=24).length;const depth=Math.min(1,qs.reduce((a,q)=>a+q.value.trim().length,0)/2200);const s=Math.round(55*(filled/qs.length)+45*depth);const r=document.getElementById('result');r.style.display='block';document.getElementById('score').textContent=s+' / 100';document.getElementById('bar').style.width=s+'%';document.getElementById('verdict').textContent=s>=80?'Demo boss pass (≥80).':'Demo below boss pass (80) — deepen stage evidence and resubmit.';document.getElementById('lb-score').textContent=s;document.getElementById('lb-stages').textContent=(s>=80?'IV':'II')+' / IV';r.scrollIntoView({behavior:'smooth',block:'center'})};
+</script></body></html>

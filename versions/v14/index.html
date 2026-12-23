@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily RE v14 — The Tar Census (libarchive)</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0a0703;color:#f5e9d3;font:17px/1.65 Georgia,'Times New Roman',serif;
+background-image:radial-gradient(rgba(217,164,65,.13) 1px,transparent 1.4px),radial-gradient(rgba(194,65,12,.10) 1px,transparent 1.4px);
+background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+a{color:#fbbf24}::selection{background:#c2410c;color:#fff7ed}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+padding:12px 24px;background:#0a0703;border-bottom:4px double #d9a441}
+.top a{font:700 14px ui-monospace,monospace;text-decoration:none;letter-spacing:.06em}
+.badge{display:inline-block;border:2px solid #d9a441;color:#fbbf24;padding:4px 10px;font:800 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.badge.red{background:#c2410c;border-color:#c2410c;color:#fff7ed}
+.wrap{max-width:1020px;margin:0 auto;padding:40px 24px 72px}
+.masthead{border-top:10px solid #d9a441;border-bottom:2px solid #d9a441;padding:26px 0 20px;text-align:left}
+.edition{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:700 12px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#d9a441}
+h1{font-size:clamp(44px,8vw,88px);line-height:.92;letter-spacing:-.02em;margin:16px 0 10px;text-transform:uppercase;font-weight:900}
+h1 em{color:#ea580c;font-style:normal}h2{font-size:34px;line-height:1.05;margin:0 0 12px;text-transform:uppercase;letter-spacing:-.01em}
+h2 .no{color:#ea580c}h3{font:800 15px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin:22px 0 8px}
+.lede{font-size:21px;max-width:780px;color:#e7dcc3}.lede:first-letter{font-size:54px;float:left;line-height:.85;padding:4px 10px 0 0;color:#ea580c;font-weight:900}
+.concept{border:2px solid #ea580c;background:rgba(194,65,12,.14);padding:14px 18px;margin:22px 0}
+section{margin-top:44px;border-top:2px solid #6b4e12;padding-top:26px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+pre{overflow:auto;background:#120b02;border:1px solid #6b4e12;border-left:8px solid #d9a441;padding:16px;font:13.5px/1.6 ui-monospace,monospace;color:#fde68a}
+code{font-family:ui-monospace,monospace;color:#fdba74}ul,ol{padding-left:22px}li{margin:7px 0}
+table{width:100%;border-collapse:collapse;font:14px ui-monospace,monospace;margin:16px 0}
+caption{text-align:left;font:800 13px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#fbbf24;padding-bottom:8px}
+th{background:#d9a441;color:#1a1002;text-align:left;padding:9px 10px;letter-spacing:.06em}
+td{border-bottom:1px solid #6b4e12;padding:9px 10px;vertical-align:top}tr:hover td{background:rgba(217,164,65,.08)}
+td input[type=checkbox]{width:20px;height:20px;accent-color:#ea580c;cursor:pointer}
+.censusbar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border:2px dashed #d9a441;padding:12px 16px;font-family:ui-monospace,monospace}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],textarea{width:100%;background:#120b02;color:#fff7ed;border:1.5px solid #a16207;padding:12px;font:16px ui-monospace,monospace}
+input:focus,textarea:focus{outline:3px solid #ea580c}
+button{cursor:pointer;background:#ea580c;color:#fff7ed;border:2px solid #ea580c;font:900 15px ui-monospace,monospace;letter-spacing:.06em;padding:13px 22px;margin-top:18px;text-transform:uppercase}
+button:hover{background:#d9a441;border-color:#d9a441;color:#1a1002}
+.result{margin-top:18px;padding:16px;border:2px dashed #a16207;min-height:58px;font-family:ui-monospace,monospace}
+.pass{border-color:#d9a441;color:#fde68a}.fail{border-color:#ea580c;color:#fed7aa}
+.bar{height:16px;border:1px solid #a16207;margin-top:10px;background:#120b02}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#d9a441 0 14px,#ea580c 14px 28px);transition:width .5s}
+.note{color:#c9b48a;font-size:15px}
+footer{margin-top:52px;border-top:4px double #d9a441;padding-top:18px;color:#c9b48a;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font:13px ui-monospace,monospace}
+.rule{height:8px;background:repeating-linear-gradient(90deg,#d9a441 0 26px,transparent 26px 34px,#ea580c 34px 52px,transparent 52px 60px);margin:26px 0}
+</style></head><body>
+<header class="top"><a href="../../">← DAILY RE INDEX</a><span><span class="badge">Variant v14</span> <span class="badge red">Hard · 90 min</span> <span class="badge">Pass 75</span></span></header>
+<main class="wrap">
+<div class="masthead">
+<div class="edition"><span>Daily Reverse Engineering</span><span>Libarchive Edition</span><span>Benign Samples Only</span></div>
+<h1>The Tar<br><em>Census</em></h1>
+<p class="lede">Goal: identify how a small program uses libarchive to read a benign tar archive held in memory — every entry counted, named, and sized. You are the census-taker: no entry unrecorded, no claim without a route that reached it.</p>
+<div class="concept"><strong>CONCEPT — UNVERIFIED.</strong> This exercise is a design concept; the sample program and its exact call sequence have not been verified against a real binary. Specifics below are hypotheses to confirm or refute when a sample is issued.</div>
+<svg width="100%" height="72" viewBox="0 0 920 72" role="img" aria-label="Archive blocks in a row, each labelled with an entry">
+<g font-family="monospace" font-size="13" font-weight="bold">
+<rect x="6" y="16" width="150" height="42" fill="none" stroke="#d9a441" stroke-width="3"/><text x="28" y="43" fill="#f5e9d3">HEADER</text>
+<rect x="166" y="16" width="210" height="42" fill="#c2410c"/><text x="196" y="43" fill="#fff7ed">entry · name · size</text>
+<rect x="386" y="16" width="150" height="42" fill="none" stroke="#d9a441" stroke-width="3"/><text x="408" y="43" fill="#f5e9d3">HEADER</text>
+<rect x="546" y="16" width="210" height="42" fill="#c2410c"/><text x="576" y="43" fill="#fff7ed">entry · name · size</text>
+<rect x="766" y="16" width="148" height="42" fill="none" stroke="#d9a441" stroke-width="3"/><text x="796" y="43" fill="#f5e9d3">EOF ×2</text>
+</g></svg>
+</div>
+
+<section id="predict"><h2><span class="no">§1</span> Predict</h2>
+<div class="cols"><div><p>Before opening the binary, sketch the lifecycle you expect. libarchive is a state machine wearing a library's clothes — predict the states.</p><ol>
+<li>What object is created first, and what must be enabled on it before reading?</li>
+<li>The archive lives in memory, not on disk. Which open call fits, and what are its arguments?</li>
+<li>How does the loop learn each entry's name and size? What ends the loop?</li>
+<li>What cleanup calls close the census?</li></ol></div>
+<div><label for="pred">Your predicted call sequence, in order</label>
+<textarea id="pred" rows="7" placeholder="create → enable format → open memory → loop { next header, read name, read size } → close/free"></textarea>
+<p class="note">Ninety minutes, Hard. A written prediction is your permit to proceed — keep it honest, keep it dated by the clock in your head.</p></div></div>
+</section>
+
+<section id="static"><h2><span class="no">§2</span> Static</h2>
+<p>In Binary Ninja, Ghidra, or IDA, start from imports and strings. Map each call to a phase of the lifecycle; annotate the archive handle as it flows.</p>
+<div class="cols"><div><h3>Phases to locate</h3><ul>
+<li><strong>Create</strong> — handle allocation, null check.</li>
+<li><strong>Configure</strong> — format support enabled (tar specifically, or all formats?).</li>
+<li><strong>Open</strong> — memory buffer + length arguments; where does the buffer come from?</li>
+<li><strong>Iterate</strong> — header loop, end-of-archive condition, error branch.</li>
+<li><strong>Read fields</strong> — pathname and size accessors on the entry object.</li>
+<li><strong>Close</strong> — close/free pairing, in what order.</li></ul></div>
+<div><h3>Candidates to confirm or eliminate</h3><pre>archive_read_new
+archive_read_support_format_tar
+archive_read_support_format_all
+archive_read_open_memory
+archive_read_open_filename
+archive_read_next_header
+archive_entry_pathname
+archive_entry_size
+archive_read_close
+archive_read_free</pre>
+<p class="note">A candidate is a suspect, not a verdict. Xref or it didn't happen.</p></div></div>
+
+<h3>Census route table — feature</h3>
+<p>“Unreachable” is the hardest verdict to earn. Enumerate routes before you conclude: tick each cell only when you have actually run that combination on a benign archive and recorded where it diverged.</p>
+<table id="census"><caption>Routes × benign variants — coverage census</caption>
+<thead><tr><th>Route</th><th>1-entry tar</th><th>Multi-entry tar</th><th>Empty tar</th><th>Divergence note</th></tr></thead>
+<tbody>
+<tr><td>Static xref walk</td><td><input type="checkbox" aria-label="static, one entry"></td><td><input type="checkbox" aria-label="static, multi entry"></td><td><input type="checkbox" aria-label="static, empty"></td><td>—</td></tr>
+<tr><td>LLDB breakpoint run</td><td><input type="checkbox" aria-label="lldb, one entry"></td><td><input type="checkbox" aria-label="lldb, multi entry"></td><td><input type="checkbox" aria-label="lldb, empty"></td><td>—</td></tr>
+<tr><td>Header-loop trace</td><td><input type="checkbox" aria-label="loop, one entry"></td><td><input type="checkbox" aria-label="loop, multi entry"></td><td><input type="checkbox" aria-label="loop, empty"></td><td>—</td></tr>
+<tr><td>Error-branch read</td><td><input type="checkbox" aria-label="error, one entry"></td><td><input type="checkbox" aria-label="error, multi entry"></td><td><input type="checkbox" aria-label="error, empty"></td><td>—</td></tr>
+</tbody></table>
+<div class="censusbar"><span>Census coverage: <strong id="cov">0 / 12 cells</strong></span><span id="covmsg">No households counted yet.</span></div>
+</section>
+
+<section id="dynamic"><h2><span class="no">§3</span> Dynamic — LLDB</h2>
+<p>Run the benign harness with ordinary tar archives you made yourself (a text file or two, nothing exotic). Observe names and sizes as values, not vibes.</p>
+<h3>Benign harness (illustrative shape)</h3>
+<pre>/* tar_census.c — concept harness, benign archives only */
+#include &lt;archive.h&gt;
+#include &lt;archive_entry.h&gt;
+#include &lt;stdio.h&gt;
+/* The sample under study opens the in-memory buffer and walks
+   entries; the harness prints each name and size it is handed. */
+int main(void) { printf("census complete\n"); return 0; }</pre>
+<h3>Breakpoints &amp; inspection</h3>
+<pre>(lldb) breakpoint set --name archive_read_open_memory
+(lldb) breakpoint set --name archive_read_next_header
+(lldb) breakpoint set --name archive_entry_pathname
+(lldb) breakpoint set --name archive_entry_size
+(lldb) run
+(lldb) register read
+(lldb) frame variable
+(lldb) bt
+(lldb) continue   /* once per entry — count the hits */</pre>
+<div class="cols"><div><h3>Record per hit</h3><ul><li>Buffer pointer + length at open; do they match your file?</li><li>Return code of each header call; which value ends the loop?</li><li>Name string and size value per entry, in order.</li><li>Hit count vs. entry count — the census cross-check.</li></ul></div>
+<div><h3>Evidence tiers</h3><p><strong>TRANSCRIBED</strong> read it · <strong>DERIVED</strong> worked it out · <strong>OBSERVED</strong> saw the value live. A route-table cell counts only at OBSERVED.</p></div></div>
+</section>
+
+<div class="rule" aria-hidden="true"></div>
+<section id="submit" style="border-top:0;margin-top:0;padding-top:0"><h2><span class="no">§4</span> Submit</h2>
+<p><strong>Demo grading — labelled as demo.</strong> Answers are checked against SHA-256 hashes in your browser; no plaintext answer key is embedded in this page. Unverified concept, so the score rehearses the real submit flow. Pass mark: <strong>75 / 100</strong> · Hard · 90 minutes.</p>
+<form id="grade">
+<label>1 · API that creates the read handle (20)</label><input type="text" name="q1" autocomplete="off" placeholder="archive_…">
+<label>2 · API that enables tar format support (20)</label><input type="text" name="q2" autocomplete="off" placeholder="archive_read_support_…">
+<label>3 · API that opens the archive from a memory buffer (20)</label><input type="text" name="q3" autocomplete="off" placeholder="archive_read_open_…">
+<label>4 · API that advances to the next entry header (15)</label><input type="text" name="q4" autocomplete="off" placeholder="archive_read_…">
+<label>5 · Accessor for an entry's pathname (15)</label><input type="text" name="q5" autocomplete="off" placeholder="archive_entry_…">
+<label>6 · Accessor for an entry's size (10)</label><input type="text" name="q6" autocomplete="off" placeholder="archive_entry_…">
+<button type="submit">File the census (demo grade)</button>
+<div class="result" id="result" aria-live="polite">No submission filed yet.</div>
+<div class="bar"><i id="barfill"></i></div>
+</form></section>
+
+<footer><span>Daily RE · v14 · Hard · 90 min · pass 75</span><span>Defensive identification only · benign samples · no trigger / PoC content</span><a href="../../">← All exercises</a></footer>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('#census input[type=checkbox]')];
+function census(){const n=boxes.filter(b=>b.checked).length;
+ document.getElementById('cov').textContent=n+' / '+boxes.length+' cells';
+ document.getElementById('covmsg').textContent=n===0?'No households counted yet.':n<6?'Partial census — keep walking routes.':n<12?'Nearly complete — empty-archive column is where verdicts hide.':'Full census. Every route, every variant, observed.';}
+boxes.forEach(b=>b.onchange=census);census();
+// Demo grading: SHA-256 hashes only — no plaintext answers in this file.
+const EXPECTED=[
+ ['449956e964898a3a89958ce3a7f6c8920f72f25157ec9265ee38487ad438650d',20],
+ ['c1399a68c110c6ff55322d2c345a1782b8a01379a2cb033b103774d7df0e69f1',20],
+ ['945b86c8c884e65e688d97097f19151d7871cd481e3fd113a2ff451a0deb3e15',20],
+ ['59cb7e18245c9370970715acde284abaeadb7950adf6373d326b965502572f7b',15],
+ ['59ad11e2707bba2038a3ad107aa11b2c9b2a366229e2a61866aefaf5fae1cf7a',15],
+ ['0ae4b2d3f0173c25be0f3e180d23c3e1c195c7ffc8c9eb4d8db5f3b9d41edc40',10]];
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+document.getElementById('grade').onsubmit=async e=>{e.preventDefault();let score=0;const marks=[];
+ for(let i=0;i<6;i++){const v=e.target['q'+(i+1)].value.trim().toLowerCase().replace(/\s+/g,'');
+  const ok=v&&(await sha(v))===EXPECTED[i][0];if(ok)score+=EXPECTED[i][1];marks.push(ok?'✓':'✗');}
+ const r=document.getElementById('result');document.getElementById('barfill').style.width=score+'%';
+ r.className='result '+(score>=75?'pass':'fail');
+ r.innerHTML='<strong>Demo score: '+score+' / 100</strong> — '+(score>=75?'PASS (≥75). Census accepted.':'below the Hard pass mark of 75. Recount the ✗ households.')+'<br>Per question: '+marks.map((m,i)=>'Q'+(i+1)+' '+m).join(' · ');};
+</script></body></html>

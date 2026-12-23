@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V04 — Archive Ledger · Daily RE Day 006 libxml2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0f0e;color:#e8e3d5;font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:#ffb000} .wrap{max-width:1080px;margin:auto;padding:0 20px 56px}
+header{border-bottom:3px double #ffb000;padding:18px 0 14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.brand{letter-spacing:.18em;text-transform:uppercase;font-size:12px}.brand b{color:#ff4d2e;font-size:15px}
+nav a{border:1px solid #4a4f45;padding:7px 12px;text-decoration:none;color:#e8e3d5}nav a:hover{background:#ffb000;color:#111}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:0;border:1px solid #3a3f36;margin-top:26px;background:#141613}
+.hero>div{padding:28px}.hero>div+div{border-left:1px solid #3a3f36;background:repeating-linear-gradient(0deg,#171a16 0 31px,#22261f 31px 32px)}
+.kicker{color:#00c2a8;letter-spacing:.2em;font-size:11px;text-transform:uppercase}
+h1{font:700 clamp(34px,6vw,64px)/.95 Georgia,serif;margin:10px 0}h1 em{color:#ffb000;font-style:normal}
+h2{font:700 28px Georgia,serif;margin:0}h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#ffb000}
+.badge{display:inline-block;padding:5px 10px;border:2px solid #ff4d2e;color:#ff7a5c;transform:rotate(-2deg);font-weight:700;letter-spacing:.08em}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #3a3f36;border-top:0}.meta div{padding:14px;border-right:1px solid #3a3f36}.meta div:last-child{border:0}.meta small{display:block;color:#9aa08f;text-transform:uppercase;letter-spacing:.14em}.meta strong{font-size:20px}
+.stamp{border:3px double #00c2a8;color:#00c2a8;padding:12px;text-align:center;transform:rotate(2deg);font-weight:700;letter-spacing:.12em;margin:18px 0}
+section{margin-top:34px;border:1px solid #3a3f36;background:#121410}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #3a3f36;background:#191c17}
+.num{width:44px;height:44px;border:2px solid #ffb000;border-radius:50%;display:grid;place-items:center;color:#ffb000;font-weight:700;flex:none}
+.sec-body{padding:22px}
+.ledger{width:100%;border-collapse:collapse}.ledger th,.ledger td{border-bottom:1px solid #2c3028;padding:12px 10px;text-align:left;vertical-align:top}.ledger th{color:#9aa08f;font-size:11px;letter-spacing:.16em;text-transform:uppercase}.ledger tr:hover td{background:#1a1e18}.ledger td:first-child{color:#ffb000;width:64px}
+.predict{border-left:6px solid #ff4d2e;background:#1d1712;padding:18px 22px;margin-top:26px}
+pre{background:#080a09;border:1px solid #2c3028;border-left:5px solid #00c2a8;padding:18px;overflow:auto;color:#c8f7ee;font-size:13px;line-height:1.6}
+code{color:#ffd166}.steps{counter-reset:s;padding:0;list-style:none}.steps li{counter-increment:s;padding:12px 12px 12px 58px;position:relative;border-bottom:1px dashed #33382f}.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:8px;top:10px;color:#ff4d2e;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9aa08f}input,textarea{width:100%;margin-top:7px;background:#0a0c0b;border:1px solid #454a3f;color:#fff;padding:12px;font:inherit}input:focus,textarea:focus{outline:2px solid #ffb000;border-color:transparent}
+.toggle{display:flex;gap:12px;align-items:center;background:#1a1208;border:1px dashed #ffb000;padding:14px;margin:16px 0}.toggle input{width:auto;margin:0;accent-color:#ff4d2e}
+button{background:#ff4d2e;color:white;border:0;padding:14px 22px;font:700 15px inherit;cursor:pointer;letter-spacing:.06em}button:hover{background:#ffb000;color:#111}
+#result{display:none;margin-top:16px;padding:16px;border:1px solid #00c2a8;color:#b9fff3}
+footer{margin-top:42px;border-top:3px double #4a4f45;padding-top:18px;color:#9aa08f;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero>div+div{border-left:0;border-top:1px solid #3a3f36}.meta{grid-template-columns:1fr 1fr}.meta div{border-bottom:1px solid #3a3f36}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><b>Daily RE</b> &nbsp; Archive / Ledger Edition</div><nav><a href="../../">← Gallery</a> <a href="#submit">Submit ↓</a></nav></header>
+
+<div class="hero"><div>
+<div class="kicker">Variant 04 · Day 006 · magnus-verified</div>
+<h1>libxml2<br><em>xmlReadMemory</em></h1>
+<p><span class="badge">HARD · 90 MIN</span></p>
+<p><strong>Goal:</strong> Trace an in-memory XML document from parse options to tree shape. Establish what the <code>NONET</code> flag forbids, who owns the returned document, and how the root and its children are reached — from the binary and from execution, not from memory.</p>
+</div><div aria-hidden="true">
+<svg viewBox="0 0 300 220" width="100%"><rect x="20" y="18" width="260" height="184" fill="none" stroke="#ffb000" stroke-width="2"/><path d="M20 62h260M20 106h260M20 150h260M105 18v184M195 18v184" stroke="#3a3f36"/><circle cx="150" cy="84" r="34" fill="none" stroke="#ff4d2e" stroke-width="5"/><circle cx="150" cy="84" r="12" fill="#00c2a8"/><path d="M62 178l38-28 38 28 38-28 38 28 38-28" fill="none" stroke="#ffb000" stroke-width="5"/></svg>
+<div class="stamp">FILED · NO HINTS<br>LEDGER № 006</div>
+<p style="color:#9aa08f">Archive over portrait: the record is the subject. Every claim gets a row, an address, and a witness.</p>
+</div></div>
+
+<div class="meta"><div><small>Variant</small><strong>V04</strong></div><div><small>Difficulty</small><strong>Hard</strong></div><div><small>Timebox</small><strong>90 min</strong></div><div><small>Pass mark</small><strong>75 / 100</strong></div></div>
+
+<div class="predict"><h3>Predict first — before you open a tool</h3>
+<p>Write it down: if the same benign XML is parsed with and without <code>XML_PARSE_NONET</code>, what do you expect to change — the tree, the error path, or only what the parser is <em>allowed</em> to fetch? And where do you expect the root element to hang off the returned document?</p>
+<label>Your prediction<textarea rows="3" placeholder="Commit to a prediction. You will grade yourself against it later."></textarea></label></div>
+
+<section><div class="sec-head"><div><div class="kicker">Section 1</div><h2>Static — read the ledger</h2></div><div class="num">01</div></div><div class="sec-body">
+<p>Open the framework/binary in Binary Ninja, Ghidra, or IDA. Fill each ledger row from disassembly or headers you can point to. Note the address or symbol behind every answer.</p>
+<table class="ledger"><tr><th>Row</th><th>Determine</th><th>Evidence to record</th></tr>
+<tr><td>A1</td><td>The exact signature of <code>xmlReadMemory</code>: argument order, types, and return type.</td><td>Symbol / header line</td></tr>
+<tr><td>A2</td><td>The numeric value of the <code>NONET</code> parse option and which bit it occupies among its neighbours.</td><td>Enum / constant site</td></tr>
+<tr><td>A3</td><td>What external access <code>NONET</code> is meant to prevent, and one thing it does <em>not</em> prevent.</td><td>Call sites / docs in binary</td></tr>
+<tr><td>A4</td><td>How the root element is obtained from the returned document, and how children/siblings are linked.</td><td>Struct offsets / accessor</td></tr>
+<tr><td>A5</td><td>Ownership: what must be freed, with which function, and what must not be freed separately.</td><td>Free-path call site</td></tr>
+</table>
+<label style="margin-top:18px">No-hints mode</label>
+<div class="toggle"><input type="checkbox" id="nohints"><label for="nohints" style="text-transform:none;letter-spacing:0;color:#e8e3d5;font-size:15px"><strong>No-hints mode:</strong> lock the hint drawer for this attempt. Ledger rows only — no nudges, no worked examples. <span id="hintState" style="color:#ffb000"></span></label></div>
+<p id="hintDrawer" style="color:#9aa08f">Hint drawer (unlocked): start from the exported symbol, then follow the options word. If a row stalls, switch sections and come back.</p>
+</div></section>
+
+<section><div class="sec-head"><div><div class="kicker">Section 2</div><h2>Dynamic — LLDB witness</h2></div><div class="num">02</div></div><div class="sec-body">
+<p>Build the benign harness below. It parses a small, ordinary XML string already in memory — nothing fetched, nothing hostile. Watch the values cross the boundary.</p>
+<pre>// harness.c — benign input only
+#include &lt;libxml/parser.h&gt;
+#include &lt;libxml/tree.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    const char *xml =
+        "&lt;catalog&gt;&lt;item id=\"1\"&gt;alpha&lt;/item&gt;"
+        "&lt;item id=\"2\"&gt;beta&lt;/item&gt;&lt;/catalog&gt;";
+    xmlDocPtr doc = xmlReadMemory(xml, (int)strlen(xml),
+                                  "memory.xml", NULL,
+                                  XML_PARSE_NONET);
+    if (!doc) { puts("parse failed"); return 1; }
+    xmlNodePtr root = xmlDocGetRootElement(doc);
+    printf("root=%s\n", root ? (const char *)root-&gt;name : "(null)");
+    for (xmlNodePtr n = root ? root-&gt;children : NULL; n; n = n-&gt;next)
+        printf("child type=%d name=%s\n", (int)n-&gt;type,
+               n-&gt;name ? (const char *)n-&gt;name : "(null)");
+    xmlFreeDoc(doc);
+    xmlCleanupParser();
+    return 0;
+}
+// cc harness.c -o harness $(xml2-config --cflags --libs)</pre>
+<h3>Breakpoint steps</h3>
+<ol class="steps">
+<li><code>lldb ./harness</code> — set <code>breakpoint set --name xmlReadMemory</code>, then <code>run</code>.</li>
+<li>At entry, read the argument registers. Which one carries the options word? Record its value and decode the bits against row A2.</li>
+<li><code>finish</code> to the return. Record the returned pointer; is it the document or the root?</li>
+<li>Break on <code>xmlDocGetRootElement</code>. Step out and compare its return with the document pointer — same object, or an offset into it?</li>
+<li>Walk <code>root-&gt;children</code> and <code>-&gt;next</code> in the debugger (<code>expr</code> / <code>memory read</code>). Record each child's type and name as observed.</li>
+<li>Re-run with the options argument changed in the debugger only if you can do so safely on this benign input; note what, if anything, changes in the tree.</li>
+</ol>
+<p style="color:#9aa08f">Proof of completion: your ledger rows plus the register/pointer values you actually saw. Screenshots of output alone do not count.</p>
+</div></section>
+
+<section id="submit"><div class="sec-head"><div><div class="kicker">Submit</div><h2>Close the ledger</h2></div><div class="num">✓</div></div><div class="sec-body">
+<p>Pass mark <strong>75 / 100</strong>. Answer in your own words with evidence pointers. Grading on the live site compares hashed answers — this page carries no answer key.</p>
+<div class="grid">
+<label>A1 · Signature<textarea rows="2" data-q placeholder="Arguments, types, return"></textarea></label>
+<label>A2 · NONET value &amp; bit<textarea rows="2" data-q placeholder="Value and neighbouring options"></textarea></label>
+<label>A3 · What NONET forbids / allows<textarea rows="2" data-q placeholder="One of each"></textarea></label>
+<label>A4 · Root &amp; children<textarea rows="2" data-q placeholder="Accessor and link fields"></textarea></label>
+<label>A5 · Ownership &amp; freeing<textarea rows="2" data-q placeholder="What is freed, by what"></textarea></label>
+<label>Dynamic witness<textarea rows="2" data-q placeholder="Options value seen, root vs doc pointer, child types/names observed"></textarea></label>
+</div>
+<p style="margin-top:20px"><button id="grade" type="button">Demo grading — check completeness</button></p>
+<div id="result" role="status"></div>
+</div></section>
+
+<footer><span>Daily RE · Variant 04 · Archive Ledger</span><span>Day 006 · libxml2 · Hard · 90 min · pass 75</span><a href="../../">← Back to gallery</a></footer>
+</div>
+<script>
+const nh=document.getElementById('nohints'),drawer=document.getElementById('hintDrawer'),st=document.getElementById('hintState');
+nh.addEventListener('change',()=>{drawer.style.display=nh.checked?'none':'block';st.textContent=nh.checked?'· LOCKED for this attempt':'· drawer open';});
+document.getElementById('grade').addEventListener('click',()=>{
+ const qs=[...document.querySelectorAll('[data-q]')],filled=qs.filter(q=>q.value.trim().length>2).length,r=document.getElementById('result');
+ r.style.display='block';
+ r.textContent='Demo grading only — no answers are stored or checked on this page. '+filled+' of '+qs.length+' fields completed'+(nh.checked?' · no-hints mode was on.':' · no-hints mode was off.')+(filled===qs.length?' Ledger complete: ready for real grading on the live site (pass 75).':' Fill every row before submitting for real.');
+});
+</script></body></html>

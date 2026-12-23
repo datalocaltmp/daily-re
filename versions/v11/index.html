@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V11 — DYLD FIELD NOTES (photocopy, do not laminate)</title>
+<style>
+*{box-sizing:border-box}html{background:#111}body{margin:0;background:#111;color:#f2ead8;font-family:"Courier New",ui-monospace,monospace;line-height:1.55;background-image:radial-gradient(#2a2a2a 1px,transparent 1px);background-size:22px 22px}
+a{color:#ffe600}.wrap{max-width:1120px;margin:auto;padding:26px 20px 60px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+nav a{border:2px solid #ffe600;padding:8px 14px;text-decoration:none;font-weight:700;transform:rotate(-1deg);background:#000}
+.badge{background:#ff2e88;color:#fff;padding:9px 14px;font-weight:900;transform:rotate(1.2deg);box-shadow:5px 5px 0 #ffe600}
+.paper{margin-top:28px;background:#181612;border:2px solid #f2ead8;padding:clamp(22px,5vw,54px);position:relative;box-shadow:14px 14px 0 #000;clip-path:polygon(0 1.2%,4% 0,96% .6%,100% 2%,99.4% 97%,95% 100%,3% 99.2%,0 96%)}
+.stamp{position:absolute;right:28px;top:26px;border:4px double #2ec4b6;color:#2ec4b6;padding:8px 12px;font-weight:900;letter-spacing:.18em;transform:rotate(7deg);text-transform:uppercase}
+.stamp.red{border-color:#ff2e88;color:#ff2e88}
+h1{font-family:Arial Black,Arial,sans-serif;font-size:clamp(42px,8vw,88px);line-height:.88;margin:18px 0;letter-spacing:-.045em;text-transform:uppercase}
+h1 .hl{background:#ffe600;color:#111;padding:0 .12em;box-shadow:6px 6px 0 #ff2e88}
+h2{font-family:Arial Black,Arial,sans-serif;text-transform:uppercase;font-size:clamp(26px,4vw,40px);line-height:1;margin:8px 0 14px}
+.kicker{letter-spacing:.3em;text-transform:uppercase;color:#2ec4b6;font-size:12px}
+.dek{font-size:20px;max-width:800px}.tape{display:inline-block;background:#ffe600;color:#111;padding:3px 10px;transform:rotate(-1deg);font-weight:900}
+.verified{border:2px dashed #2ec4b6;padding:16px;margin:24px 0;background:#0d1f1d}.verified b{color:#2ec4b6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.card{border:2px solid #f2ead8;padding:24px;background:#12100d;position:relative}.card:nth-child(odd){transform:rotate(-.35deg)}.card:nth-child(even){transform:rotate(.35deg)}
+.card .no{position:absolute;top:-16px;left:16px;background:#ff2e88;color:#fff;padding:4px 10px;font-weight:900}
+code{background:#000;color:#ffe600;padding:1px 5px}pre{background:#000;border:2px solid #444;border-left:10px solid #ffe600;padding:16px;overflow:auto;color:#b8ffd9;font-size:13px;line-height:1.55;white-space:pre-wrap}
+li{margin:9px 0}.note{border-left:8px solid #ff2e88;padding:8px 14px;background:#22101a}
+.stretch{margin-top:28px;border:3px solid #ffe600;padding:26px;background:#1d1a08;transform:rotate(-.4deg)}
+.stretch h2{color:#ffe600}
+label{display:block;margin:18px 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#cfc4a8}
+input,textarea,select{width:100%;background:#000;border:2px solid #666;color:#fff;padding:12px;font:15px "Courier New",monospace}textarea{min-height:88px}
+.submit{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:28px}
+button{width:100%;background:#ff2e88;color:#fff;border:3px solid #fff;padding:15px;font:900 15px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:6px 6px 0 #ffe600}
+button:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #ffe600}
+.result{border:2px dashed #ffe600;padding:18px;min-height:170px;background:#000}.meter{height:16px;background:#333;margin:14px 0;border:1px solid #777}.meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ff2e88 0 12px,#ffe600 12px 24px);transition:.4s}
+.small{font-size:13px;color:#bdb096}footer{margin-top:36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:2px dashed #777;padding-top:16px;text-transform:uppercase;font-size:12px;letter-spacing:.12em}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.check input{width:auto;margin-top:4px;accent-color:#ff2e88}
+svg{width:100%;height:auto;display:block;margin:22px 0}
+@media(max-width:820px){.grid,.submit{grid-template-columns:1fr}.stamp{position:static;display:inline-block;margin-bottom:12px}}
+</style></head><body><div class="wrap">
+<nav><a href="../../">← ALL EXERCISES</a><span class="badge">VARIANT V11 · HARD · 90 MIN · PASS 75</span></nav>
+<main class="paper"><div class="stamp">Method graded</div>
+<div class="kicker">Issue Nº 11 · stapled at the kitchen table · dyld dept.</div>
+<h1>Count the<br><span class="hl">images.</span><br>Trust nothing.</h1>
+<p class="dek"><strong>Goal:</strong> use <code>_dyld_image_count</code> and the dyld image APIs to enumerate what is loaded into your own harness, then work out an image's name and slide — and prove your method is sound, because the number itself refuses to sit still.</p>
+<p><span class="tape">DIFFICULTY: HARD</span> &nbsp; 90 minutes. Pass mark 75. Bring a debugger and a healthy suspicion of round numbers.</p>
+
+<div class="verified"><b>Verified observation — magnus, 22 Dec 2026.</b> This exercise was observed live on magnus. The image count depends on the harness, so no count, name list, or slide value is printed here: copying a number would prove nothing. You are graded on the method — how you enumerate, how you match a name to an index, and how you derive and cross-check the slide.</div>
+
+<svg viewBox="0 0 1000 170" role="img" aria-label="A process containing many loaded images"><rect width="1000" height="170" fill="#000"/><rect x="30" y="25" width="940" height="120" fill="none" stroke="#f2ead8" stroke-width="3" stroke-dasharray="10 7"/><text x="48" y="52" fill="#ffe600" font-family="monospace" font-size="18">YOUR PROCESS (a crowded room)</text><g font-family="monospace" font-size="16"><rect x="55" y="75" width="150" height="48" fill="#ff2e88"/><text x="75" y="105" fill="#fff">harness</text><rect x="235" y="75" width="150" height="48" fill="#2ec4b6"/><text x="260" y="105" fill="#000">libSystem</text><rect x="415" y="75" width="150" height="48" fill="#ffe600"/><text x="445" y="105" fill="#000">dyld</text><rect x="595" y="75" width="150" height="48" fill="#7b2ff7"/><text x="625" y="105" fill="#fff">framework…</text><rect x="775" y="75" width="150" height="48" fill="none" stroke="#f2ead8" stroke-dasharray="6 5"/><text x="805" y="105" fill="#f2ead8">+ more?</text></g></svg>
+
+<section class="grid">
+<article class="card"><span class="no">01 · PREDICT</span><h2>Guess, in ink</h2><p>dyld has already done a lot of work before your <code>main</code> gets a say. Predict:</p><ol><li>Roughly how many images will a minimal C harness report — single digits, dozens, hundreds? Why?</li><li>Which image sits at index 0, and which one is dyld itself?</li><li>Will the count change if you link a framework you never call? If you <code>dlopen</code> something at runtime?</li><li>What is an image's “slide”, in one sentence, and why is it not simply its load address?</li></ol><p class="note">Write it down. “I knew that” said afterwards is not evidence; it is fan fiction.</p></article>
+
+<article class="card"><span class="no">02 · STATIC</span><h2>Find the API surface</h2><p>In your RE tool of choice, examine libSystem / dyld exports:</p><ol><li>Locate <code>_dyld_image_count</code>, <code>_dyld_get_image_name</code>, <code>_dyld_get_image_header</code>, and <code>_dyld_get_image_vmaddr_slide</code>.</li><li>Recover each signature: argument types, return type, index base.</li><li>Find where your harness would import them from. Which library re-exports them?</li><li>Note what happens, statically, for an out-of-range index — if you can tell. If you cannot, say so; that is also a finding.</li></ol><p><strong>Deliverable:</strong> signatures + import path + one honest unknown.</p></article>
+
+<article class="card"><span class="no">03 · DYNAMIC · LLDB</span><h2>Interrogate the room</h2><pre>// harness.c — your own process, benign
+#include &lt;stdio.h&gt;
+#include &lt;mach-o/dyld.h&gt;
+int main(void){
+  uint32_t n = _dyld_image_count();
+  printf("count=%u\n", n);
+  for(uint32_t i=0;i&lt;n;i++){
+    printf("%u slide=%ld name=%s\n", i,
+      (long)_dyld_get_image_vmaddr_slide(i),
+      _dyld_get_image_name(i));
+  }
+  return 0;
+}</pre><pre>clang harness.c -o harness
+lldb ./harness
+(lldb) breakpoint set --name _dyld_image_count
+(lldb) breakpoint set --name main
+(lldb) run
+(lldb) finish
+(lldb) register read
+(lldb) image list
+(lldb) expr -- (unsigned)_dyld_image_count()
+(lldb) expr -- (const char*)_dyld_get_image_name(0)</pre><p>Cross-check LLDB's <code>image list</code> against your loop. Where they disagree, explain — do not average them and move on.</p></article>
+
+<article class="card"><span class="no">04 · THE SLIDE</span><h2>Name, header, slide</h2><p>Pick one image that is not your harness. Establish, with evidence:</p><ol><li>Its index and full name/path, and how you know the name belongs to that index.</li><li>Its Mach-O header address via <code>_dyld_get_image_header</code>.</li><li>Its slide via <code>_dyld_get_image_vmaddr_slide</code>.</li><li>The arithmetic relating header address, the image's preferred <code>__TEXT</code> vmaddr, and slide — derived, not asserted.</li><li>One independent cross-check (LLDB <code>image list</code>, <code>vmmap</code>, or segment inspection).</li></ol><p class="note">A slide copied from a printout is a rumour. A slide you can recompute two ways is a result.</p></article>
+</section>
+
+<section class="stretch"><div class="kicker">Feature · Stretch goal (+ up to 15)</div><h2>Make the count move</h2><p>Change the harness so the image count changes — link an extra framework, or <code>dlopen</code> a system library at runtime — then predict the direction and rough size of the change <em>before</em> running it. Report prediction, observation, and why transitive dependencies did or did not appear. Bonus dry wit is permitted; bonus hand-waving is not.</p>
+<label>Stretch prediction (before running)<input id="stretchPred" placeholder="I predict the count will… because…"></label>
+<label>Stretch observation + explanation<textarea id="stretchObs" placeholder="What changed, what did not, and why…"></textarea></label></section>
+
+<section class="submit"><form id="form"><div class="kicker">05 · Submit</div><h2>Hand in the photocopy</h2>
+<label>Enumeration method<textarea required minlength="40" placeholder="Harness, API calls, index handling, how you avoided assuming a fixed count…"></textarea></label>
+<label>Name + slide derivation<textarea required minlength="40" placeholder="How name, header, preferred vmaddr and slide relate; your cross-check…"></textarea></label>
+<label>Where LLDB and your loop disagreed (or agreed)<textarea required minlength="25" placeholder="image list vs. enumeration…"></textarea></label>
+<label>Confidence<select required><option value="">Choose</option><option>Observed + cross-checked</option><option>Observed once</option><option>Derived only</option></select></label>
+<label class="check"><input type="checkbox" id="ownProcess"> I enumerated only my own harness process.</label>
+<button type="submit">Run demo grading</button><p class="small">Demo grading only: completeness + method fields. No answers or observed values are embedded in this page. Real pass mark: 75, graded on method.</p></form>
+<div><div class="kicker">Demo result</div><h2>Editor's red pen</h2><div class="result" id="result">The count depends on your harness, so this demo cannot — and will not — check a number. It checks whether you described a method worth trusting.</div><div class="meter"><i id="bar"></i></div><p class="small" id="score">Demo score: —</p></div></section>
+</main>
+<footer><span>Daily RE · V11 · Hard · 90 min</span><span>Verified on magnus · 22 Dec 2026 · values withheld</span><a href="../../">Back to all exercises ↑</a></footer>
+</div><script>
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+const fields=[...e.target.querySelectorAll('textarea,select')].filter(x=>x.value.trim().length>=25).length;
+const stretch=(document.getElementById('stretchPred').value.trim().length>10?1:0)+(document.getElementById('stretchObs').value.trim().length>25?1:0);
+const own=document.getElementById('ownProcess').checked?1:0;
+let score=Math.round((fields/4)*70+(stretch/2)*15+own*15);
+document.getElementById('bar').style.width=score+'%';
+document.getElementById('score').textContent='Demo score: '+score+' / 100 · Method fields '+fields+'/4 · Stretch '+stretch+'/2';
+document.getElementById('result').innerHTML=(score>=75?'<strong>Demo pass range.</strong>':'<strong>Demo: not yet.</strong>')+' Method, not memorised numbers, is what counts here. '+(stretch<2?'The stretch goal is still on the table.':'Stretch attempted — prediction before observation, as nature intended.');
+});
+</script></body></html>

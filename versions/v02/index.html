@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V02 — SecRandomCopyBytes · Daily RE</title>
+<style>
+:root{--bg:#050505;--ink:#f4f1ea;--mut:#8f8a80;--red:#ff2b1f;--line:#232320;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+a{color:var(--ink)}a:hover{color:var(--red)} .wrap{max-width:880px;margin:0 auto;padding:0 24px 72px}
+header{border-bottom:1px solid var(--line)}nav{max-width:880px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none}.dim{color:var(--mut)}
+.rule{height:6px;background:var(--red);margin:0}
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:end}
+.big{font-size:clamp(150px,30vw,270px);line-height:.78;font-weight:900;letter-spacing:-.06em;color:var(--ink)}
+.big span{color:var(--red)}
+.eyebrow{font-family:var(--mono);color:var(--red);letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.02;margin:12px 0;letter-spacing:-.025em;word-break:break-word}
+.lede{color:#cfcabf;font-size:18px;max-width:58ch}.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.badge{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:#d8d3c8}
+.badge.hot{background:var(--red);border-color:var(--red);color:#fff;font-weight:800}
+.timer{margin:34px 0 6px;border:1px solid var(--line);padding:20px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.clock{font-family:var(--mono);font-size:52px;font-weight:800;letter-spacing:.02em;line-height:1}.clock.low{color:var(--red)}
+.timer p{margin:0;color:var(--mut);font-size:14px;max-width:34ch}
+button{cursor:pointer;border-radius:999px;padding:11px 19px;font-weight:800;font-family:var(--sans);border:1px solid var(--ink);background:transparent;color:var(--ink)}
+button:hover{border-color:var(--red);color:var(--red)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn-main{background:var(--red);border-color:var(--red);color:#fff;font-size:16px;padding:15px 26px}.btn-main:hover{background:#ff4438;color:#fff}
+section{margin-top:52px}.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:18px}
+.sec-head .n{font-family:var(--mono);color:var(--red);font-weight:800;font-size:15px;letter-spacing:.1em}
+h2{font-size:28px;margin:0;letter-spacing:-.02em}.sec-head p{margin:0 0 0 auto;color:var(--mut);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+p.body,li{color:#d6d1c6}code{font-family:var(--mono);color:#ffb3ad;background:#171111;padding:2px 6px;border-radius:4px;font-size:.92em}
+.predict{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.predict strong{font-family:var(--mono);color:var(--red);letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.predict p{font-size:19px;margin:10px 0 0}
+pre{background:#0b0b0a;border:1px solid var(--line);border-left:4px solid var(--red);padding:20px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.7;color:#e9e4d8}
+.k{color:#ff8a80}.s{color:#f4f1ea}.c{color:#6f6a60}.f{color:#fff;font-weight:700}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+ol.steps li:before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:26px;font-weight:800;color:var(--red);line-height:1.1}
+ol.steps strong{color:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+label{display:grid;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+input{background:#0b0b0a;border:1px solid #33322e;color:var(--ink);padding:14px;font-size:16px;font-family:var(--mono);border-radius:2px}
+input::placeholder{color:#5d594f}input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 2px #ff2b1f55}
+.note{color:var(--mut);font-size:13.5px}
+.score{display:none;margin-top:26px;border-top:6px solid var(--red);padding-top:20px;align-items:center;gap:26px}
+.score.show{display:flex}.score-num{font-family:var(--mono);font-size:76px;font-weight:900;line-height:1}
+.bar{height:8px;background:#22211f;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;color:var(--mut);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.big{font-size:150px}form{grid-template-columns:1fr}.sec-head{flex-wrap:wrap}.sec-head p{margin:0}footer{flex-direction:column}}
+</style></head><body>
+<header><nav><a href="../../">← Gallery</a><span class="dim">Daily RE / Day 003</span><a href="#submit">Submit ↓</a></nav></header>
+<div class="rule" aria-hidden="true"></div>
+<main class="wrap">
+<div class="hero">
+<div class="big" aria-hidden="true">03<span>.</span></div>
+<div>
+<div class="eyebrow">Variant 02 · Raven-black</div>
+<h1>SecRandom<br>CopyBytes</h1>
+<p class="lede"><strong>Goal:</strong> trace one call that fills a buffer with random bytes — who asks, how many, and what the return code actually tells you. One breakpoint. Fifteen minutes. No hand-waving.</p>
+<div class="badges"><span class="badge hot">V02</span><span class="badge">Warm-up</span><span class="badge">15 min</span><span class="badge">Pass mark 60</span><span class="badge">1 breakpoint</span></div>
+</div></div>
+
+<div class="timer" aria-label="Countdown timer">
+<div class="clock" id="clock">15:00</div>
+<div><p>The warm-up clock. Start it when you open the binary; stop when you've read the return register. Speed is data, not pressure.</p>
+<p style="margin-top:12px"><button id="timerBtn" type="button">Start timer</button> <button id="timerReset" type="button">Reset</button></p></div>
+</div>
+
+<section><div class="predict"><strong>Predict first</strong>
+<p>Before you run it: which argument names the random source, which one is the byte count, and what should the return value be on success? Write the three answers down — then go prove them.</p></div></section>
+
+<section id="static"><div class="sec-head"><span class="n">01</span><h2>Static</h2><p>Security framework</p></div>
+<p class="body">Find <code>SecRandomCopyBytes</code> in the Security framework in your RE tool. Read the signature cold and map every parameter to a register before touching LLDB:</p>
+<ul>
+<li>The first argument is a reference to a random source — the harness passes <code>kSecRandomDefault</code>. What is that symbol, and where does it live?</li>
+<li>The second argument is a count. The third is a pointer. Which is which in the disassembly, and how can you tell without the header?</li>
+<li>The return type is a status code, not a byte count. Note the type name — you'll check its value dynamically.</li>
+</ul>
+<p class="body">Cross-check against Apple's documentation for <code>kSecRandomDefault</code>, then close the docs. The register read is the proof.</p>
+</section>
+
+<section id="dynamic"><div class="sec-head"><span class="n">02</span><h2>Dynamic · LLDB</h2><p>One breakpoint</p></div>
+<p class="body">Benign harness: it requests random bytes into a stack buffer and prints the status. Nothing else.</p>
+<pre><span class="c">// harness.c — benign: fills a buffer, prints status</span>
+<span class="k">#include</span> &lt;Security/Security.h&gt;
+<span class="k">#include</span> &lt;stdio.h&gt;
+<span class="k">#include</span> &lt;stdint.h&gt;
+
+<span class="k">int</span> <span class="f">main</span>(<span class="k">void</span>) {
+    uint8_t buf[32];
+    OSStatus st = <span class="f">SecRandomCopyBytes</span>(
+        kSecRandomDefault, <span class="k">sizeof</span>(buf), buf);
+    printf(<span class="s">"status=%d first=%02x\n"</span>, (int)st, buf[0]);
+    <span class="k">return</span> 0;
+}
+<span class="c">// clang -framework Security harness.c -o harness</span></pre>
+<ol class="steps">
+<li><div><strong>Set the single breakpoint.</strong> <code>lldb ./harness</code>, then <code>b SecRandomCopyBytes</code> and <code>run</code>. One breakpoint is the whole structure of this exercise.</div></li>
+<li><div><strong>Read the arguments at entry.</strong> Inspect the first three argument registers (<code>$x0</code>, <code>$x1</code>, <code>$x2</code> on arm64). Identify which holds the <code>kSecRandomDefault</code> reference, which holds the count, and which points at the buffer. Note the count value you observe.</div></li>
+<li><div><strong>Step out and read the return.</strong> <code>finish</code>, then read the return register. Record the status code exactly as observed — success and failure are distinguished by this value alone.</div></li>
+<li><div><strong>Sanity-check the buffer.</strong> Examine a few bytes at the buffer pointer after return and confirm they were written. Run it again: the bytes should differ, the status should not.</div></li>
+</ol></section>
+
+<section id="submit"><div class="sec-head"><span class="n">03</span><h2>Submit</h2><p>Pass ≥ 60</p></div>
+<p class="body">Report what the registers showed. <span class="note">This page runs <strong>demo grading</strong> only — completeness in, animated score out. Real grading is against hashed answers elsewhere; no answers are stored in this file.</span></p>
+<form id="gradeForm">
+<label>Random source argument<input name="src" placeholder="symbol / register observed" autocomplete="off"></label>
+<label>Byte count observed<input name="count" inputmode="numeric" placeholder="value in count register" autocomplete="off"></label>
+<label>Return code observed<input name="rc" placeholder="status value after finish" autocomplete="off"></label>
+<label>Which register held the buffer?<input name="reg" placeholder="register name" autocomplete="off"></label>
+</form>
+<p style="margin-top:22px"><button class="btn-main" id="gradeBtn" type="button">Run demo grading</button></p>
+<div class="score" id="score" aria-live="polite">
+<div class="score-num" id="scoreNum">0</div>
+<div style="flex:1"><strong id="scoreMsg">Demo score</strong><div class="bar"><i id="barFill"></i></div>
+<p class="note">Demo grading reflects fields completed, not correctness. Pass mark for real grading: 60.</p></div>
+</div></section>
+
+<footer><span>Daily RE · V02 · Day 003</span><span>Predict → break → read → rerun</span><a href="../../">← Gallery</a></footer>
+</main>
+<script>
+let remain=15*60,timer=null;const clock=document.getElementById('clock'),tBtn=document.getElementById('timerBtn');
+function draw(){const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+clock.textContent=m+':'+s;clock.classList.toggle('low',remain<=60);}
+tBtn.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;tBtn.textContent='Resume timer';}
+else{timer=setInterval(()=>{if(remain>0){remain--;draw();}else{clearInterval(timer);timer=null;tBtn.textContent='Time — reset to retry';}},1000);tBtn.textContent='Pause timer';}});
+document.getElementById('timerReset').addEventListener('click',()=>{clearInterval(timer);timer=null;remain=15*60;draw();tBtn.textContent='Start timer';});
+draw();
+document.getElementById('gradeBtn').addEventListener('click',()=>{
+const inputs=[...document.querySelectorAll('#gradeForm input')];
+const filled=inputs.filter(i=>i.value.trim()).length,target=Math.round(filled/inputs.length*100);
+const box=document.getElementById('score');box.classList.add('show');
+document.getElementById('barFill').style.width=target+'%';
+const num=document.getElementById('scoreNum'),t0=performance.now();
+(function tick(t){const p=Math.min(1,(t-t0)/900);num.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);})(t0);
+document.getElementById('scoreMsg').textContent=filled===inputs.length?'Demo complete — ready for real grading (pass ≥ 60)':'Demo: '+filled+' of '+inputs.length+' fields completed';
+box.scrollIntoView({behavior:'smooth',block:'nearest'});});
+</script></body></html>

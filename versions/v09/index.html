@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily RE — CoreText, a museum label · v09</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111014;color:#ece7df;font:17px/1.65 Georgia,'Times New Roman',serif}
+a{color:#ff7847}.wall{max-width:1120px;margin:auto;padding:28px 22px 40px;
+background:radial-gradient(900px 420px at 30% 0%,#2a2433 0%,#111014 62%)}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.badge{display:inline-block;padding:5px 11px;border:1px solid #ff7847;color:#ffb59d}.badge.fill{background:#ff7847;color:#1c0d06;border-color:#ff7847}
+.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;margin-top:54px}@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.art{background:#17141d;border:1px solid #332c42;padding:34px;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.art .glyphs{font-size:clamp(54px,9vw,104px);line-height:1.05;letter-spacing:.02em;color:#f4efe6}
+.art .glyphs em{color:#ff7847;font-style:normal}.caption{margin-top:22px;color:#a79fb4;font:14px/1.5 system-ui,sans-serif}
+.label{background:#f2ecdf;color:#211d18;padding:30px 30px 24px;box-shadow:14px 14px 0 #ff7847;align-self:start}
+.label .kicker{font:800 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c2410c}
+.label h1{font-size:36px;line-height:1.08;margin:10px 0 6px;font-weight:500}
+.label .meta{font:14px/1.6 system-ui,sans-serif;color:#5c554b;border-bottom:1px solid #cfc4ae;padding-bottom:14px}
+.label p{font-size:16px}.concept{border:2px solid #c2410c;padding:12px 14px;font:700 14px/1.5 system-ui,sans-serif;color:#7c2d12;background:#fff7ed}
+section{margin-top:44px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{border-top:3px solid #ff7847;background:#17141d;padding:24px}.card h2{margin:4px 0 10px;font-weight:500;font-size:26px}
+.kicker{font:800 12px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ff7847}
+code{font-family:ui-monospace,Menlo,monospace;color:#ffb59d;font-size:.92em}pre{background:#0c0a10;border:1px solid #332c42;padding:16px;overflow:auto;font-size:14px}
+.hint{border-left:4px solid #2dd4bf;background:#0e1a18;padding:12px 16px;margin:12px 0;font:15px/1.55 system-ui,sans-serif}
+.hint b{color:#2dd4bf}label{display:block;margin:14px 0 6px;font:700 15px system-ui,sans-serif}
+input{width:100%;background:#0c0a10;border:1px solid #4a405e;color:#fff;padding:12px;font:16px system-ui,sans-serif}
+button{margin-top:16px;background:#ff7847;color:#1c0d06;border:0;padding:13px 20px;font:800 15px system-ui,sans-serif;cursor:pointer}
+.result{display:none;margin-top:14px;padding:14px;border:1px dashed #2dd4bf;font:15px system-ui,sans-serif}
+.note{color:#a79fb4;font:14px/1.55 system-ui,sans-serif}footer{margin-top:46px;border-top:1px solid #332c42;padding-top:16px;color:#8d849e;font:13px system-ui,sans-serif}li{margin:8px 0}
+</style></head><body><main class="wall">
+<nav class="top"><a href="../../">← Daily RE index</a><span><span class="badge fill">Variant v09</span> <span class="badge">Warm-up · 15 min</span> <span class="badge">Pass 60</span></span></nav>
+
+<div class="layout">
+<div class="art" aria-label="Typographic artwork">
+<svg width="72" height="10" viewBox="0 0 72 10" aria-hidden="true"><rect width="72" height="4" fill="#ff7847"/><rect y="7" width="40" height="3" fill="#2dd4bf"/></svg>
+<div class="glyphs">Aa <em>Gg</em><br>Rr Qq<br>fi ﬂ</div>
+<p class="caption">Original typographic composition. Ligatures and shaped runs are the exhibit: characters go in, glyphs come out — and the counts need not match.</p>
+</div>
+
+<aside class="label">
+<div class="kicker">Daily RE · Gallery of Frameworks</div>
+<h1>CoreText:<br>counting glyphs</h1>
+<div class="meta">CTFont / CTLine · macOS · arm64<br>Warm-up, 15 minutes · Pass 60 · Hints always on</div>
+<p><strong>Goal:</strong> build a line of text with CoreText, then use LLDB to observe how many glyphs the shaped line actually contains — and why that can differ from the character count.</p>
+<p class="concept">CONCEPT EXERCISE — values to be verified on magnus before grading. Treat every number you find as provisional until that verification pass.</p>
+</aside>
+</div>
+
+<section><div class="kicker">Predict first</div>
+<p style="font-size:19px;max-width:820px">For the string in the harness: will glyph count equal character count, exceed it, or fall short? Which characters are most likely to merge or split during shaping? Write the prediction before you run.</p>
+<div class="hint"><b>Hint — always on:</b> think ligatures (“fi”), combining marks, and emoji sequences. Shaping is where counts diverge.</div></section>
+
+<section class="cols">
+<div class="card"><div class="kicker">Section 1</div><h2>Static — read the label</h2>
+<ol><li>Find the CoreText imports: <code>CTFontCreateWithName</code>, <code>CTLineCreateWithAttributedString</code>, <code>CTLineGetGlyphCount</code>.</li>
+<li>Trace which object owns the glyphs: font, attributed string, or line?</li>
+<li>Note the return type of the glyph-count call and where it will appear on arm64.</li></ol>
+<div class="hint"><b>Hint:</b> the line, not the font, is the shaped result. Start your graph there.</div></div>
+
+<div class="card"><div class="kicker">Section 2</div><h2>Dynamic — LLDB</h2>
+<pre><code>#import &lt;CoreText/CoreText.h&gt;
+#import &lt;Foundation/Foundation.h&gt;
+int main(void){ @autoreleasepool{
+  CTFontRef f = CTFontCreateWithName(
+    CFSTR("Helvetica"), 24, NULL);
+  NSDictionary *a = @{
+    (id)kCTFontAttributeName:(id)f};
+  NSAttributedString *s =
+    [[NSAttributedString alloc]
+      initWithString:@"office fi"
+          attributes:a];
+  CTLineRef line =
+    CTLineCreateWithAttributedString(
+      (CFAttributedStringRef)s);
+  NSLog(@"glyphs=%ld",
+    (long)CTLineGetGlyphCount(line));
+} }</code></pre>
+<ol><li>Build: <code>clang -g -O0 -framework CoreText -framework Foundation harness.m -o harness</code></li>
+<li><code>breakpoint set --name CTLineGetGlyphCount</code>, then <code>run</code>.</li>
+<li>Inspect the line argument register; <code>finish</code> and read the return register.</li>
+<li>Compare glyph count vs. character count; explain any difference.</li></ol>
+<div class="hint"><b>Hint:</b> if counts match, change one thing — add a ligature-prone pair or a combining accent — and re-run. That delta is the lesson.</div></div>
+</section>
+
+<section class="card"><div class="kicker">Submit</div><h2>Your label notes</h2>
+<label>1 · Character count of the harness string</label><input id="a1" autocomplete="off">
+<label>2 · Glyph count observed in LLDB (provisional — concept exercise)</label><input id="a2" autocomplete="off">
+<label>3 · Which register held the count on return?</label><input id="a3" autocomplete="off">
+<label>4 · Why do the counts match or differ?</label><input id="a4" autocomplete="off">
+<button id="demo">Grade — DEMO ONLY</button><div class="result" id="out" role="status"></div>
+<p class="note">Demo grading only checks completeness and contains no answers. Real grading (pass 60) waits on magnus verification of this concept exercise.</p></section>
+
+<footer>Daily RE · v09 museum-label variant · Concept exercise — values to be verified on magnus before grading · Original SVG/type composition · No external assets.</footer>
+</main><script>
+document.getElementById('demo').onclick=()=>{const ids=['a1','a2','a3','a4'];const n=ids.filter(id=>document.getElementById(id).value.trim()).length;const o=document.getElementById('out');o.style.display='block';o.textContent=`DEMO: ${n}/${ids.length} fields filled. Not a real grade — this concept exercise needs magnus verification before grading (pass 60).`};
+</script></body></html>

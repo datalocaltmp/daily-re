@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily RE — v16 · Contacts vCard Census</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0a0d10;color:#e8edf0;font:16px/1.55 ui-sans-system,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#35e0c8}code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:#0a0d10ee;border-bottom:3px solid #e63b2e;backdrop-filter:blur(8px)}
+.top a{text-decoration:none;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#fff}.top a b{color:#ffb400}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{font:700 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border:1px solid #3a454d;border-radius:999px}.badge.hot{background:#e63b2e;border-color:#e63b2e;color:#fff}.badge.gold{background:#ffb400;color:#111;border-color:#ffb400}
+.ruler{position:sticky;top:53px;z-index:4;background:#11171c;border-bottom:1px solid #2a343c;color:#7d8b94;font:11px ui-monospace,monospace;padding:6px 22px 6px 218px;white-space:nowrap;overflow:hidden}
+.shell{display:grid;grid-template-columns:196px minmax(0,1fr);min-height:100vh}
+.gutter{background:#0e1318;border-right:1px solid #26313a;padding:28px 14px;color:#5f7180;font:11.5px/1.9 ui-monospace,monospace;overflow:hidden;user-select:none}
+.gutter .off{color:#ffb400}.gutter .hi{color:#35e0c8}.gutter .red{color:#ff6a5e}
+main{padding:42px clamp(22px,5vw,72px) 70px;max-width:1040px}
+.kicker{color:#35e0c8;font:800 12px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,72px);line-height:.95;letter-spacing:-.04em;margin:12px 0 16px;max-width:11ch}h1 em{color:#ffb400;font-style:normal}
+.lede{font-size:19px;color:#b9c4cb;max-width:68ch}.concept{border-left:6px solid #ffb400;background:#1a1608;padding:14px 18px;margin:24px 0;color:#ffe1a0}
+.crest{display:flex;gap:0;margin:28px 0;border:1px solid #2a343c}.crest div{height:72px;flex:1}.c1{background:#e63b2e}.c2{background:#ffb400}.c3{background:#0e7c86}.c4{background:#e8edf0}.c5{background:#24313a}
+section{margin:46px 0;padding-top:8px}h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}h2 .n{color:#e63b2e;font-family:ui-monospace,monospace;font-size:15px;vertical-align:super;margin-right:10px}
+.sub{color:#93a3ad;margin-top:0;max-width:70ch}
+.card{background:#12181e;border:1px solid #28333c;border-radius:14px;padding:20px 22px;margin:16px 0}
+pre{background:#070a0c;border:1px solid #26313a;border-radius:10px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.65;color:#cfe8e2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-weight:700;margin:14px 0 6px}textarea,input,select{width:100%;background:#0a0f13;color:#fff;border:1px solid #35434e;border-radius:9px;padding:12px;font:inherit}textarea{min-height:92px}textarea:focus,input:focus,select:focus{outline:2px solid #35e0c8;outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #28333c;vertical-align:top}th{color:#ffb400;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.btn{display:inline-block;background:#e63b2e;color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:900;cursor:pointer;font-size:16px}.btn:hover{background:#ff4b3a}.btn.alt{background:#0e7c86}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#1d2a32;color:#9fdcd2;font:700 11px ui-monospace,monospace}
+.result{display:none;margin-top:18px;border:2px solid #35e0c8;border-radius:14px;padding:20px;background:#0b1a18}.score{font-size:52px;font-weight:900;line-height:1}.bar{height:12px;background:#26313a;border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e63b2e,#ffb400,#35e0c8);width:0;transition:width .6s}
+footer{border-top:1px solid #28333c;padding:28px clamp(22px,5vw,72px);color:#84939d;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.shell{grid-template-columns:64px minmax(0,1fr)}.gutter{font-size:9px;padding:20px 6px}.ruler{padding-left:80px}main{padding:30px 18px}}
+</style></head><body>
+<header class="top"><a href="../../">← Daily RE <b>/ Archive</b></a><div class="badges"><span class="badge hot">Variant v16</span><span class="badge gold">Hard · 90 min</span><span class="badge">Pass 75</span></div></header>
+<div class="ruler">0000&nbsp;&nbsp;0010&nbsp;&nbsp;0020&nbsp;&nbsp;0030&nbsp;&nbsp;0040&nbsp;&nbsp;0050&nbsp;&nbsp;0060&nbsp;&nbsp;0070&nbsp;&nbsp;0080&nbsp;&nbsp;0090&nbsp;&nbsp;00A0&nbsp;&nbsp;00B0&nbsp;&nbsp;00C0&nbsp;&nbsp;00D0&nbsp;&nbsp;00E0&nbsp;&nbsp;00F0&nbsp;&nbsp;0100</div>
+<div class="shell">
+<aside class="gutter" aria-hidden="true" id="gutter"></aside>
+<main>
+<p class="kicker">Day concept · Contacts · Benign record parsing</p>
+<h1>Read the card. <em>Map the gates.</em></h1>
+<p class="lede"><strong>Goal:</strong> census how a benign vCard record is recognised, routed, and parsed — from file sniffing to field extraction — using only ordinary, well-formed contact cards. No malformed inputs, no trigger hunting: this is defensive parser literacy.</p>
+<div class="concept"><strong>CONCEPT — UNVERIFIED.</strong> Framework behaviour, symbol names, and routing below are a design concept for a future exercise. Nothing here has been confirmed against a live binary yet; treat every claim as a hypothesis to test, not a fact to memorise.</div>
+<div class="crest" aria-hidden="true"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div><div class="c5"></div></div>
+
+<section id="predict"><h2><span class="n">01</span>Predict first</h2><p class="sub">Before opening a disassembler, commit to a model. Prediction is graded on reasoning, not luck.</p>
+<div class="card">
+<label>Where do you expect the first gate to live — extension, MIME sniff, or content scan? Why?</label><textarea data-q placeholder="I expect… because…"></textarea>
+<label>Which fields do you expect to be parsed eagerly vs lazily?</label><textarea data-q placeholder="Eager: …  Lazy: …"></textarea>
+<label>What would prove your model wrong in LLDB?</label><textarea data-q placeholder="If I see … then…"></textarea>
+</div></section>
+
+<section id="static"><h2><span class="n">02</span>Static — census the parser</h2><p class="sub">Work the route table. For each front-end × benign variant, identify the gate that selects the path <em>before</em> tracing consequences.</p>
+<div class="card" style="overflow:auto"><table>
+<tr><th>Front-end</th><th>Benign variant</th><th>Gate to identify</th><th>Evidence to record</th></tr>
+<tr><td>File import</td><td><span class="pill">.vcf</span> single card</td><td>Extension vs content check</td><td>Caller + comparison site</td></tr>
+<tr><td>File import</td><td>Multi-card bundle</td><td>Record separator handling</td><td>Loop entry / exit condition</td></tr>
+<tr><td>Drag &amp; drop / paste</td><td>Plain-text card</td><td>Type declaration accepted?</td><td>Accepted-type list location</td></tr>
+<tr><td>Sync / account import</td><td>Server-supplied card</td><td>Trust boundary placement</td><td>Where validation runs</td></tr>
+<tr><td>Preview / QuickLook-style</td><td>Card with photo field</td><td>Thumbnail vs full parse</td><td>Which fields are touched</td></tr>
+</table></div>
+<div class="grid">
+<div class="card"><h3>Field census</h3><p>Enumerate the properties the parser recognises (name, phone, email, photo, notes…). For each: stored, transformed, or ignored? Cite the dispatch site.</p><textarea data-q placeholder="Property → disposition → evidence"></textarea></div>
+<div class="card"><h3>Encoding census</h3><p>How are line folding, quoted-printable, and charset declarations handled on benign cards? Note where decoding happens relative to field dispatch.</p><textarea data-q placeholder="Encoding → stage → evidence"></textarea></div>
+</div></section>
+
+<section id="dynamic"><h2><span class="n">03</span>Dynamic — LLDB harness</h2><p class="sub">Benign samples only: cards you author yourself with ordinary values. Record register/argument values at decision points, not just hit counts.</p>
+<pre>// harness.m — concept sketch, adapt to the real API once verified
+#import &lt;Foundation/Foundation.h&gt;
+int main(int argc, char **argv) {
+  @autoreleasepool {
+    NSData *d = [NSData dataWithContentsOfFile:@(argv[1])];
+    NSLog(@"bytes=%lu", (unsigned long)d.length);
+    // TODO(concept): call the verified public entry point here,
+    // log the resulting record count and field summary.
+  }
+}</pre>
+<div class="card"><h3>Breakpoint plan</h3>
+<pre>breakpoint set -n &lt;entry-point-once-verified&gt;
+breakpoint set -n &lt;gate-comparison-site&gt;
+breakpoint command add 2
+  register read x0 x1 x2
+  memory read --size 1 --format x --count 32 $x0
+  continue
+DONE</pre>
+<label>What did each benign variant actually do at the gate? (values, not vibes)</label><textarea data-q placeholder="Variant → observed values → route taken"></textarea>
+<label>Where did observation contradict your prediction?</label><textarea data-q></textarea></div></section>
+
+<section id="submit"><h2><span class="n">04</span>Submit</h2><p class="sub">Pass mark <strong>75 / 100</strong>. Rubric: gate identification 30 · field/encoding census 25 · dynamic evidence 30 · prediction-vs-observation 15.</p>
+<div class="card">
+<label>Your census summary (the one-paragraph version)</label><textarea data-q placeholder="The parser routes benign cards by…"></textarea>
+<label>Confidence</label><select id="conf"><option>Static only</option><option>Derived from disassembly</option><option>Observed live on benign inputs</option></select>
+<p><button class="btn" id="grade">Submit for demo grading</button></p>
+<div class="result" id="result" role="status"><p class="pill">DEMO GRADING — illustrative only</p><div class="score" id="score">—</div><div class="bar"><i id="bar"></i></div><p id="verdict"></p><p style="color:#93a3ad">This demo scores completeness of your write-up only. The real exercise grades against hashed answers server-side — no plaintext answers exist in this page.</p></div>
+</div></section>
+</main></div>
+<footer><span>Daily RE · v16 hex-margin · Defensive, benign-input parsing only</span><a href="../../">Back to archive ↑</a></footer>
+<script>
+// decorative hex gutter
+(()=>{const g=document.getElementById('gutter');let h='';const words=['4245 4749 4e3a','5643 4152 440d','5645 5253 494f','4e3a 332e 300d','464e 3a41 6461','2045 7861 6d70','6c65 0d0a 454e','443a 5643 4152','440d 0a00 0000'];for(let i=0;i<64;i++){const off=(i*16).toString(16).padStart(8,'0');const w=words[i%words.length];h+=`<span class="off">${off}</span> <span class="${i%9===0?'red':i%5===0?'hi':''}">${w}</span><br>`}g.innerHTML=h})();
+// demo grading: completeness only, no answers stored
+document.getElementById('grade').onclick=()=>{const qs=[...document.querySelectorAll('[data-q]')];const filled=qs.filter(q=>q.value.trim().length>=24).length;const depth=Math.min(1,qs.reduce((a,q)=>a+q.value.trim().length,0)/1600);const s=Math.round(55*(filled/qs.length)+45*depth);const r=document.getElementById('result');r.style.display='block';document.getElementById('score').textContent=s+' / 100';document.getElementById('bar').style.width=s+'%';document.getElementById('verdict').textContent=s>=75?'Demo pass (≥75). In the real run, evidence quality — not word count — decides.':'Demo below pass (75). Fill each section with observed evidence and resubmit.';r.scrollIntoView({behavior:'smooth',block:'center'})};
+</script></body></html>

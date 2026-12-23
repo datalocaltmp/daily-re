@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily RE — SQLite under LLDB · v07</title><style>
+*{box-sizing:border-box}body{margin:0;background:#07090c;color:#d7e0ea;font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:#3ee6c4}.wrap{max-width:980px;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #22303d;padding-bottom:14px}
+.badge{display:inline-block;padding:4px 10px;border:1px solid #3ee6c4;color:#07110e;background:#3ee6c4;font-weight:700}
+.badge.alt{background:#ffcf3f;border-color:#ffcf3f}.badge.dim{background:transparent;color:#9fb3c8;border-color:#34495e}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.02;margin:28px 0 10px;letter-spacing:-.04em;color:#fff}
+h1 span{color:#3ee6c4}.goal{font-size:18px;color:#b8c7d6;max-width:760px}
+.term{margin:26px 0;background:#0b1118;border:1px solid #263746;box-shadow:10px 10px 0 #123b35}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#111c26;border-bottom:1px solid #263746;color:#8fa6ba;font-size:13px}
+.dot{width:11px;height:11px;border-radius:50%}.r{background:#ff5c5c}.y{background:#ffcf3f}.g{background:#3ee6c4}
+pre{margin:0;padding:18px;overflow:auto;white-space:pre-wrap}.p{color:#3ee6c4}.c{color:#ffcf3f}.m{color:#7d93a9}.o{color:#e8f2fb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#0d141d;border:1px solid #263746;padding:20px}.card h2{margin:0 0 6px;color:#fff;font-size:22px}
+.kicker{color:#ffcf3f;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+ol,ul{padding-left:22px}li{margin:8px 0}code{color:#3ee6c4}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #263746;padding:9px;text-align:left}th{color:#07110e;background:#3ee6c4}
+label{display:block;margin:14px 0 6px;color:#fff;font-weight:700}input,textarea{width:100%;background:#07090c;border:1px solid #385066;color:#fff;padding:12px;font:inherit}
+textarea{min-height:150px}button{margin-top:16px;background:#ffcf3f;border:0;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer}
+button:hover{background:#3ee6c4}.note{color:#91a7bb;font-size:14px}.result{margin-top:14px;padding:14px;border:1px dashed #3ee6c4;display:none}
+footer{margin:34px 0 10px;padding-top:16px;border-top:1px solid #22303d;color:#7d93a9;font-size:13px}
+.predict{border-left:6px solid #ff5c5c;background:#160f14;padding:16px 18px;margin:22px 0}
+</style></head><body><main class="wrap">
+<nav class="top"><a href="../../">← Daily RE index</a><span><span class="badge">VARIANT v07</span> <span class="badge alt">JUNIOR · 30–45 MIN</span> <span class="badge dim">PASS 70</span></span></nav>
+<h1>SQLite, live<br>in the <span>debugger.</span></h1>
+<p class="goal"><strong>Goal:</strong> trace a tiny in-memory query from static symbols to live registers — version call, prepare, step, column — and prove each hop with LLDB evidence, not guesses.</p>
+<p class="note">Verified on magnus · 22 Dec 2026 · macOS 27.2.1 · arm64. Answer values are deliberately not printed on this page.</p>
+
+<section class="predict"><div class="kicker">Predict first — 2 minutes</div><p>Before you run anything, write down: (1) where the version string pointer will live on return, (2) whether <code>sqlite3_prepare_v2</code> or <code>sqlite3_step</code> does the actual row production, and (3) what changes in the statement handle between prepare and step. You will grade your prediction against the transcript.</p></section>
+
+<div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>lldb — sqlite_harness</span></div>
+<pre><span class="m"># a session should read like evidence</span>
+<span class="p">(lldb)</span> <span class="c">breakpoint set --name sqlite3_libversion</span>
+<span class="p">(lldb)</span> <span class="c">breakpoint set --name sqlite3_prepare_v2</span>
+<span class="p">(lldb)</span> <span class="c">breakpoint set --name sqlite3_step</span>
+<span class="p">(lldb)</span> <span class="c">run</span>
+<span class="o">… stop reason = breakpoint …</span>
+<span class="p">(lldb)</span> <span class="c">register read x0 x1 x2 x3</span>
+<span class="p">(lldb)</span> <span class="c">finish</span>  <span class="m"># then inspect the return register</span></pre></div>
+
+<div class="grid">
+<section class="card"><div class="kicker">Section 1</div><h2>Static — read the map</h2>
+<ol><li>In Ghidra / Binary Ninja / IDA, import the harness (or <code>libsqlite3</code>) and locate imports: <code>sqlite3_libversion</code>, <code>sqlite3_open</code>, <code>sqlite3_prepare_v2</code>, <code>sqlite3_step</code>, <code>sqlite3_column_text</code>, <code>sqlite3_finalize</code>.</li>
+<li>Sketch the call order. Which calls take a database handle, which take a statement handle?</li>
+<li>For <code>prepare_v2</code>, identify each argument slot in the disassembly: db, SQL text, length, out-statement, tail.</li>
+<li>Note one thing static analysis <em>cannot</em> tell you here — that is what Section 2 is for.</li></ol></section>
+
+<section class="card"><div class="kicker">Section 2</div><h2>Dynamic — LLDB</h2>
+<p>Harness:</p><pre style="padding:0"><code>#include &lt;sqlite3.h&gt;
+#include &lt;stdio.h&gt;
+int main(void){
+  sqlite3 *db; sqlite3_stmt *st;
+  printf("%s\n", sqlite3_libversion());
+  sqlite3_open(":memory:", &amp;db);
+  sqlite3_prepare_v2(db,
+    "SELECT 40+2", -1, &amp;st, 0);
+  if (sqlite3_step(st)==SQLITE_ROW)
+    printf("%s\n",
+      sqlite3_column_text(st,0));
+  sqlite3_finalize(st);
+  sqlite3_close(db);
+}</code></pre>
+<ol><li>Build: <code>cc -g -O0 harness.c -lsqlite3 -o harness</code></li>
+<li>Break on the three functions above; <code>run</code>.</li>
+<li>At each stop: <code>register read</code>, <code>bt</code>, then <code>finish</code> and read the return value.</li>
+<li>At <code>step</code>, step over and record the return code's meaning.</li></ol></section>
+</div>
+
+<section class="card" style="margin-top:18px"><div class="kicker">Evidence table</div><h2>Registers to capture</h2>
+<table><tr><th>Stop</th><th>Capture</th><th>Why</th></tr>
+<tr><td><code>sqlite3_libversion</code> return</td><td><code>x0</code> → string at address</td><td>Return-value convention</td></tr>
+<tr><td><code>sqlite3_prepare_v2</code> entry</td><td><code>x0–x4</code></td><td>Argument mapping vs. static read</td></tr>
+<tr><td><code>sqlite3_step</code> return</td><td><code>x0</code></td><td>Row-ready vs. done/error</td></tr></table></section>
+
+<section class="card" style="margin-top:18px"><div class="kicker">Submit</div><h2>Answers + transcript</h2>
+<label>1 · Version string observed in LLDB (from x0)</label><input id="a1" autocomplete="off" placeholder="paste what the debugger showed">
+<label>2 · prepare_v2 argument mapping (x0–x4)</label><input id="a2" autocomplete="off" placeholder="x0=… x1=…">
+<label>3 · sqlite3_step return + meaning</label><input id="a3" autocomplete="off">
+<label>4 · Column text observed</label><input id="a4" autocomplete="off">
+<label>Transcript paste — paste your LLDB session</label><textarea id="tx" placeholder="(lldb) breakpoint set …&#10;(lldb) run&#10;…"></textarea>
+<p class="note">Feature: transcript-paste submit — your pasted session is your proof of completion. In the live site it is checked alongside the fields above.</p>
+<button id="demo">Grade — DEMO ONLY</button><div class="result" id="out" role="status"></div>
+<p class="note">Demo grading only checks that fields are filled; it contains no answers and awards no real score. Pass mark on the live exercise: 70.</p></section>
+<footer>Daily RE · v07 terminal variant · Original layout &amp; SVG-free terminal styling · No external assets · Answers never printed in page source.</footer>
+</main><script>
+document.getElementById('demo').onclick=()=>{const ids=['a1','a2','a3','a4','tx'];const n=ids.filter(id=>document.getElementById(id).value.trim()).length;const o=document.getElementById('out');o.style.display='block';o.textContent=`DEMO: ${n}/${ids.length} fields filled. This is not a real grade — live grading (pass 70) happens outside this demo page.`};
+</script></body></html>

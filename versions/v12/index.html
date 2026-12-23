@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V12 — MALLOC_SIZE / SIZE CLASSES</title>
+<style>
+*{box-sizing:border-box}html{background:#000}body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;line-height:1.45}
+a{color:#fff}.wrap{max-width:1180px;margin:auto;padding:0 22px 56px}
+nav{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:stretch;border-bottom:8px solid #e2001a;padding:20px 0}
+nav a{font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:2px solid #fff;padding:10px 14px;justify-self:start}
+.badge{background:#e2001a;color:#fff;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:12px 16px}
+header{display:grid;grid-template-columns:2fr 1fr;border-bottom:2px solid #fff}
+.title{padding:42px 30px 34px 0;border-right:2px solid #fff}
+.kicker{color:#e2001a;font-weight:900;letter-spacing:.32em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(48px,8vw,104px);line-height:.86;letter-spacing:-.045em;margin:14px 0;text-transform:uppercase}
+h1 span{color:#e2001a}.dek{font-size:20px;max-width:680px;margin:0}
+.spec{display:grid;grid-template-rows:repeat(4,1fr)}
+.spec div{padding:16px 20px;border-bottom:1px solid #444}.spec div:last-child{border-bottom:0}
+.spec dt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#aaa}.spec dd{margin:4px 0 0;font-size:28px;font-weight:900}
+.verified{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:#fff;color:#000;padding:18px 22px;margin:28px 0}
+.verified .mark{background:#e2001a;color:#fff;font-weight:900;padding:10px 14px;letter-spacing:.14em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #fff;border-left:2px solid #fff;margin-top:28px}
+.cell{border-right:2px solid #fff;border-bottom:2px solid #fff;padding:28px}
+.cell.red{background:#e2001a}.num{font-size:13px;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:#e2001a}.red .num{color:#fff}
+h2{font-size:clamp(28px,4vw,42px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 16px}
+ol{padding-left:22px}li{margin:9px 0}code{font-family:ui-monospace,Menlo,monospace;background:#1a1a1a;color:#fff;padding:1px 5px}.red code{background:#000}
+pre{background:#0a0a0a;border:1px solid #555;border-top:8px solid #e2001a;padding:16px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,monospace;color:#f2f2f2;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #666;padding:12px;text-align:left;vertical-align:top}th{background:#fff;color:#000;text-transform:uppercase;letter-spacing:.14em;font-size:11px}td:first-child{font-family:ui-monospace,monospace;font-weight:700}
+input,textarea,select{width:100%;background:#000;border:1px solid #888;color:#fff;padding:11px;font:15px Helvetica,Arial,sans-serif}input:focus,textarea:focus,select:focus{outline:3px solid #e2001a;outline-offset:0}
+label{display:block;margin:18px 0 6px;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#ccc}
+.submit{display:grid;grid-template-columns:1.2fr .8fr;border:2px solid #fff;margin-top:34px}.submit form{padding:28px;border-right:2px solid #fff}.resultpane{padding:28px;background:#111}
+button{width:100%;background:#e2001a;color:#fff;border:0;padding:16px;font:900 14px Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}button:hover{background:#fff;color:#000}
+.result{border:1px dashed #fff;padding:18px;min-height:150px}.meter{height:14px;background:#333;margin:14px 0}.meter i{display:block;height:100%;width:0;background:#e2001a;transition:.4s}
+.small{font-size:13px;color:#bbb}footer{margin-top:40px;border-top:8px solid #e2001a;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+svg{width:100%;height:auto;display:block;margin:28px 0 0}
+@media(max-width:840px){header,.grid,.submit{grid-template-columns:1fr}.title{border-right:0;padding-right:0}.submit form{border-right:0;border-bottom:2px solid #fff}.verified{grid-template-columns:1fr}nav{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<nav><a href="../../">← All exercises</a><span class="badge">Variant V12 · Standard · 60 min · Pass 70</span></nav>
+<header><div class="title"><div class="kicker">Daily RE · libSystem · Allocator</div><h1>malloc<br><span>size</span><br>buckets</h1><p class="dek"><strong>Goal:</strong> determine how <code>malloc_size</code> reports the usable size of allocations from libSystem's allocator, map requested sizes to observed size classes, and explain the rounding rule your data supports.</p></div>
+<dl class="spec"><div><dt>Difficulty</dt><dd>Standard</dd></div><div><dt>Time</dt><dd>60 min</dd></div><div><dt>Pass mark</dt><dd>70 / 100</dd></div><div><dt>Evidence</dt><dd>Table + LLDB</dd></div></dl></header>
+
+<div class="verified"><span class="mark">Magnus-verified</span><p style="margin:0">Observed on magnus: the size class for a <code style="background:#eee;color:#000">malloc(100)</code> request was confirmed live. The answer is deliberately not printed — your table must produce it, and the method must generalise beyond one row.</p></div>
+
+<svg viewBox="0 0 1000 150" role="img" aria-label="Requested sizes rounding up into allocator buckets"><rect width="1000" height="150" fill="#000"/><g font-family="monospace" font-size="16"><rect x="20" y="55" width="90" height="55" fill="#fff"/><text x="42" y="90" fill="#000">req</text><rect x="150" y="40" width="150" height="70" fill="#e2001a"/><text x="180" y="82" fill="#fff">bucket</text><rect x="340" y="55" width="110" height="55" fill="#fff"/><text x="362" y="90" fill="#000">req +</text><rect x="490" y="40" width="150" height="70" fill="#e2001a"/><text x="520" y="82" fill="#fff">bucket</text><rect x="680" y="55" width="130" height="55" fill="#fff"/><text x="700" y="90" fill="#000">req ++</text><rect x="850" y="25" width="130" height="85" fill="none" stroke="#fff" stroke-width="3"/><text x="872" y="75" fill="#fff">larger</text></g><path d="M20 128 H980" stroke="#e2001a" stroke-width="6"/></svg>
+
+<main class="grid">
+<section class="cell"><div class="num">01 / Predict</div><h2>State the rounding rule you expect</h2><ol><li>Will <code>malloc_size</code> return exactly the requested size, or a rounded-up usable size?</li><li>Where do you expect bucket boundaries: powers of two, fixed increments, or a hybrid?</li><li>What should happen at very small requests, and at page-scale requests?</li><li>Does alignment alone explain the rounding, or is there allocator metadata / size-class policy on top?</li></ol><p>Commit to a rule before measuring. The table will grade the rule, not your confidence.</p></section>
+
+<section class="cell red"><div class="num">02 / Static</div><h2>Find it in libSystem</h2><ol><li>Locate <code>malloc</code>, <code>malloc_size</code>, and <code>free</code> exports reachable from libSystem.</li><li>Recover signatures and identify which library actually implements them.</li><li>Trace one hop from <code>malloc_size</code>: does it read allocator metadata, consult a zone, or compute from the pointer?</li><li>Note any size-class tables or constants you can genuinely identify. Label speculation.</li></ol><p><strong>Deliverable:</strong> symbols, implementing library, one call hop, one unknown.</p></section>
+
+<section class="cell"><div class="num">03 / Dynamic · LLDB</div><h2>Harness + breakpoints</h2><pre>// harness.c — benign allocations only
+#include &lt;stdlib.h&gt;
+#include &lt;malloc/malloc.h&gt;
+#include &lt;stdio.h&gt;
+int main(void){
+  size_t req[] = {1,16,32,64,100,128,
+                  256,512,1024,4096};
+  for(int i=0;i&lt;10;i++){
+    void *p = malloc(req[i]);
+    printf("req=%zu usable=%zu p=%p\n",
+           req[i], malloc_size(p), p);
+    free(p);
+  }
+  return 0;
+}</pre><pre>clang harness.c -o harness
+lldb ./harness
+(lldb) breakpoint set --name malloc
+(lldb) breakpoint set --name malloc_size
+(lldb) run
+(lldb) register read
+(lldb) finish
+(lldb) expr -- (size_t)malloc_size($rax)
+(lldb) continue</pre><p class="small">Verify argument/return registers for your architecture. Break on the 100-byte request specifically and inspect the pointer and returned usable size before <code>free</code>.</p></section>
+
+<section class="cell"><div class="num">04 / Analyse</div><h2>From rows to rule</h2><ol><li>Compute slack: usable minus requested, per row.</li><li>Find adjacent requests that share a bucket, and the smallest request that jumps to the next one. Add probe sizes around a boundary.</li><li>State the rounding rule your data supports, and where it breaks or changes regime.</li><li>Separate observation from inference: which rows did you measure, which boundaries did you interpolate?</li></ol><p>A table without a rule is bookkeeping. A rule without boundary probes is a slogan.</p></section>
+</main>
+
+<section style="margin-top:34px"><div class="num">Feature / Size-class table submit</div><h2>Requested → observed usable</h2><p>Enter only values you observed. The demo checker verifies internal consistency — usable size at least the request, and non-decreasing as requests grow — without embedding any expected answers.</p>
+<table><thead><tr><th>Requested (bytes)</th><th>Observed malloc_size</th><th>Slack (auto)</th><th>Notes</th></tr></thead><tbody id="rows"></tbody></table></section>
+
+<section class="submit"><form id="form"><div class="num">05 / Submit</div><h2>File the table</h2>
+<label>Rounding rule your data supports<textarea required minlength="30" placeholder="Buckets appear to… boundaries at… regime changes…"></textarea></label>
+<label>Static evidence<textarea required minlength="25" placeholder="Symbols, implementing library, one call hop from malloc_size…"></textarea></label>
+<label>Boundary probe — what you added and why<textarea required minlength="20" placeholder="Extra request sizes around a boundary…"></textarea></label>
+<label>Confidence<select required><option value="">Choose</option><option>Observed in LLDB + harness</option><option>Harness only</option><option>Derived only</option></select></label>
+<button type="submit">Run demo grading</button><p class="small">Demo grading only: table consistency + completeness. No expected size-class values are embedded in this page. Real pass mark: 70.</p></form>
+<div class="resultpane"><div class="num">Demo result</div><h2>Consistency check</h2><div class="result" id="result">Fill the size-class table from your own run, then check it. Inconsistent rows are flagged by position, never “corrected” toward a hidden answer.</div><div class="meter"><i id="bar"></i></div><p class="small" id="score">Demo score: —</p></div></section>
+
+<footer><span>Daily RE · V12 · Standard · 60 min</span><span>Magnus-verified · answer withheld</span><a href="../../">Back to all exercises ↑</a></footer>
+</div><script>
+const reqs=[1,16,32,64,100,128,256,512,1024,4096];
+const tbody=document.getElementById('rows');
+reqs.forEach(r=>{const tr=document.createElement('tr');
+tr.innerHTML='<td>'+r+'</td><td><input class="usable" data-req="'+r+'" type="number" min="0" inputmode="numeric" placeholder="observed"></td><td class="slack">—</td><td><input placeholder="optional"></td>';
+tbody.appendChild(tr);});
+tbody.addEventListener('input',()=>{document.querySelectorAll('.usable').forEach(inp=>{
+const v=parseInt(inp.value,10),cell=inp.closest('tr').querySelector('.slack');
+cell.textContent=isNaN(v)?'—':String(v-parseInt(inp.dataset.req,10));});});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+const vals=[...document.querySelectorAll('.usable')].map(x=>({req:+x.dataset.req,v:parseInt(x.value,10)}));
+const filled=vals.filter(x=>!isNaN(x.v));
+let consistent=0,prev=-1,problems=[];
+filled.forEach(x=>{let ok=x.v>=x.req&&x.v>=prev;if(ok)consistent++;else problems.push(x.req);prev=Math.max(prev,x.v);});
+const fields=[...e.target.querySelectorAll('textarea,select')].filter(x=>x.value.trim().length>=20).length;
+let score=Math.round((filled.length/reqs.length)*45+(filled.length?consistent/filled.length:0)*25+(fields/4)*30);
+document.getElementById('bar').style.width=score+'%';
+document.getElementById('score').textContent='Demo score: '+score+' / 100 · Rows '+filled.length+'/'+reqs.length+' · Consistent '+consistent+'/'+filled.length;
+document.getElementById('result').innerHTML=(score>=70?'<strong>Demo pass range.</strong>':'<strong>Demo: keep measuring.</strong>')+' Consistency only — this page contains no expected answers. '+(problems.length?'Check rows for requested sizes: '+problems.join(', ')+'.':'No consistency problems detected in filled rows.');
+});
+</script></body></html>

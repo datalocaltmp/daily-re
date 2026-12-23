@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V05 — Textile Bands · Daily RE Day 004 nw_endpoint</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101014;color:#f2ead8;font:16px/1.6 Georgia,serif}
+a{color:#ffd166}.wrap{max-width:1020px;margin:auto;padding:0 20px 0}
+.bands{height:54px;background:repeating-linear-gradient(90deg,#e63946 0 46px,#f4a261 46px 72px,#ffd166 72px 88px,#06d6a0 88px 134px,#118ab2 134px 160px,#7b2cbf 160px 206px)}
+.bands.thin{height:18px}.weave{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 6px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0;font-family:ui-monospace,Menlo,monospace}
+.brand{letter-spacing:.2em;text-transform:uppercase;font-size:12px}.brand b{color:#06d6a0;font-size:15px}
+nav a{border:1px solid #555;padding:7px 12px;text-decoration:none;color:#f2ead8}nav a:hover{background:#ffd166;color:#111}
+.hero{text-align:center;padding:34px 10px 8px}.kicker{font-family:ui-monospace,Menlo,monospace;color:#06d6a0;letter-spacing:.22em;text-transform:uppercase;font-size:11px}
+h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:12px 0}h1 em{color:#ffd166;font-style:normal}h1 .alt{color:#e63946}
+.badge{display:inline-block;background:#06d6a0;color:#07130e;font:700 13px ui-monospace,Menlo,monospace;padding:6px 14px;letter-spacing:.1em;transform:rotate(-1deg)}
+.goal{max-width:720px;margin:20px auto;font-size:18px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:26px 0}.meta div{padding:16px;text-align:center;color:#111}.meta div:nth-child(1){background:#e63946;color:#fff}.meta div:nth-child(2){background:#ffd166}.meta div:nth-child(3){background:#06d6a0}.meta div:nth-child(4){background:#118ab2;color:#fff}
+.meta small{display:block;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px}.meta strong{font-size:22px}
+.predict{border-top:8px solid #7b2cbf;border-bottom:8px solid #e63946;background:#17171f;padding:22px 26px;margin:28px 0}
+h2{font-size:32px;margin:0}h3{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffd166}
+section{margin:36px 0;background:#15151d;border:1px solid #2c2c3a}
+.sec-head{display:flex;gap:18px;align-items:center;padding:20px 24px;border-bottom:1px solid #2c2c3a}
+.swatch{width:52px;height:52px;flex:none;background:repeating-linear-gradient(0deg,#e63946 0 9px,#ffd166 9px 18px,#06d6a0 18px 27px,#118ab2 27px 36px,#7b2cbf 36px 45px,#f4a261 45px 52px)}
+.sec-body{padding:24px}
+ol.tasks{padding-left:22px}ol.tasks li{margin:14px 0}code{font-family:ui-monospace,Menlo,monospace;color:#7bf1d3;background:#0c0c12;padding:1px 6px}
+pre{background:#0a0a10;border:1px solid #2c2c3a;border-top:6px solid #06d6a0;padding:18px;overflow:auto;color:#d8fff2;font:13px/1.65 ui-monospace,Menlo,monospace}pre code{background:none;padding:0;color:inherit}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:18px 0}.roles div{padding:18px}.roles .driver{background:#2a1215;border-top:8px solid #e63946}.roles .navigator{background:#0d2229;border-top:8px solid #118ab2}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:12px 12px 12px 56px;border-bottom:1px dashed #33334a}.steps li:before{content:counter(s);position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#ffd166;color:#111;display:grid;place-items:center;font:700 15px ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b8b0a0}
+input,textarea{width:100%;margin-top:7px;background:#0c0c12;border:1px solid #44445c;color:#fff;padding:12px;font:15px ui-monospace,Menlo,monospace}input:focus,textarea:focus{outline:2px solid #06d6a0}
+button{background:#e63946;color:#fff;border:0;padding:15px 24px;font:700 15px ui-monospace,Menlo,monospace;cursor:pointer}button:hover{background:#ffd166;color:#111}
+#result{display:none;margin-top:16px;padding:16px;border:1px solid #06d6a0;color:#c9fff0}
+.swap{background:#1d1d2a;border:1px dashed #ffd166;padding:14px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+footer{padding:22px 0 30px;color:#b8b0a0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@media(max-width:720px){.meta{grid-template-columns:1fr 1fr}.grid,.roles{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bands weave" aria-hidden="true"></div>
+<div class="wrap">
+<header><div class="brand"><b>Daily RE</b> &nbsp; Textile Wall-Hanging Edition</div><nav><a href="../../">← Gallery</a> <a href="#submit">Submit ↓</a></nav></header>
+
+<div class="hero">
+<svg viewBox="0 0 360 150" width="min(420px,90%)" role="img" aria-label="Abstract spirit-subject: concentric sun eye over woven bands">
+<circle cx="180" cy="62" r="52" fill="none" stroke="#ffd166" stroke-width="7"/><circle cx="180" cy="62" r="32" fill="none" stroke="#e63946" stroke-width="7"/><circle cx="180" cy="62" r="13" fill="#06d6a0"/>
+<path d="M40 62h66M254 62h66M180 4v18M120 22l14 16M240 22l-14 16" stroke="#118ab2" stroke-width="7" stroke-linecap="round"/>
+<path d="M30 132h300" stroke="#7b2cbf" stroke-width="8"/><path d="M60 132l18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18 18-18 18 18" fill="none" stroke="#f4a261" stroke-width="5"/>
+</svg>
+<div class="kicker">Variant 05 · Day 004 · verified</div>
+<h1>Network<br><em>nw_endpoint</em> <span class="alt">✳</span></h1>
+<p><span class="badge">JUNIOR · 30–45 MIN · TEAM MODE</span></p>
+<p class="goal"><strong>Goal:</strong> Create an endpoint object and read back its host, port, and type — without ever opening a connection. Learn where an opaque Network-framework object keeps its answers, and which accessor asks which question.</p>
+</div>
+
+<div class="meta"><div><small>Variant</small><strong>V05</strong></div><div><small>Difficulty</small><strong>Junior</strong></div><div><small>Timebox</small><strong>30–45 min</strong></div><div><small>Mode</small><strong>Pair</strong></div></div>
+
+<div class="predict"><h3>Predict first — say it out loud to your pair</h3>
+<p>Before running anything: when you build an endpoint from a hostname and a port string, what do you think is stored — the strings as given, a resolved address, or something else? Which of host / port / type do you expect to be cheapest to read back, and why?</p>
+<label>Team prediction<textarea rows="3" placeholder="One prediction each, then agree on the team line."></textarea></label></div>
+
+<section><div class="sec-head"><div class="swatch" aria-hidden="true"></div><div><div class="kicker">Section 1</div><h2>Static — find the threads</h2></div></div><div class="sec-body">
+<p>Open the Network framework in Binary Ninja, Ghidra, or IDA (or its headers first — junior rules). Follow the colour bands: creation, then accessors.</p>
+<ol class="tasks">
+<li>Find the creation entry point that builds an endpoint from a host and port. Record its exact name and argument types.</li>
+<li>Find the three read-back accessors for <strong>host</strong>, <strong>port</strong>, and <strong>type</strong>. Note which return strings, which return numbers/enums, and who owns any returned string.</li>
+<li>Determine the set of endpoint <em>types</em> the type accessor can report, and which one a host/port endpoint should produce.</li>
+<li>Check: does creating an endpoint resolve DNS or open a socket? Find the evidence — a missing call is evidence too, if you show your search.</li>
+<li>Note the retain/release (or ARC) rules for the endpoint object itself.</li>
+</ol>
+<div class="roles">
+<div class="driver"><h3 style="color:#ff8fa3">Driver</h3><p>Hands on keyboard and debugger. Narrates every click. Owns the harness build and the breakpoint list.</p></div>
+<div class="navigator"><h3 style="color:#7bd3f7">Navigator</h3><p>Reads ahead, keeps the question list, challenges each claim: “show me where.” Owns the prediction and the submit draft.</p></div>
+</div>
+<div class="swap"><span id="swapText">Team mode: swap driver ↔ navigator at the section boundary.</span><button type="button" id="swapBtn" style="padding:9px 14px">We swapped ✓</button></div>
+</div></section>
+
+<section><div class="sec-head"><div class="swatch" aria-hidden="true"></div><div><div class="kicker">Section 2</div><h2>Dynamic — LLDB, no connection</h2></div></div><div class="sec-body">
+<p>Build the benign harness. It constructs an endpoint and interrogates it. It never connects, never sends, never resolves anything on the wire.</p>
+<pre><code>// harness.c — creates an endpoint object only. No connection.
+#include &lt;Network/Network.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    nw_endpoint_t ep = nw_endpoint_create_host("example.com", "443");
+    if (!ep) { puts("create failed"); return 1; }
+
+    const char *host = nw_endpoint_get_hostname(ep);
+    uint16_t    port = nw_endpoint_get_port(ep);
+    nw_endpoint_type_t type = nw_endpoint_get_type(ep);
+
+    printf("host=%s port=%u type=%d\n",
+           host ? host : "(null)", port, (int)type);
+    nw_release(ep);
+    return 0;
+}
+// cc harness.c -o harness -framework Network</code></pre>
+<h3>Breakpoint steps</h3>
+<ol class="steps">
+<li><code>lldb ./harness</code> — <code>breakpoint set --name nw_endpoint_create_host</code>, then <code>run</code>. Read the two string arguments as they cross.</li>
+<li><code>finish</code> and record the returned endpoint pointer. Step over the three accessor calls one at a time.</li>
+<li>After each accessor, print its return value (<code>register read</code> / <code>expr</code>). Which returns point into the object, and which are plain values?</li>
+<li>Break on each accessor in turn and re-run: confirm the endpoint pointer you pass in is the same object each time.</li>
+<li>While stopped, check for any connection activity: no <code>nw_connection_*</code> call exists in this program — verify that claim against the symbol list, not just the source.</li>
+</ol>
+<p style="color:#b8b0a0">Proof of completion: the three observed read-back values, the pointer identity check, and your no-connection evidence.</p>
+</div></section>
+
+<section id="submit"><div class="sec-head"><div class="swatch" aria-hidden="true"></div><div><div class="kicker">Submit</div><h2>Hang it on the wall</h2></div></div><div class="sec-body">
+<p>Submit as a pair — both names, one answer set. The live site grades hashed answers; this page holds no answer key.</p>
+<div class="grid">
+<label>Driver name<input data-q placeholder="Driver"></label>
+<label>Navigator name<input data-q placeholder="Navigator"></label>
+<label>Creation entry point<textarea rows="2" data-q placeholder="Name and argument types"></textarea></label>
+<label>Host / port / type accessors<textarea rows="2" data-q placeholder="Names, return kinds, string ownership"></textarea></label>
+<label>Endpoint types &amp; expected kind<textarea rows="2" data-q placeholder="The type set, and which one this is"></textarea></label>
+<label>No-connection evidence<textarea rows="2" data-q placeholder="How you proved nothing connected or resolved"></textarea></label>
+<label>Dynamic witness<textarea rows="2" data-q placeholder="Observed host, port, type values and pointer check"></textarea></label>
+<label>Prediction verdict<textarea rows="2" data-q placeholder="Where your prediction held or broke"></textarea></label>
+</div>
+<p style="margin-top:20px"><button id="grade" type="button">Demo grading — check completeness</button></p>
+<div id="result" role="status"></div>
+</div></section>
+
+<footer><span>Daily RE · Variant 05 · Textile Bands</span><span>Day 004 · nw_endpoint · Junior · 30–45 min · pair</span><a href="../../">← Back to gallery</a></footer>
+</div>
+<div class="bands weave" aria-hidden="true"></div>
+<script>
+let swapped=false;
+document.getElementById('swapBtn').addEventListener('click',e=>{swapped=!swapped;e.target.textContent=swapped?'Swapped ✓ (tap to undo)':'We swapped ✓';document.getElementById('swapText').textContent=swapped?'Roles swapped — new driver, narrate. New navigator, challenge.':'Team mode: swap driver ↔ navigator at the section boundary.';});
+document.getElementById('grade').addEventListener('click',()=>{
+ const qs=[...document.querySelectorAll('[data-q]')],filled=qs.filter(q=>q.value.trim().length>1).length,r=document.getElementById('result');
+ r.style.display='block';
+ r.textContent='Demo grading only — no answers are stored or checked on this page. '+filled+' of '+qs.length+' fields completed'+(swapped?' · role swap recorded.':' · role swap not yet recorded.')+(filled===qs.length?' Team sheet complete: ready for real grading on the live site.':' Fill every band before submitting for real.');
+});
+</script></body></html>

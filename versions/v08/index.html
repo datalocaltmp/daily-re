@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily RE — CC_SHA256 CFG · v08</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a12;color:#e6e8f5;font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#8b7cff}.wrap{max-width:1060px;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-weight:800;font-size:13px}
+.b1{background:#8b7cff;color:#0a0a12}.b2{background:#00d9a5;color:#06231b}.b3{border:1px solid #3a3a5c;color:#aab}
+h1{font-size:clamp(34px,6vw,64px);line-height:.98;letter-spacing:-.04em;margin:30px 0 12px}h1 span{color:#00d9a5}
+.goal{font-size:19px;color:#b9bce0;max-width:780px}.note{color:#8f93b8;font-size:14px}
+.hero{margin:28px 0;background:#10101e;border:1px solid #2a2a4a;border-radius:18px;padding:18px;overflow:auto}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:14px 0;font-weight:800}
+.split div{display:flex;align-items:center;justify-content:center}.s30{width:30%;background:#8b7cff;color:#0a0a12}.s70{width:70%;background:#00d9a5;color:#06231b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{background:#10101e;border:1px solid #2a2a4a;border-radius:16px;padding:22px}.card h2{margin:4px 0 10px}
+.kicker{color:#00d9a5;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:800}
+code{font-family:ui-monospace,Menlo,monospace;color:#ffd166}pre{background:#080812;border:1px solid #242442;border-radius:12px;padding:16px;overflow:auto}
+.predict{border:1px solid #ffd166;background:#1a1608;border-radius:16px;padding:18px 20px;margin:22px 0}
+label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;background:#080812;border:1px solid #35355e;color:#fff;padding:12px;border-radius:10px;font:inherit}
+button{margin-top:16px;background:#00d9a5;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:900;cursor:pointer}
+.result{display:none;margin-top:14px;padding:14px;border:1px dashed #00d9a5;border-radius:12px}
+footer{margin:34px 0 8px;color:#777ca6;font-size:13px;border-top:1px solid #242442;padding-top:16px}li{margin:8px 0}
+</style></head><body><main class="wrap">
+<nav class="top"><a href="../../">← Daily RE index</a><span><span class="badge b1">VARIANT v08</span> <span class="badge b2">STANDARD · 60 MIN</span> <span class="badge b3">PASS 70</span></span></nav>
+<h1>Follow the graph.<br><span>Hash “abc”.</span></h1>
+<p class="goal"><strong>Goal:</strong> read <code>CC_SHA256</code> as a control-flow graph first, then prove the digest length, argument registers, and output buffer live in LLDB.</p>
+<p class="note">Verified on magnus · 22 Dec 2026 · macOS 27.2.1 · arm64. The observed digest is deliberately not printed on this page.</p>
+
+<div class="hero" aria-label="Control flow graph diagram">
+<svg viewBox="0 0 960 360" width="100%" role="img" aria-label="Original CFG node graph: entry, length check, init, update, final, return">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00d9a5"/></marker></defs>
+<g stroke="#3d3d70" stroke-width="2" fill="none">
+<path d="M170 80 H300" marker-end="url(#arr)"/><path d="M470 80 H590" marker-end="url(#arr)"/>
+<path d="M675 115 V200 H470" marker-end="url(#arr)"/><path d="M300 235 H170" marker-end="url(#arr)"/>
+<path d="M385 115 V200" marker-end="url(#arr)" stroke="#ffd166"/><path d="M675 235 H800 V80" marker-end="url(#arr)" stroke="#8b7cff"/>
+</g>
+<g font-family="ui-monospace,Menlo,monospace" font-size="15" text-anchor="middle">
+<g><rect x="30" y="45" width="140" height="70" rx="12" fill="#8b7cff"/><text x="100" y="76" fill="#0a0a12" font-weight="700">ENTRY</text><text x="100" y="98" fill="#0a0a12">CC_SHA256</text></g>
+<g><polygon points="385,35 470,80 385,125 300,80" fill="#ffd166"/><text x="385" y="76" fill="#191200" font-weight="700">len check?</text><text x="385" y="98" fill="#191200">x1</text></g>
+<g><rect x="590" y="45" width="170" height="70" rx="12" fill="#00d9a5"/><text x="675" y="76" fill="#06231b" font-weight="700">INIT + UPDATE</text><text x="675" y="98" fill="#06231b">data → ctx</text></g>
+<g><rect x="300" y="200" width="170" height="70" rx="12" fill="#1b1b36" stroke="#00d9a5"/><text x="385" y="231" fill="#fff" font-weight="700">FINAL</text><text x="385" y="253" fill="#aab">write digest</text></g>
+<g><rect x="30" y="200" width="140" height="70" rx="12" fill="#1b1b36" stroke="#8b7cff"/><text x="100" y="231" fill="#fff" font-weight="700">RETURN</text><text x="100" y="253" fill="#aab">x0 = buffer</text></g>
+<g><rect x="760" y="200" width="170" height="70" rx="12" fill="#1b1b36" stroke="#ffd166"/><text x="845" y="231" fill="#fff" font-weight="700">YOUR JOB</text><text x="845" y="253" fill="#aab">prove each edge</text></g>
+<text x="235" y="68" fill="#8f93b8">fallthrough</text><text x="400" y="165" fill="#ffd166">branch</text><text x="540" y="190" fill="#8f93b8">loop / rounds</text>
+</g></svg>
+<div class="kicker">Points split</div><div class="split"><div class="s30">STATIC · 30 pts</div><div class="s70">DYNAMIC LLDB · 70 pts</div></div>
+<p class="note">Pass = 70. Static alone cannot pass you — the graph is the map, the debugger is the proof.</p></div>
+
+<section class="predict"><div class="kicker" style="color:#ffd166">Predict first</div><p>Before running: how many bytes will the digest occupy, which register holds the input pointer, which holds its length, and which holds the output buffer? Commit to numbers — then let LLDB judge.</p></section>
+
+<div class="grid">
+<section class="card"><div class="kicker">Section 1 · 30 pts</div><h2>Static — Ghidra CFG</h2>
+<ol><li>Open the harness in Ghidra; find the <code>CC_SHA256</code> call site and open its function graph.</li>
+<li>Identify entry, the length/branch node, and the return node. Screenshot or sketch the graph.</li>
+<li>From the header/prototype, state each parameter's role and the digest-size constant's name.</li>
+<li>Where would a wrong length show up in the graph — before or after the update rounds?</li></ol></section>
+
+<section class="card"><div class="kicker">Section 2 · 70 pts</div><h2>Dynamic — LLDB</h2>
+<pre><code>#include &lt;CommonCrypto/CommonDigest.h&gt;
+#include &lt;stdio.h&gt;
+int main(void){
+  unsigned char out[CC_SHA256_DIGEST_LENGTH];
+  CC_SHA256("abc", 3, out);
+  for(int i=0;i&lt;CC_SHA256_DIGEST_LENGTH;i++)
+    printf("%02x", out[i]);
+  puts("");
+}</code></pre>
+<ol><li>Build: <code>cc -g -O0 harness.c -o harness</code></li>
+<li><code>breakpoint set --name CC_SHA256</code>, then <code>run</code>.</li>
+<li>Read <code>x0 x1 x2</code>; examine memory at the input and output pointers.</li>
+<li><code>finish</code>; re-examine the output buffer and count the digest bytes.</li></ol></section>
+</div>
+
+<section class="card" style="margin-top:18px"><div class="kicker">Submit</div><h2>Answers</h2>
+<label>1 · Digest length (bytes) + constant name</label><input id="a1" autocomplete="off">
+<label>2 · Register map at entry (input / length / output)</label><input id="a2" autocomplete="off" placeholder="x0=… x1=… x2=…">
+<label>3 · Digest observed in LLDB (hex, from buffer)</label><input id="a3" autocomplete="off" placeholder="paste from memory examine — not from memory of known vectors">
+<label>4 · CFG: which node guards the update path?</label><input id="a4" autocomplete="off">
+<button id="demo">Grade — DEMO ONLY</button><div class="result" id="out" role="status"></div>
+<p class="note">Demo grading only checks completeness; it contains no answers (no plaintext, no embedded digest) and awards no real score.</p></section>
+<footer>Daily RE · v08 CFG variant · Original SVG node graph · No external assets · Digest never printed in page source.</footer>
+</main><script>
+document.getElementById('demo').onclick=()=>{const ids=['a1','a2','a3','a4'];const n=ids.filter(id=>document.getElementById(id).value.trim()).length;const o=document.getElementById('out');o.style.display='block';o.textContent=`DEMO: ${n}/${ids.length} fields filled (30 static / 70 dynamic split shown above). Not a real grade — pass is 70 on the live exercise.`};
+</script></body></html>

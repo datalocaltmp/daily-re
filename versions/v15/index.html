@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily RE v15 — Track &amp; Duration (AVFoundation)</title>
+<style>
+/* Teal / ochre duotone only. */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#04211f;color:#e6f4f1;font:17px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:#f2b33d}::selection{background:#f2b33d;color:#04211f}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+padding:12px 24px;background:rgba(4,33,31,.96);border-bottom:3px solid #14b8a6}
+.top a{font-weight:800;text-decoration:none}
+.badge{display:inline-block;border:2px solid #2dd4bf;color:#5eead4;padding:4px 11px;border-radius:999px;font:800 12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.badge.ochre{background:#f2b33d;border-color:#f2b33d;color:#04211f}
+.wrap{max-width:1040px;margin:0 auto;padding:38px 24px 72px}
+.hero{background:linear-gradient(135deg,#07332f,#0a4a44 60%,#0d5c53);border:2px solid #14b8a6;border-radius:22px;padding:32px;overflow:hidden}
+.kicker{font:800 12px ui-monospace,monospace;letter-spacing:.26em;text-transform:uppercase;color:#f2b33d}
+h1{font-size:clamp(42px,7.5vw,80px);line-height:.95;letter-spacing:-.035em;margin:14px 0;font-weight:900}
+h1 em{color:#f2b33d;font-style:normal}h2{font-size:32px;letter-spacing:-.02em;margin:0 0 12px}
+h3{color:#f2b33d;margin:22px 0 8px;font-size:17px;text-transform:uppercase;letter-spacing:.1em}
+.lede{font-size:20px;max-width:760px;color:#c8ece7}
+.concept{border-left:7px solid #f2b33d;background:rgba(242,179,61,.13);padding:14px 18px;margin:22px 0;border-radius:0 12px 12px 0}
+.wave{width:100%;height:auto;display:block;margin-top:8px}
+.clockbar{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-top:26px;
+background:#07332f;border:2px solid #14b8a6;border-radius:18px;padding:18px 22px}
+@media(max-width:680px){.clockbar{grid-template-columns:1fr;text-align:left}}
+.clock{font:900 44px ui-monospace,monospace;color:#5eead4;letter-spacing:.04em}.clock.low{color:#f2b33d}
+.meter{height:14px;background:#04211f;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#14b8a6,#f2b33d);transition:width 1s linear}
+section{margin-top:34px;background:#07332f;border:2px solid #0f766e;border-radius:20px;padding:28px}
+section.alt{background:#0a3d38}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#04211f;border:1.5px solid #0f766e;border-radius:14px;padding:18px}.card h3{margin-top:0}
+pre{overflow:auto;background:#021614;border:1.5px solid #0f766e;border-left:7px solid #f2b33d;border-radius:10px;padding:16px;font:13.5px/1.6 ui-monospace,monospace;color:#a7f3ea}
+code{color:#f2b33d;font-family:ui-monospace,monospace}ul,ol{padding-left:22px}li{margin:7px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,textarea{width:100%;background:#021614;color:#e6f4f1;border:1.5px solid #14b8a6;border-radius:10px;padding:12px;font:inherit}
+input:focus,textarea:focus{outline:3px solid #f2b33d;border-color:#f2b33d}
+button{cursor:pointer;border:0;border-radius:999px;background:#f2b33d;color:#04211f;font:900 15px system-ui;padding:13px 24px;margin-top:18px}
+button:hover{background:#5eead4}button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:#5eead4;border:2px solid #14b8a6}
+.hint{border:1.5px dashed #f2b33d;border-radius:12px;padding:14px 16px;margin-top:14px}
+.hint p{display:none;color:#fde9bd}.hint.open p{display:block}
+.result{margin-top:18px;padding:16px;border:2px dashed #14b8a6;border-radius:12px;min-height:58px}
+.pass{border-color:#f2b33d;color:#fde9bd}.fail{border-color:#14b8a6;color:#a7f3ea}
+.bar{height:15px;background:#021614;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#14b8a6 0 14px,#f2b33d 14px 28px);transition:width .5s}
+.note{color:#9fd8d0;font-size:15px}
+footer{margin-top:44px;border-top:3px solid #0f766e;padding-top:18px;color:#9fd8d0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+</style></head><body>
+<header class="top"><a href="../../">← Daily RE index</a><span><span class="badge">Variant v15</span> <span class="badge ochre">Standard · 60 min</span> <span class="badge">Pass 70</span></span></header>
+<main class="wrap">
+<div class="hero">
+<div class="kicker">AVFoundation · Benign media file</div>
+<h1>Track &amp;<br><em>Duration</em></h1>
+<p class="lede"><strong>Goal:</strong> identify how a small program opens a benign media file as an asset, enumerates its tracks, and reads its duration. Two colours, one waveform, sixty minutes — name every step and prove it live.</p>
+<div class="concept"><strong>CONCEPT — UNVERIFIED.</strong> This exercise is a design concept; the sample program, media file, and exact API sequence have not been verified against a real binary. Treat specifics as hypotheses to confirm when a sample is issued.</div>
+<svg class="wave" viewBox="0 0 960 120" role="img" aria-label="Audio waveform in teal and ochre">
+<g fill="#14b8a6">
+<rect x="10" y="48" width="10" height="24" rx="5"/><rect x="34" y="34" width="10" height="52" rx="5"/><rect x="58" y="20" width="10" height="80" rx="5"/><rect x="82" y="42" width="10" height="36" rx="5"/><rect x="106" y="12" width="10" height="96" rx="5"/><rect x="130" y="38" width="10" height="44" rx="5"/><rect x="154" y="26" width="10" height="68" rx="5"/><rect x="178" y="50" width="10" height="20" rx="5"/>
+</g><g fill="#f2b33d">
+<rect x="214" y="30" width="10" height="60" rx="5"/><rect x="238" y="8" width="10" height="104" rx="5"/><rect x="262" y="40" width="10" height="40" rx="5"/><rect x="286" y="22" width="10" height="76" rx="5"/><rect x="310" y="46" width="10" height="28" rx="5"/><rect x="334" y="16" width="10" height="88" rx="5"/><rect x="358" y="36" width="10" height="48" rx="5"/><rect x="382" y="52" width="10" height="16" rx="5"/>
+</g><g fill="#2dd4bf">
+<rect x="418" y="28" width="10" height="64" rx="5"/><rect x="442" y="44" width="10" height="32" rx="5"/><rect x="466" y="14" width="10" height="92" rx="5"/><rect x="490" y="38" width="10" height="44" rx="5"/><rect x="514" y="24" width="10" height="72" rx="5"/><rect x="538" y="50" width="10" height="20" rx="5"/><rect x="562" y="32" width="10" height="56" rx="5"/><rect x="586" y="18" width="10" height="84" rx="5"/>
+</g><g fill="#f2b33d">
+<rect x="622" y="42" width="10" height="36" rx="5"/><rect x="646" y="20" width="10" height="80" rx="5"/><rect x="670" y="48" width="10" height="24" rx="5"/><rect x="694" y="10" width="10" height="100" rx="5"/><rect x="718" y="36" width="10" height="48" rx="5"/><rect x="742" y="26" width="10" height="68" rx="5"/><rect x="766" y="52" width="10" height="16" rx="5"/><rect x="790" y="34" width="10" height="52" rx="5"/>
+</g><g fill="#14b8a6">
+<rect x="826" y="46" width="10" height="28" rx="5"/><rect x="850" y="24" width="10" height="72" rx="5"/><rect x="874" y="40" width="10" height="40" rx="5"/><rect x="898" y="54" width="10" height="12" rx="5"/><rect x="922" y="56" width="10" height="8" rx="5"/>
+</g><line x1="0" y1="60" x2="960" y2="60" stroke="#f2b33d" stroke-width="2" stroke-dasharray="3 9"/></svg>
+</div>
+
+<div class="clockbar" aria-label="Exercise timer">
+<div><div class="note">Standard · 60 minutes</div><div class="clock" id="clock">60:00</div></div>
+<div><div class="meter"><i id="meterfill"></i></div><p class="note" id="clockmsg">Timer is armed, not running. Hints cost points (below) — spend them like they matter, because they do.</p></div>
+<div><button id="startbtn" type="button">Start timer</button><br><button id="resetbtn" class="ghost" type="button">Reset</button></div>
+</div>
+
+<section id="predict"><h2>Predict</h2>
+<div class="grid"><div><p>Before any tool opens, commit. A media asset is a container with opinions — predict how the program interrogates it.</p><ol>
+<li>What class represents the file, and how is it constructed from a URL?</li>
+<li>Tracks: a property, a method, or a filtered query? What distinguishes audio from video tracks?</li>
+<li>Duration: a number, or a time structure you must convert? What are its units?</li>
+<li>Which values might not be ready immediately, and how would you know?</li></ol></div>
+<div><label for="pred">Your prediction, in your own words</label>
+<textarea id="pred" rows="7" placeholder="I expect the program to create… enumerate… convert…"></textarea>
+<p class="note">Write it before the timer starts if you like — prediction is free, hints are not.</p></div></div>
+</section>
+
+<section class="alt" id="static"><h2>Static</h2>
+<p>In Binary Ninja, Ghidra, or IDA, work the Objective-C / Swift metadata and imports. Follow the asset object from construction to each question asked of it.</p>
+<div class="grid"><div class="card"><h3>Find &amp; annotate</h3><ul>
+<li>Asset construction: URL source, options dictionary if any.</li>
+<li>Track enumeration: the accessor, and any media-type filtering.</li>
+<li>Per-track reads: media type, natural size / format description if present.</li>
+<li>Duration read and its conversion to seconds.</li>
+<li>Error / readiness handling around each step.</li></ul></div>
+<div class="card"><h3>Candidates to confirm or eliminate</h3><pre>AVAsset
+AVURLAsset
+-[AVAsset tracks]
+-[AVAsset tracksWithMediaType:]
+-[AVAsset duration]
+-[AVAssetTrack mediaType]
+CMTimeGetSeconds
+CMTimeCompare</pre>
+<p class="note">Listed ≠ used. Every candidate needs an xref with your name on it.</p></div></div>
+</section>
+
+<section id="dynamic"><h2>Dynamic — LLDB</h2>
+<p>Run the benign harness against an ordinary media file you supplied yourself. Read the track count and duration as live values; compare them with what the file claims to be.</p>
+<h3>Benign harness (illustrative shape)</h3>
+<pre>// asset_probe.m — concept harness, benign media only
+#import &lt;AVFoundation/AVFoundation.h&gt;
+#import &lt;Foundation/Foundation.h&gt;
+int main(int argc, const char *argv[]) {
+    @autoreleasepool {
+        // The sample under study builds the asset from the file URL
+        // and reports track count + duration; harness prints results.
+        NSLog(@"probe complete");
+    }
+    return 0;
+}</pre>
+<h3>Breakpoints &amp; inspection</h3>
+<pre>(lldb) breakpoint set --name "-[AVAsset tracks]"
+(lldb) breakpoint set --name "-[AVAsset duration]"
+(lldb) breakpoint set --name CMTimeGetSeconds
+(lldb) run -- /path/to/benign-media-file
+(lldb) register read
+(lldb) frame variable
+(lldb) po $arg1
+(lldb) bt
+(lldb) continue</pre>
+<div class="grid"><div class="card"><h3>Record at each hit</h3><ul><li>Asset object identity — same object at every hit?</li><li>Track array count vs. the file's actual streams.</li><li>Raw duration structure, then the converted seconds.</li><li>Media type string per track.</li></ul></div>
+<div class="card"><h3>Evidence tiers</h3><p><strong>TRANSCRIBED</strong> read it · <strong>DERIVED</strong> worked it out · <strong>OBSERVED</strong> saw the value live. Duration claims settle only at OBSERVED.</p></div></div>
+
+<h3>Hints — each one costs points</h3>
+<p class="note">Feature: revealing a hint deducts from your final demo score. Current hint debt: <strong id="debt">0 points</strong>.</p>
+<div class="hint" data-cost="5"><strong>Hint 1 · −5 pts</strong> — Where does the asset come from?<br>
+<button type="button" class="hintbtn">Reveal (−5)</button>
+<p>Start at construction: find the URL first, then see which class initializer consumes it. The class name is in the candidates list — your job is the xref, not the guess.</p></div>
+<div class="hint" data-cost="5"><strong>Hint 2 · −5 pts</strong> — Tracks vs. filtered tracks<br>
+<button type="button" class="hintbtn">Reveal (−5)</button>
+<p>Check whether the program asks for all tracks or filters by media type. The breakpoint hit count and the returned array count will disagree with one of those stories.</p></div>
+<div class="hint" data-cost="10"><strong>Hint 3 · −10 pts</strong> — Duration is not a number<br>
+<button type="button" class="hintbtn">Reveal (−10)</button>
+<p>Duration arrives as a rational time structure (value ÷ timescale). Find the conversion call and read both the raw structure and the converted seconds in LLDB — that pair is your proof.</p></div>
+</section>
+
+<section class="alt" id="submit"><h2>Submit</h2>
+<p><strong>Demo grading — labelled as demo.</strong> Answers are checked against SHA-256 hashes in your browser; no plaintext answer key is embedded in this page. Hint debt is deducted from the demo score. Unverified concept, so this rehearses the real submit flow. Pass mark: <strong>70 / 100</strong> · Standard · 60 minutes.</p>
+<form id="grade">
+<label>1 · Class representing the media file as an asset (25)</label><input name="q1" autocomplete="off" placeholder="AV…">
+<label>2 · Accessor that enumerates the asset's tracks (25)</label><input name="q2" autocomplete="off" placeholder="one word">
+<label>3 · Accessor that returns the asset's duration (20)</label><input name="q3" autocomplete="off" placeholder="one word">
+<label>4 · Function converting that duration to seconds (15)</label><input name="q4" autocomplete="off" placeholder="CMTime…">
+<label>5 · Per-track accessor naming audio vs. video (15)</label><input name="q5" autocomplete="off" placeholder="media…">
+<button type="submit">Submit &amp; grade (demo)</button>
+<div class="result" id="result" aria-live="polite">No submission yet. The waveform waits.</div>
+<div class="bar"><i id="barfill"></i></div>
+</form></section>
+
+<footer><span>Daily RE · v15 · Standard · 60 min · pass 70</span><span>Defensive identification only · benign samples · no trigger / PoC content</span><a href="../../">← All exercises</a></footer>
+</main>
+<script>
+let remain=3600,timer=null,debt=0;
+const clock=document.getElementById('clock'),fill=document.getElementById('meterfill'),msg=document.getElementById('clockmsg');
+function render(){const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+ clock.textContent=m+':'+s;clock.classList.toggle('low',remain<=600);fill.style.width=(remain/36)+'%';}
+document.getElementById('startbtn').onclick=e=>{if(timer)return;
+ timer=setInterval(()=>{if(remain>0){remain--;render();}
+  if(remain===0){clearInterval(timer);timer=null;msg.textContent='Time. Pencils down — submit what you have; a partial proof beats a perfect guess.';}},1000);
+ e.target.disabled=true;msg.textContent='Timer running. Sixty minutes, teal and ochre, no refunds.';};
+document.getElementById('resetbtn').onclick=()=>{clearInterval(timer);timer=null;remain=3600;render();
+ document.getElementById('startbtn').disabled=false;msg.textContent='Timer reset to 60:00.';};
+render();
+document.querySelectorAll('.hint').forEach(h=>{const btn=h.querySelector('.hintbtn');
+ btn.onclick=()=>{if(h.classList.contains('open'))return;h.classList.add('open');
+  debt+=Number(h.dataset.cost);document.getElementById('debt').textContent=debt+' points';
+  btn.disabled=true;btn.textContent='Revealed';};});
+// Demo grading: SHA-256 hashes only — no plaintext answers in this file.
+const EXPECTED=[
+ ['b5b122c0d93e0c5cb538bf0882c96983d70e18228a10f33062afcf0fdf58b369',25],
+ ['387668e22f8946c1a1dfa26267805821b7ff8d66efee9347c9a2a872f2863748',25],
+ ['caa79af4db67695cce51988cda2f98423bb7420fbaee8968cd4aca151f55d3a2',20],
+ ['4ed1562c44898d8524c913fed6b1572bf3b7131bbcd2f4e82352dac2601276ad',15],
+ ['e889b3fd3ec40d6a464d155d0aa05b0d905b2c9ba81d8d447db69a936269cbf2',15]];
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+document.getElementById('grade').onsubmit=async e=>{e.preventDefault();let raw=0;const marks=[];
+ for(let i=0;i<5;i++){const v=e.target['q'+(i+1)].value.trim().toLowerCase().replace(/[\s_-]+/g,'');
+  const ok=v&&(await sha(v))===EXPECTED[i][0];if(ok)raw+=EXPECTED[i][1];marks.push(ok?'✓':'✗');}
+ const score=Math.max(0,raw-debt),r=document.getElementById('result');
+ document.getElementById('barfill').style.width=score+'%';
+ r.className='result '+(score>=70?'pass':'fail');
+ r.innerHTML='<strong>Demo score: '+score+' / 100</strong> (raw '+raw+' − hint debt '+debt+') — '+
+  (score>=70?'PASS (≥70). Track and duration, identified.':'below the Standard pass mark of 70. Fewer hints, more breakpoints.')+
+  '<br>Per question: '+marks.map((m,i)=>'Q'+(i+1)+' '+m).join(' · ');};
+</script></body></html>

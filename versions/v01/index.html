@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V01 — CFString Length · Daily RE</title>
+<style>
+:root{--bg:#0a0908;--panel:#12100e;--panel2:#171410;--ink:#f2ead9;--mut:#a99f8d;--red:#e33b2e;--teal:#0fb5a6;--ochre:#e9a319;--line:#2b251d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#2a1710 0,transparent 55%),var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:var(--teal)} .wrap{max-width:1120px;margin:0 auto;padding:0 22px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,9,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--ochre)} .nav-r{color:var(--mut)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;padding:52px 0 34px;align-items:center}
+.eyebrow{font-family:var(--mono);color:var(--ochre);letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:.95;margin:14px 0;letter-spacing:-.03em}h1 em{color:var(--red);font-style:normal}
+.lede{font-size:19px;color:#d8cdb6;max-width:62ch}.badges{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.badge{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.badge.hot{background:var(--red);border-color:var(--red);color:white;font-weight:700}.badge.teal{color:var(--teal);border-color:#14524c}
+.crest{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px #0008}
+.crest figcaption{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;text-align:center;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px}
+caption{text-align:left;font-family:var(--mono);color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding:0 0 10px}
+th,td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ochre);background:#191510}
+tr:last-child td{border:0}td:first-child{font-family:var(--mono);color:var(--teal);white-space:nowrap}
+section{margin-top:38px}.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:3px solid var(--red);padding-bottom:12px;margin-bottom:20px}
+.sec-head .n{font-family:var(--mono);font-size:34px;font-weight:800;color:var(--red)}h2{font-size:30px;margin:0;letter-spacing:-.02em}.sec-head p{margin:0 0 0 auto;color:var(--mut);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:0 0 10px}.card p,.card li{color:#d5c9b2}
+.predict{border-left:6px solid var(--ochre);background:linear-gradient(90deg,#221a0d,var(--panel));padding:22px 24px;border-radius:0 16px 16px 0}
+.predict strong{color:var(--ochre);font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+pre{background:#070605;border:1px solid #332a1e;border-radius:14px;padding:18px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.65;color:#e8dfca}
+.k{color:var(--teal)}.s{color:var(--ochre)}.c{color:#7d7465}.f{color:#ff7a6e}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}ol.steps li{counter-increment:s;display:grid;grid-template-columns:42px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+ol.steps li:before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-weight:800;color:#0a0908;background:var(--teal);width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+code{font-family:var(--mono);background:#241e16;padding:2px 6px;border-radius:5px;color:#ffd98a}
+.hints{margin-top:18px}.hint{display:none;margin-top:10px;background:#0d1d1b;border:1px solid #14524c;border-radius:12px;padding:16px;color:#c9efe9}.hint.open{display:block}
+button{cursor:pointer;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-family:var(--sans)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.btn-ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)} .btn-main{background:var(--red);color:white;font-size:16px;padding:15px 26px}.btn-main:hover{background:#f04a3c}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:grid;gap:7px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+input{background:#080706;border:1px solid #3a3124;border-radius:10px;color:var(--ink);padding:14px;font-size:16px;font-family:var(--mono)}input::placeholder{color:#655c4d}
+.submit{background:linear-gradient(135deg,#1c130e,var(--panel));border:1px solid #4a2b20;border-radius:20px;padding:26px}
+.score{display:none;margin-top:22px;align-items:center;gap:22px}.score.show{display:flex}.ring{width:118px;height:118px;flex:0 0 auto}
+.bar{height:12px;background:#2b251d;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--ochre),var(--red));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.note{color:var(--mut);font-size:13px}footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;color:var(--mut);font-family:var(--mono);font-size:12px}
+@media(max-width:820px){.hero,.grid2,form{grid-template-columns:1fr}.sec-head{flex-wrap:wrap}.sec-head p{margin:0}footer{flex-direction:column}}
+</style></head><body>
+<header><nav><a href="../../">← Daily RE · Gallery</a><span class="nav-r">Archive / Day 001</span><a href="#submit">Submit ↓</a></nav></header>
+<main class="wrap">
+<div class="hero"><div>
+<div class="eyebrow">Variant 01 · Crest-table layout</div>
+<h1>How long is<br>a <em>CFString</em>,<br>really?</h1>
+<p class="lede"><strong>Goal:</strong> determine what CoreFoundation counts as “length” — by reading the call statically, then watching the return value in LLDB on benign inputs. Three strings, one unit, no guessing from byte counts.</p>
+<div class="badges"><span class="badge hot">V01</span><span class="badge">Difficulty · Junior</span><span class="badge">30–45 min</span><span class="badge teal">Pass mark 70</span><span class="badge">Static + LLDB</span></div>
+</div>
+<figure class="crest" aria-label="Abstract ovoid crest artwork">
+<svg viewBox="0 0 360 300" width="100%" role="img" aria-label="Abstract red teal and ochre ovoid crest">
+<rect width="360" height="300" rx="14" fill="#0d0b09"/>
+<path d="M180 22 C262 22 326 82 326 150 C326 218 262 278 180 278 C98 278 34 218 34 150 C34 82 98 22 180 22Z" fill="none" stroke="#e33b2e" stroke-width="10"/>
+<path d="M180 52 C238 52 292 96 292 150 C292 204 238 248 180 248 C122 248 68 204 68 150 C68 96 122 52 180 52Z" fill="#12100e" stroke="#0fb5a6" stroke-width="5"/>
+<ellipse cx="126" cy="128" rx="42" ry="58" fill="#e9a319"/><ellipse cx="234" cy="128" rx="42" ry="58" fill="#e33b2e"/>
+<ellipse cx="126" cy="128" rx="17" ry="28" fill="#0a0908"/><ellipse cx="234" cy="128" rx="17" ry="28" fill="#0a0908"/>
+<path d="M118 214 Q180 178 242 214 Q180 246 118 214Z" fill="#0fb5a6"/>
+<path d="M180 22 L180 52 M34 150 L68 150 M292 150 L326 150" stroke="#f2ead9" stroke-width="5"/>
+<circle cx="180" cy="150" r="13" fill="#f2ead9"/><circle cx="180" cy="150" r="5" fill="#0a0908"/>
+</svg><figcaption>Abstract ovoid · red / teal / ochre</figcaption></figure></div>
+
+<table><caption>Archive index — the specimen set</caption>
+<thead><tr><th>Entry</th><th>Input</th><th>What it probes</th><th>Evidence required</th></tr></thead>
+<tbody>
+<tr><td>001-A</td><td><code>"hello"</code></td><td>Plain ASCII baseline</td><td>Return register at breakpoint</td></tr>
+<tr><td>001-B</td><td><code>"café"</code></td><td>Accented character, composed form</td><td>Return register + encoding note</td></tr>
+<tr><td>001-C</td><td>Emoji string (see harness)</td><td>Character outside the BMP</td><td>Return register + unit explanation</td></tr>
+<tr><td>UNIT</td><td><code>CFStringGetLength</code></td><td>UTF-16 code units — confirm, don't assume</td><td>One sentence, in your own words</td></tr>
+</tbody></table>
+
+<section><div class="predict"><strong>Predict first — 2 minutes</strong>
+<p>Before running anything, write down the length you expect for each of the three strings, and the unit you think is being counted. Commit to it. The gap between prediction and register is the lesson.</p></div></section>
+
+<section id="static"><div class="sec-head"><span class="n">01</span><h2>Static</h2><p>Read · don't run yet</p></div>
+<div class="grid2">
+<div class="card"><h3>Find the call</h3><p>In your RE tool of choice (Binary Ninja / Ghidra / IDA), locate the import or symbol for <code>CFStringGetLength</code> in CoreFoundation. Note its signature: what goes in, what type comes back?</p><ul><li>Argument register for the string reference</li><li>Return type and where it lands</li><li>Any length-like neighbours (<code>CFStringGetMaximumSize…</code> is a different question)</li></ul></div>
+<div class="card"><h3>Interrogate the docs</h3><p>Apple's documentation names the unit explicitly. Find that sentence, then ask: if the unit is UTF-16 code units, which of the three inputs could count differently from its visible character count — and why?</p><p class="note">Static evidence only points the way. You will prove it dynamically below.</p></div>
+</div>
+<div class="hints"><button class="btn-ghost" id="hintBtn" aria-expanded="false">Show hints</button>
+<div class="hint" id="hint1"><strong>Hint 1 —</strong> Bytes, characters, and UTF-16 code units are three different numbers once you leave ASCII. Keep them in separate columns.</div>
+<div class="hint" id="hint2"><strong>Hint 2 —</strong> A character outside the Basic Multilingual Plane needs a surrogate pair in UTF-16. Watch what that does to the count.</div>
+<div class="hint" id="hint3"><strong>Hint 3 —</strong> In LLDB, the return value is waiting in the first return register right after the call returns. Break on the call, step over, read it.</div>
+</div></section>
+
+<section id="dynamic"><div class="sec-head"><span class="n">02</span><h2>Dynamic · LLDB</h2><p>Benign harness · observe</p></div>
+<p class="lede" style="font-size:16px">Compile and run this harmless harness under LLDB. It only creates three constant strings and asks CoreFoundation for their lengths.</p>
+<pre><span class="c">// harness.c — benign: constant strings only</span>
+<span class="k">#include</span> &lt;CoreFoundation/CoreFoundation.h&gt;
+<span class="k">#include</span> &lt;stdio.h&gt;
+
+<span class="k">int</span> <span class="f">main</span>(<span class="k">void</span>) {
+    CFStringRef a = CFSTR(<span class="s">"hello"</span>);
+    CFStringRef b = CFSTR(<span class="s">"café"</span>);
+    CFStringRef c = CFSTR(<span class="s">"😀"</span>); <span class="c">// emoji specimen</span>
+
+    printf(<span class="s">"a=%ld\n"</span>, (long)CFStringGetLength(a));
+    printf(<span class="s">"b=%ld\n"</span>, (long)CFStringGetLength(b));
+    printf(<span class="s">"c=%ld\n"</span>, (long)CFStringGetLength(c));
+    <span class="k">return</span> 0;
+}
+<span class="c">// clang -framework CoreFoundation harness.c -o harness</span></pre>
+<ol class="steps" style="margin-top:18px">
+<li><div><strong>Break on the API.</strong><br><code>lldb ./harness</code> then <code>b CFStringGetLength</code> and <code>run</code>.</div></li>
+<li><div><strong>Inspect the argument.</strong> At each hit, print the string argument (<code>po $x0</code> on arm64) so you know which specimen you're looking at.</div></li>
+<li><div><strong>Step over and read the return.</strong> <code>finish</code> (or step over the call), then read the return register (<code>p $x0</code>). Record it before continuing — don't rely on the printed output alone.</div></li>
+<li><div><strong>Repeat for all three.</strong> <code>continue</code> to the next hit. Three hits, three register reads, three rows in your table.</div></li>
+<li><div><strong>Reconcile.</strong> Compare registers against your prediction and against byte / character / UTF-16-unit counts. Where they differ, explain why in one sentence.</div></li>
+</ol></section>
+
+<section id="submit"><div class="sec-head"><span class="n">03</span><h2>Submit</h2><p>Pass ≥ 70</p></div>
+<div class="submit">
+<p>Enter the lengths you observed in the return register, plus the unit. <span class="note">This page runs <strong>demo grading</strong> only — it checks completeness and animates a score; real grading happens against hashed answers elsewhere, and no answers live in this file.</span></p>
+<form id="gradeForm">
+<label>Length — "hello"<input name="a" inputmode="numeric" placeholder="observed register value" autocomplete="off"></label>
+<label>Length — "café"<input name="b" inputmode="numeric" placeholder="observed register value" autocomplete="off"></label>
+<label>Length — emoji<input name="c" inputmode="numeric" placeholder="observed register value" autocomplete="off"></label>
+<label>Unit counted<input name="u" placeholder="e.g. … code units" autocomplete="off"></label>
+</form>
+<p style="margin-top:20px"><button class="btn-main" id="gradeBtn" type="button">Run demo grading</button></p>
+<div class="score" id="score" aria-live="polite">
+<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2b251d" stroke-width="11"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#0fb5a6" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/><text id="scoreNum" x="60" y="68" text-anchor="middle" fill="#f2ead9" font-size="30" font-weight="800" font-family="monospace">0</text></svg>
+<div style="flex:1"><strong id="scoreMsg">Demo score</strong><div class="bar"><i id="barFill"></i></div><p class="note" id="scoreNote">Demo grading reflects fields completed, not correctness.</p></div>
+</div></div></section>
+
+<footer><span>Daily RE · V01 · Day 001 · CFString length</span><span>Predict → read → run → reconcile</span><a href="../../">← Back to gallery</a></footer>
+</main>
+<script>
+const hb=document.getElementById('hintBtn');let shown=0;
+hb.addEventListener('click',()=>{shown=Math.min(3,shown+1);document.getElementById('hint'+shown).classList.add('open');
+hb.textContent=shown>=3?'All hints shown':'Show another hint ('+shown+'/3)';hb.setAttribute('aria-expanded','true');});
+document.getElementById('gradeBtn').addEventListener('click',()=>{
+const inputs=[...document.querySelectorAll('#gradeForm input')];
+const filled=inputs.filter(i=>i.value.trim()).length;
+const target=Math.round(filled/inputs.length*100);
+const box=document.getElementById('score');box.classList.add('show');
+document.getElementById('barFill').style.width=target+'%';
+document.getElementById('ringArc').style.strokeDashoffset=(326.7*(1-target/100)).toFixed(1);
+const num=document.getElementById('scoreNum');let cur=0;const t0=performance.now();
+(function tick(t){const p=Math.min(1,(t-t0)/900);cur=Math.round(target*(1-Math.pow(1-p,3)));num.textContent=cur;if(p<1)requestAnimationFrame(tick);})(t0);
+document.getElementById('scoreMsg').textContent=filled===inputs.length?'Demo complete — ready for real grading (pass ≥ 70)':'Demo: '+filled+' of '+inputs.length+' fields completed';
+box.scrollIntoView({behavior:'smooth',block:'nearest'});});
+</script></body></html>

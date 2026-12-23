@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V10 — The Daily Reverse: NSJSONSerialization</title>
+<style>
+*{box-sizing:border-box}html{background:#0c0b09}body{margin:0;background:#0c0b09;color:#ece5d3;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+a{color:#ffb02e}.wrap{max-width:1180px;margin:auto;padding:28px 22px 56px}
+.topbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #5a5142;padding-bottom:12px}
+.topbar a{text-decoration:none;border:1px solid #ffb02e;padding:7px 12px;border-radius:999px}
+.badge{color:#0c0b09;background:#ffb02e;padding:7px 12px;border-radius:999px;font-weight:700}
+.masthead{text-align:center;padding:34px 0 18px;border-bottom:4px double #ece5d3}
+.kicker{font-family:ui-monospace,monospace;letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:#ff5c39}
+h1{font-size:clamp(44px,8vw,92px);line-height:.9;margin:10px 0;letter-spacing:-.04em;font-weight:900}
+.dek{font-size:clamp(18px,2.4vw,26px);font-style:italic;max-width:820px;margin:0 auto;color:#cfc4a8}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #5a5142;padding:10px 0;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.concept{margin:22px 0;background:#2a1408;border:1px solid #ff5c39;border-left:10px solid #ff5c39;padding:16px 18px}
+.concept b{color:#ffb02e;text-transform:uppercase;letter-spacing:.12em}
+.goal{display:grid;grid-template-columns:1.4fr .6fr;gap:26px;padding:24px 0;border-bottom:1px solid #5a5142}
+.goal h2,.col h2{font-size:34px;line-height:1;margin:0 0 12px}
+.goal p{font-size:19px;margin:0}.factbox{border:1px solid #ece5d3;padding:16px;background:#14120e}
+.factbox dt{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffb02e}.factbox dd{margin:0 0 12px;font-size:20px}
+.columns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:8px}
+.col{padding:26px 24px 8px;border-left:1px solid #5a5142}.col:first-child{border-left:0;padding-left:0}.col:last-child{padding-right:0}
+.section-no{font-family:ui-monospace,monospace;color:#ff5c39;letter-spacing:.25em;font-size:12px;text-transform:uppercase}
+.drop::first-letter{font-size:54px;line-height:.8;float:left;padding:4px 8px 0 0;color:#ffb02e;font-weight:900}
+ol,ul{padding-left:22px}li{margin:8px 0}code{font-family:ui-monospace,Menlo,monospace;background:#211d15;color:#ffd166;padding:1px 5px;border-radius:3px;font-size:.9em}
+pre{background:#050505;border:1px solid #5a5142;border-top:6px solid #ffb02e;padding:16px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,monospace;color:#d8f3dc;white-space:pre-wrap}
+.pull{font-size:26px;line-height:1.2;font-style:italic;border-top:3px solid #ff5c39;border-bottom:1px solid #5a5142;padding:16px 0;margin:22px 0;color:#fff}
+.tablewrap{margin:34px 0;border-top:4px double #ece5d3;padding-top:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid #5a5142;padding:11px;text-align:left;vertical-align:top}th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ffb02e}
+input,textarea,select{width:100%;background:#171410;border:1px solid #6b604b;color:#fff;padding:11px;font:15px Georgia,serif;border-radius:2px}textarea{min-height:82px}label{display:block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#cfc4a8;margin:16px 0 6px}
+.submit{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#14120e;border:1px solid #ece5d3;padding:26px;margin-top:34px}
+button{background:#ff5c39;color:white;border:0;padding:14px 20px;font:700 14px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;width:100%}
+button:hover{background:#ffb02e;color:#111}.result{border:1px dashed #ffb02e;padding:16px;min-height:150px;background:#0c0b09}
+.meter{height:14px;background:#2a251c;margin:14px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5c39,#ffb02e);transition:.4s}
+.small{font-size:13px;color:#bdb096}footer{margin-top:42px;border-top:4px double #ece5d3;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+svg{width:100%;height:auto;display:block;margin:18px 0}
+@media(max-width:860px){.columns,.goal,.submit{grid-template-columns:1fr}.col{border-left:0;padding:22px 0;border-top:1px solid #5a5142}}
+</style></head><body><div class="wrap">
+<nav class="topbar"><a href="../../">← All exercises</a><span class="badge">Variant V10 · Junior · 30–45 min · Pass 70</span><span>Daily RE</span></nav>
+<header class="masthead"><div class="kicker">The Daily Reverse · Systems Edition</div><h1>JSON, Under<br>Oath.</h1><p class="dek">What does Foundation actually hand back when benign JSON enters <em>NSJSONSerialization</em> — and can you prove it from the binary and the debugger, not from documentation?</p></header>
+<div class="dateline"><span>Vol. V10</span><span>Framework: Foundation</span><span>Method: Static + LLDB</span><span>Price: One careful prediction</span></div>
+
+<div class="concept"><b>Concept exercise — values unverified.</b> This page is a design concept. No observed class names, addresses, or return values are printed here, and none should be treated as verified until you run the harness yourself. Your evidence is the submission.</div>
+
+<section class="goal"><div><div class="section-no">The assignment</div><h2>Title &amp; goal</h2><p><strong>Parse benign JSON with NSJSONSerialization and identify the concrete objects produced.</strong> Determine how top-level containers, strings, numbers, booleans, and null are represented; whether reading options change mutability; and where parsing is dispatched. Finish with a prediction-vs-observed table that separates what you expected from what execution showed.</p></div>
+<dl class="factbox"><dt>Difficulty</dt><dd>Junior</dd><dt>Time</dt><dd>30–45 minutes</dd><dt>Pass mark</dt><dd>70 / 100</dd><dt>Evidence</dt><dd>Symbols + LLDB</dd></dl></section>
+
+<svg viewBox="0 0 1000 150" role="img" aria-label="JSON text flowing into a parser and out as objects"><rect width="1000" height="150" fill="#14120e"/><text x="35" y="62" fill="#ffd166" font-family="monospace" font-size="24">{"a":[1,true,null]}</text><path d="M330 75 H470" stroke="#ff5c39" stroke-width="6"/><polygon points="470,60 505,75 470,90" fill="#ff5c39"/><rect x="520" y="30" width="190" height="90" fill="none" stroke="#ffb02e" stroke-width="4"/><text x="545" y="72" fill="#ece5d3" font-family="monospace" font-size="19">PARSER</text><text x="545" y="98" fill="#cfc4a8" font-family="monospace" font-size="14">options + error</text><path d="M725 75 H835" stroke="#2ec4b6" stroke-width="6"/><polygon points="835,60 870,75 835,90" fill="#2ec4b6"/><text x="885" y="66" fill="#2ec4b6" font-family="monospace" font-size="22">objects</text><text x="885" y="94" fill="#cfc4a8" font-family="monospace" font-size="14">prove classes</text></svg>
+
+<main class="columns">
+<article class="col"><div class="section-no">01 · Predict first</div><h2>Make the call</h2><p class="drop">Before opening a disassembler, commit. A prediction you can be wrong about is worth more than a vague feeling you can retrofit.</p><ol><li>For a top-level object and a top-level array, what concrete classes do you expect?</li><li>How will integers, fractions, <code>true</code>, and <code>null</code> be represented?</li><li>What should <code>NSJSONReadingMutableContainers</code> change — and what should it leave alone?</li><li>On malformed JSON, what do you expect in the return value and the error out-parameter?</li></ol><div class="pull">“Documentation tells you the contract. Execution tells you the cast.”</div><p>Write predictions in the table below before running anything. Do not edit them afterwards; add observations beside them.</p></article>
+
+<article class="col"><div class="section-no">02 · Static section</div><h2>Read the paper trail</h2><p>Locate Foundation and inspect its exported Objective-C surface. In Binary Ninja, Ghidra, or IDA:</p><ol><li>Find <code>NSJSONSerialization</code> and its class methods for reading data and streams.</li><li>Identify the selector that accepts data, options, and an error pointer.</li><li>Trace one level down: does it forward to a helper, a C parser, or another framework?</li><li>Note any option checks you can actually see. Mark guesses as guesses.</li><li>Record the binary path and architecture you examined.</li></ol><p><strong>Static deliverable:</strong> symbol names, one call-graph hop, and a sentence on what static analysis cannot settle.</p></article>
+
+<article class="col"><div class="section-no">03 · Dynamic LLDB section</div><h2>Put it on the stand</h2><p>Build the benign harness, set breakpoints, and inspect the returned object graph.</p><pre>// harness.m — benign input only
+#import &lt;Foundation/Foundation.h&gt;
+int main(void){
+ @autoreleasepool{
+  NSString *s = @"{\"n\":42,\"f\":1.5,"
+                 "\"ok\":true,\"x\":null,"
+                 "\"a\":[1,\"two\"]}";
+  NSData *d = [s dataUsingEncoding:
+               NSUTF8StringEncoding];
+  NSError *e = nil;
+  id obj = [NSJSONSerialization
+    JSONObjectWithData:d options:0 error:&amp;e];
+  NSLog(@"obj=%@ class=%@", obj,
+        NSStringFromClass([obj class]));
+  NSLog(@"error=%@", e);
+ } return 0;
+}</pre><pre>clang -fobjc-arc -framework Foundation \
+  harness.m -o harness
+lldb ./harness
+(lldb) breakpoint set --name \
+  "-[NSJSONSerialization JSONObjectWithData:options:error:]"
+(lldb) breakpoint set --name \
+  "+[NSJSONSerialization JSONObjectWithData:options:error:]"
+(lldb) run
+(lldb) po $arg1
+(lldb) po $arg2
+(lldb) finish
+(lldb) po $rax
+(lldb) expr -l objc -O -- \
+  [NSStringFromClass([(id)$rax class]) UTF8String]</pre><p class="small">Register names vary by architecture and calling convention — verify them for your target rather than copying blindly. Repeat with mutable-container options and with one malformed input. Keep inputs ordinary and benign.</p></article>
+</main>
+
+<section class="tablewrap"><div class="section-no">Feature · Prediction vs. observed</div><h2 style="font-size:38px;margin:6px 0">The correction column</h2><p>Fill the left column before execution. Fill the right only from evidence.</p>
+<table><thead><tr><th>Question</th><th>Prediction (before)</th><th>Observed (evidence)</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Top-level object class</td><td><input class="pred" placeholder="I predict…"></td><td><input class="obs" placeholder="LLDB showed…"></td><td><select class="verdict"><option value="">Choose</option><option>Confirmed</option><option>Refuted</option><option>Still unclear</option></select></td></tr>
+<tr><td>Number / boolean / null representation</td><td><input class="pred" placeholder="I predict…"></td><td><input class="obs" placeholder="LLDB showed…"></td><td><select class="verdict"><option value="">Choose</option><option>Confirmed</option><option>Refuted</option><option>Still unclear</option></select></td></tr>
+<tr><td>Effect of mutable-container option</td><td><input class="pred" placeholder="I predict…"></td><td><input class="obs" placeholder="LLDB showed…"></td><td><select class="verdict"><option value="">Choose</option><option>Confirmed</option><option>Refuted</option><option>Still unclear</option></select></td></tr>
+<tr><td>Malformed-input behaviour</td><td><input class="pred" placeholder="I predict…"></td><td><input class="obs" placeholder="LLDB showed…"></td><td><select class="verdict"><option value="">Choose</option><option>Confirmed</option><option>Refuted</option><option>Still unclear</option></select></td></tr>
+</tbody></table></section>
+
+<section class="submit"><form id="form"><div class="section-no">04 · Submit</div><h2 style="font-size:34px;margin:6px 0">File your report</h2>
+<label>Static evidence — symbols &amp; one call hop<textarea required minlength="30" placeholder="Binary, architecture, symbols found, where the call goes…"></textarea></label>
+<label>Dynamic evidence — commands &amp; observations<textarea required minlength="30" placeholder="Breakpoint hit, object graph inspected, options compared…"></textarea></label>
+<label>What surprised you?<textarea required minlength="15" placeholder="The prediction that changed…"></textarea></label>
+<label>Confidence<select required><option value="">Choose</option><option>Observed in LLDB</option><option>Derived statically</option><option>Still a guess</option></select></label>
+<button type="submit">Run demo grading</button><p class="small">Demo grading only: checks completeness of the form and table. It stores no answers and is not the real grade. Pass mark for the real exercise: 70.</p></form>
+<div><div class="section-no">Demo result</div><h2 style="font-size:34px;margin:6px 0">Editor's pencil</h2><div class="result" id="result">Complete the prediction table and report, then run demo grading. A refuted prediction with good evidence scores better here than a lucky guess with none.</div><div class="meter"><i id="bar"></i></div><p class="small" id="score">Demo score: —</p></div></section>
+
+<footer><span>The Daily Reverse · V10</span><span>Concept — values unverified</span><a href="../../">Back to all exercises ↑</a></footer>
+</div><script>
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+const preds=[...document.querySelectorAll('.pred')].filter(x=>x.value.trim().length>2).length;
+const obs=[...document.querySelectorAll('.obs')].filter(x=>x.value.trim().length>2).length;
+const verdicts=[...document.querySelectorAll('.verdict')].filter(x=>x.value).length;
+const fields=[...e.target.querySelectorAll('textarea,select')].filter(x=>x.value.trim().length>=15).length;
+let score=Math.round((preds/4)*25+(obs/4)*35+(verdicts/4)*15+(fields/4)*25);
+document.getElementById('bar').style.width=score+'%';
+document.getElementById('score').textContent='Demo score: '+score+' / 100 · Predictions '+preds+'/4 · Observations '+obs+'/4 · Verdicts '+verdicts+'/4';
+document.getElementById('result').innerHTML=(score>=70?'<strong>Demo pass range.</strong>':'<strong>Demo: keep reporting.</strong>')+' This checks completeness only — no answers are embedded in this page, and the real grade judges your evidence. '+(obs<4?'Fill every observed cell from LLDB evidence.':'Every row has an observation; now make sure each names the command that produced it.');
+});
+</script></body></html>
