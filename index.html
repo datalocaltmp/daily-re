@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Reverse Engineering</title>
+<style>
+:root{--bg:#0b0e13;--panel:#12161f;--line:#232a38;--text:#e6eaf2;--muted:#8b94a7;--accent:#7ee787;--bad:#ff7b72;--link:#79c0ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 8px}h3{font-size:15px;margin:20px 0 6px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 20px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:1px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:99px;font-size:12px}
+.done{color:var(--accent);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+label{display:block;margin:12px 0 4px;font-size:14px}
+input[type=text]{width:100%;background:#0d1117;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:9px 11px;font:14px ui-monospace,Menlo,monospace}
+input.ok{border-color:var(--accent)}input.no{border-color:var(--bad)}
+.pts{color:var(--muted);font-size:12px}
+button{background:var(--accent);color:#08130b;border:0;border-radius:6px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer;margin-top:18px}
+#verdict{font-size:17px;font-weight:700;margin-top:16px}
+.pass{color:var(--accent)}.fail{color:var(--bad)}
+code{font-family:ui-monospace,Menlo,monospace;background:#0d1117;padding:1px 5px;border-radius:4px}
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Daily Reverse Engineering</h1>
+<p class="sub">One macOS framework a day. Static analysis first, then LLDB. Submit your observed values and get graded on the spot. Junior-friendly, 30–60 minutes, benign harnesses only.</p>
+<div id="app">Loading…</div>
+<footer>Verified on the latest macOS available to the author; each exercise lists its verified version. Answers are checked against hashes in your browser — nothing is sent anywhere. Progress is stored locally. Grading is honor-system: the point is the evidence, not the score.</footer>
+</main>
+<script>
+const app=document.getElementById('app');
+let DATA=null;
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/_/g,' ').replace(/-/g,' ');
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function checkField(f,val){
+  const n=norm(val); if(!n) return false;
+  for(const v of [n,n.replace('0x',''),n.replace(/ /g,'')]){
+    if(f.hashes.includes(await sha(DATA.salt+':'+v))) return true;
+  } return false;
+}
+function progress(){try{return JSON.parse(localStorage.getItem('daily-re-progress')||'{}')}catch(e){return{}}}
+function renderList(){
+  const p=progress(); const ex=[...DATA.exercises].reverse();
+  app.innerHTML='<table><tr><th>Day</th><th>Framework</th><th>Exercise</th><th>Time</th><th>Status</th></tr>'+
+   ex.map((e,i)=>`<tr><td>${String(e.day).padStart(3,'0')}${i===0?' <span class="badge">latest</span>':''}</td><td>${e.framework}</td><td><a href="#day-${e.day}">${e.title}</a><br><span class="pts">${e.theme} · ${e.date}</span></td><td>${e.minutes} min</td><td>${p[e.day]?`<span class="done">${p[e.day]} / 100 ✓</span>`:'—'}</td></tr>`).join('')+'</table>';
+}
+function fieldHtml(f){return `<label>${f.label} <span class="pts">(${f.points} pts)</span></label><input type="text" id="f-${f.id}" autocomplete="off" spellcheck="false">`}
+function renderDay(day){
+  const e=DATA.exercises.find(x=>x.day===day); if(!e){renderList();return}
+  app.innerHTML=`<p><a href="#">← All exercises</a></p>
+  <h2>Day ${String(e.day).padStart(3,'0')} — ${e.framework}: ${e.title}</h2>
+  <p class="sub">${e.date} · ${e.minutes} min · ${e.difficulty} · verified on ${e.macos}</p>
+  <div class="card"><strong>Mission.</strong> ${e.mission}<br><br>
+  Full sheet with harness code and build commands: <a href="${e.sheet}">day-${String(e.day).padStart(3,'0')} sheet</a>.
+  Predict before you run. Then do the static section in Binary Ninja, Ghidra, or IDA, and the dynamic section in LLDB.</div>
+  <h3>Section 1 — Static analysis</h3>${e.static.map(fieldHtml).join('')}
+  <h3>Section 2 — Dynamic analysis (LLDB)</h3>${e.dynamic.map(fieldHtml).join('')}
+  <button id="grade">Submit &amp; grade</button>
+  <div id="verdict"></div>`;
+  document.getElementById('grade').onclick=async()=>{
+    let score=0,total=0;
+    for(const f of [...e.static,...e.dynamic]){
+      total+=f.points;
+      const input=document.getElementById('f-'+f.id);
+      const ok=await checkField(f,input.value);
+      input.className=ok?'ok':'no';
+      if(ok)score+=f.points;
+    }
+    const scaled=Math.round(score/total*100);
+    const v=document.getElementById('verdict');
+    if(scaled>=70){
+      v.innerHTML=`<span class="pass">✓ Passed — ${scaled} / 100.</span> Evidence checks out.`;
+      const p=progress(); if(!p[e.day]||scaled>p[e.day]){p[e.day]=scaled;localStorage.setItem('daily-re-progress',JSON.stringify(p))}
+    }else{
+      v.innerHTML=`<span class="fail">Not yet — ${scaled} / 100 (pass is 70).</span> Red fields are wrong or empty. Re-check your LLDB values and try again; answers are not revealed.`;
+    }
+  };
+}
+function route(){
+  const m=location.hash.match(/day-(\d+)/);
+  if(m)renderDay(parseInt(m[1]));else renderList();
+}
+fetch('exercises.json').then(r=>r.json()).then(d=>{DATA=d;route()});
+addEventListener('hashchange',route);
+</script>
+</body>
+</html>

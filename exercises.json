@@ -1,0 +1,565 @@
+{
+ "salt": "daily-re-v1",
+ "exercises": [
+  {
+   "day": 1,
+   "date": "2026-12-22",
+   "framework": "CoreFoundation",
+   "title": "What does length actually mean?",
+   "theme": "CFString length units",
+   "minutes": "30-45",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-001-corefoundation-cfstring-length.md",
+   "mission": "Determine, from evidence, what unit CoreFoundation string length counts in. Predict first, then prove it static and dynamic.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function main calls to get the length",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "86b8432471be596f72bc7a1bc5b7eb25af00ead8ad52f17a77762e8cf110463e"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "a45c2afb57b82bd352d04445401f742642120b0cf7175addc441439ab5ee4146",
+      "bb9ebe48f69468433eb91925aab49c93b9401f46a5a08ab2f22015a7eef51588"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "arm64 first-argument / return register",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "54e7393f338b9eb2883cc24d5e321a6d9aa000b41a0f4dec7ba73b1ffa84130a"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: return x0 for hello",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "e4dee42a99fc241426d5297c65e8a93701c856e1152d280133c39d8cdfb01cc3"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: return x0 for caf\u00e9",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "c7c1493bf006380dc9789e3ba64fc7daf0eaa38d693481134b54230f043c5414"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: return x0 for bear+strawberry emoji",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "c7c1493bf006380dc9789e3ba64fc7daf0eaa38d693481134b54230f043c5414"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "Unit counted (bytes / code points / UTF-16 code units / graphemes)",
+     "points": 25,
+     "hint": "",
+     "hashes": [
+      "858da4c2a239508937944dd03f97bb8423c9a29b44248ff469ae1a4137e11961",
+      "b56e65d1285f5ceb0e11541b3920684acac547db274952d04faa31fcc0ed5f96",
+      "c53ec0bf6a4fc3c781968128aa7fae469ea2f2c117930d680aa222397305a082"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "Bug class if you allocate cf_length bytes for UTF-8 output",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "019b49c544da8413245fe1a5ecb3f94c6a3d8ae33b40b8e51a23970e922e8174",
+      "18339d451b74993a18d57ed5235f567239ad79877df59d9352a22d8224484fa8",
+      "301f4321209d42488f8b605a46b2bfb597951b4fe0a4191c2959b98fd3ae6700",
+      "32e40cd578e6aacdf616ce92ed57d2a137ee3c35dd13e45d04e5a5a06a3ddfe4",
+      "bba1ea8ae9bcc107aeb171c1707e35a2bb7b6177a696bf0efbbbb233b5e9c5fa",
+      "eef36e9fe9993a586ebefb7f976a68eedcb599eb8298c1d4a9fe0cba3b2f2b7e"
+     ]
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "date": "2026-12-23",
+   "framework": "libcompression",
+   "title": "64 bytes in, how many out?",
+   "theme": "compression_encode_buffer",
+   "minutes": "30-45",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-002-libcompression-encode-buffer.md",
+   "mission": "Compress 64 identical bytes and determine the encoded size, the argument registers, and the algorithm constant.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Encode function called by main",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "120c09e0942419c5e1b3d1d0dc43fba8f1532a9d2224a1f4223fea086779472e",
+      "1f8f31d61ca9be46b079a02b939975f8d314e4561856929d5e87895a2bdad409"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Library that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "ce7fa0aaa4d3810ad00bfa44a3a207c9be950fb39cb3d4e3322c8b9b6846e7c6",
+      "eb40bd1a7e31012d9aab2053398187dc1d2891cd667e1edef88ca1c3dcafb3cc"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Algorithm constant name",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "2133e61e024ce27c5aa215be6990c2ad551a0fd91288433e44166eedd34e0557",
+      "35b14149b5362ea0e6f96da65db189156df501d6ad0cb79604aea66490b983ef",
+      "b6e8896d1dd888dc5c7ef5817affb3a2c99593f48030695d8350515e83a8ae68"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: return x0, encoded size in bytes",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "ab93dfcdabf1b2f63bc22121ddc5461a80f544b9b8382c417c5812e35d5d7c87"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: x1 at entry, destination capacity (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "53fbc86b882feaedf7fe48047f3796f748e5dcfdbffe5542c0cdd941c6ec742f",
+      "61e4612965e135b1bb2243d4802cbf81aaa848c0af2b6f037e9d9b6978bd0f46",
+      "ca65166d52e11e6bcf8065be30e24b17f07b05a8edacba3770793884a9218108"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: x3 at entry, source size",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "3920230451d57a8f8f49391d10de4993d9eee2e4482c34f65f593b8808803924",
+      "401f718e5ea134f85de6f44db398caac119ea184157c9f4bf7e0866f98f4cd60",
+      "d1bd22c06629b621b70f0c571c649a784182e715571bda24a4c4cdf9f18f1d8b"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "LLDB: w5 at entry, algorithm value (hex or decimal)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "2febb1cf8d797d70ebc5e25f50ae872922bda21e9db23c26b5bf14a84cf08941",
+      "706e2cf52b9f39658f3619d88fe0453ef72ebd4b00191dfb338897f81a367a69",
+      "e8940abff56a67c1059371c601beb7778d1214a99a44f8c1bdc3430593cc5ece"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "Security term for tiny input expanding huge on decode",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "4b404184ee991514fccbf681741f42dc9124ecde72e50dd4ffae18d692a9d6f3",
+      "51c409bf1271e9b4a8a7bf129b40791ced27fc53a94f1102d7fd23f62396ceb8",
+      "53b9f3fb5f59b2d0d4896014628e66c0edbe5eb83ad60f37265b5fb1f56d503e",
+      "7e175a30083d87da3f7b87c1b43a991aec01a1b701ce820a52bcd6b74777ef57"
+     ]
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "date": "2026-12-24",
+   "framework": "Security",
+   "title": "Where do random bytes come from?",
+   "theme": "SecRandomCopyBytes",
+   "minutes": "30-45",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-003-security-secrandom.md",
+   "mission": "Determine how SecRandomCopyBytes is called, what kSecRandomDefault actually is, and what success looks like in registers.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Random function called by main",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "2ad4b124640f20478132b4099549a9d09056ccb546597f106ec84c6f6aa2bf27"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "9d7a1127baf64167394be7eab1ef45a73085d9390113c48b113935231589b71a",
+      "b3f330f4a763f5951b127eb1e39a1015a07fb6429de548f56747e96df673038d"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Success status constant name",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "089a8b6d7a9bada6449c3c5ccec36fc96a66bd9cfb3e21599ff5cdc1f12171f0"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: x0 at entry, value of kSecRandomDefault",
+     "points": 20,
+     "hint": "",
+     "hashes": [
+      "1b7319a3de8112fbd72eba1dd8ee3cdf06c768067e2bcc0fe3e8fec803ad253e",
+      "69f56999c0ab6be4987e2a3297d7c85429ad3c4b28e8fff7e34a5a6f0eff9ca5",
+      "b65ba5e8a8d167b883adb4bda6b6e1666ebf11dce15ef7c6523d8e6d29118553"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: x1 at entry, byte count requested",
+     "points": 20,
+     "hint": "",
+     "hashes": [
+      "55a36e4cb1270b85ed01ff389401851f8794e18b56eef342a8c3dc1a6b94f19a",
+      "7a285e804db8feea820bf541ab8a790609428fcef538a3418a4a2c165f85f252",
+      "dfb964f9f293736b7e51f6b4fb1e47faaceab08fb2c26379722cf36cc2c6f067"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: return x0 on success",
+     "points": 20,
+     "hint": "",
+     "hashes": [
+      "1b7319a3de8112fbd72eba1dd8ee3cdf06c768067e2bcc0fe3e8fec803ad253e"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "Do two calls return the same bytes? yes/no",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "aa24f3fb54b4ae15f92ad13841defd64370f44cc664af33419faacc8ca18985b"
+     ]
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "date": "2026-12-25",
+   "framework": "Network",
+   "title": "What is an endpoint, really?",
+   "theme": "nw_endpoint",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-004-network-nw-endpoint.md",
+   "mission": "Determine how a hostname+port pair is represented and read back, and whether creating an endpoint connects.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that creates the endpoint",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "5825447982d216ac3218b0a2f26c24591293f1a5f3d1b13d1543c8dcd9e2587c",
+      "c424a461203c38befdc0a140aa36fed92d6636138772f47c16bd640e3131b558"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "209307b50b143ca3fddf92672ea60ad1526496af967b86349c9de29fb29bd0e3",
+      "937f7841e692f025c25f82f49f0fb189eaa8eeee8b2ff3c1c497ae7a98dafdaa"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Function that reads the port back",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "65352fc013a74066c10f4a8895dc61b2c941fe77e00c27c1aa8ff09b6ca2df37",
+      "c2ec94d5abe697cb3a49a40c7630eb2323d814c6e0b21268b9a3da8cbd2121c8"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: return x0 from nw_endpoint_get_port (decimal or hex)",
+     "points": 20,
+     "hint": "",
+     "hashes": [
+      "0d0736f613749d4f044aaff465f6fa6315be91a7f159f32d1ede28adb102655d",
+      "63b5e1ec7bd72c58ca2131e1a4f31b1fac1cac24f7600cc363e692a6b60e2635",
+      "b1dd2613863c818ca8dd539f8a3caea5508a95acf0e387cc438d3465c7f234c9"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "Printed type value",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "5052981568016efd89d08d945466c96d4d0d1a2d20e7d1903b71a0bad94355d4"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "Type 2 enum meaning",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "bb6807a30e5d01ca51b709d8c604c863fdf0bf21939c217c570afe3d5a6811f9",
+      "e2220efa6fdac26bb37bbc45623f364dd21f6277ff88bb09f0341d376af30139",
+      "fa230fe4f0883b824c47400175864e6033feea07e8139b0bda830ec1dfa130d4"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "Does creating the endpoint open a connection? yes/no",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "aa24f3fb54b4ae15f92ad13841defd64370f44cc664af33419faacc8ca18985b"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "Hostname printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "5ae48c1bad80870ada2b7dc25db48a57c699e0f709db890229abf3e837e980cb"
+     ]
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "date": "2026-12-26",
+   "framework": "CoreGraphics / ImageIO",
+   "title": "Who reads the PNG header?",
+   "theme": "CGImageSource",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-005-coregraphics-image-source.md",
+   "mission": "Feed a 1x1 PNG to CGImageSource and determine count, type, dimensions, and which framework actually does the work.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that returns image count",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "52126e5c9dd051e2d61c5c8529f1815c59cc21df65b81b98b4f09c36dde19bdc"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that actually provides the CGImageSource symbols",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "9b64cf21cb727f193f8a7fb435702596cea361f95f0778d9590912599f154c36",
+      "f7d737b4e6e64881dabc22f3e4a7e6ba10ed226bf12a4e92d2918e0cb38c25fb"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: return x0 from CGImageSourceGetCount",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "Type identifier printed",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "6997fc0534fd1df581e27ba1fee276f58f28d51fdb7926d229c505a41558ed91"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "Width printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "Height printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "Security term for tiny file claiming huge dimensions",
+     "points": 20,
+     "hint": "",
+     "hashes": [
+      "08e59814e1b86000bbb8f5962f0dddbf902ca2845b4fa2dec9295952b1d2c6d8",
+      "4a635d17da61cc284b35d1a2aebf1346b6a009ede0a9f07a7e720a2350f94318",
+      "53b9f3fb5f59b2d0d4896014628e66c0edbe5eb83ad60f37265b5fb1f56d503e",
+      "7e175a30083d87da3f7b87c1b43a991aec01a1b701ce820a52bcd6b74777ef57",
+      "b8ecd22e0bcc811e8b04ed3d47d6d57f028a4445f9aa5d7d8ed917bd9eeabef4",
+      "bf16a3030aff95d29f48522570306537e6d927576cdd2da81e0e25207c02d5c8"
+     ]
+    }
+   ]
+  },
+  {
+   "day": 6,
+   "date": "2026-12-27",
+   "framework": "libxml2",
+   "title": "Parse it, but do not phone home",
+   "theme": "xmlReadMemory",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-006-libxml2-parse-memory.md",
+   "mission": "Parse XML from memory and determine the option flags, root element, and why NONET matters.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Parse function called by main",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "69e5a0a10670bdaefbedd63b95031510ca63a62c98feaeb910752aa0c64988c3"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Library that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "27fd40ba3d1b2f866c7cb3b40918c1279f5d39d15de18b62703c45097f9e3fe8",
+      "cff00d0ce15ba22728a1242e6d4967dfb4dc51ed629f60400cce60be3e3599ae"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Option constant that blocks network access",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "171f8ffe3d97bd027c8f3362951b8368f7f0c4cba502702998fd66671b6f0312",
+      "6d57977e65011cebb74678e85fb5fcc843b5279fa8b5e2e128cc0f359c22c79e",
+      "d086b62955fa7b3afb85a60a3372b2bc5cb8e5ef4c1658271d3ffe124b2d7d54"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: x1 at entry, input length in bytes (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "4249d87895b1cb12551be5cba21b5a20bae84765bb4d2cbb0918f7586bec78d4",
+      "4a3796ec3725c3a553f7b8b354d3860addc206d6bc57a7b456e9d3859f1234b6",
+      "a898bbbf69e60bc342b3295eda059fc57cc1babafa4f240dcd4934c92e9906f4"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: w4 at entry, options value (hex or decimal)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "5af45b3f4a9f76d314c01d3b785f734c3b1bd96d6db4665796ed27b6b6c11f83",
+      "6a1f09a33bf202cf56bfa6a0d4a594c352243d5528ae8a8fe6cf8cf22aed9c51",
+      "f7fbd13d83c8116d8d7931bb5b508f07f0b843832c0868cbb90f2a15b47980d3"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "Root element name",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "9350053b2f7440e612c729b4da8c6ed689f1ab78bedbee069f05da73ce818704"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "Element children of root",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "5052981568016efd89d08d945466c96d4d0d1a2d20e7d1903b71a0bad94355d4"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "Attack class NONET defends against (acronym)",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "4c9a8c6c1440297ed1a2b35232359e724f4acaf4c160c5901e71722b26238759",
+      "677a897a5842d1ded19a5d64efc51f8a2a7ae12b5e7aa7995acccf0470b281b8",
+      "7675ba3a7512dddc1f03c4f1262f07d4809f8686bfdfa5ab8bea35947fe2a57d",
+      "c8a8360f417fec5b554dbda799a5569cf52887ae83a0a6470eed1aeb8ec56d1f",
+      "d2d317a9ff6a96480276302011655d7a738ac7a6526fcef03283f93822ef0df4"
+     ]
+    }
+   ]
+  }
+ ]
+}
