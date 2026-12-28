@@ -560,6 +560,117 @@
      ]
     }
    ]
+  },
+  {
+   "day": 7,
+   "date": "2026-12-28",
+   "framework": "SQLite",
+   "title": "Prepare, step, read a row",
+   "theme": "sqlite3_prepare_v2 / sqlite3_step",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-007-sqlite-prepare-step.md",
+   "mission": "Compile a SELECT into a prepared statement and determine the length argument, the step return codes, and how rows cross the API boundary.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that compiles SQL text into a statement",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "f6f8bce936948f9dc96c3f540e79d0d77d8a9eab209a6a76a9f32a8c21467050",
+      "f700beed3815bbfa0fa908be45d29077e76cbe0bf81b94adaf49d4e0ac41652f"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Library that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "3450217b35c9d74a8ee6b139522a122781502665dc12620e6aff17fd81146306",
+      "eb274f7f19aa1620b54931d3c906e965e16e19f4547fab86cad6c9f89be58fcc",
+      "f2379a936ecf404fa2d96aff555036d6faa1e57ccbb89dcc24ca7c594c1b7923"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Constant meaning a row is ready",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "0102aa9659fabb91e844914cb05cb426b6a461fc17bc98590e028e92733c5e09",
+      "8470b17e1e4ea814fc9792890e5d1d12e50bd3331292310616eac23870182409"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: w2 at sqlite3_prepare_v2 entry, length argument (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "22e4a0dbb603061f24d0befb22f3a160b7cb48f82b09561f6f58a8e4fab5c320",
+      "3c67dd8074efb5b10e82bf2015e74e03ea23296f9d44474b7bc05d3b3292b205",
+      "7366422b1392d4929f518b1214a71effe2304bd8e9a5b4907e78be78109e8873",
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4",
+      "adc4cfcf4d372fc5e0ab5aff4af84b50a70cf1d867287621c475d2318793919e"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: w0 return from first sqlite3_step (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "401f718e5ea134f85de6f44db398caac119ea184157c9f4bf7e0866f98f4cd60",
+      "61e4612965e135b1bb2243d4802cbf81aaa848c0af2b6f037e9d9b6978bd0f46",
+      "b63ba2a2980c40dcab7a7f0cc315984bc14e4da9cd74d8b7077e9d8a26790456"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: w0 return from final sqlite3_step (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "049f7a2f7f4149b28a9f7488261a710b3fc125d12c3e5d50e057bb78413e8ac6",
+      "895025b720a8a854fa63f04d392fe1b494c4abb1a716e01f2dd3b56a1296c1e3",
+      "f5dd1b3719f6d15b27196e36afaf8a8ad3be98a1803a252320fb3437945f690e"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "Rows printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "5052981568016efd89d08d945466c96d4d0d1a2d20e7d1903b71a0bad94355d4"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "title_bytes printed for the first row",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "e4dee42a99fc241426d5297c65e8a93701c856e1152d280133c39d8cdfb01cc3"
+     ]
+    },
+    {
+     "id": "d6",
+     "label": "Attack class if SQL is built by concatenating user input",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "2f339900366a33f3169a170554dfaad7017fd5c8d5290eb97cf76541073d0950",
+      "abd8381096d54f814ead06003b3e73195d07c88a759c57d7793e307daa727595",
+      "fcb62d04a782af1ad16906c6aa4b6d51ac0ef48f37e1bf12e9aa61aefe9bfe2a"
+     ]
+    }
+   ]
   }
  ]
 }
