@@ -671,6 +671,108 @@
      ]
     }
    ]
+  },
+  {
+   "day": 8,
+   "date": "2026-12-29",
+   "framework": "ImageIO",
+   "title": "Shrink it before you decode it?",
+   "theme": "CGImageSourceCreateThumbnailAtIndex",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-008-imageio-thumbnail.md",
+   "mission": "Thumbnail a PNG through an options dictionary and determine the index argument, the output size, and which framework owns each half.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that creates the thumbnail",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8a4b822a9aecb3d57f7457a99eab15d4936b16526634751dc3473517b56bc53b"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "9b64cf21cb727f193f8a7fb435702596cea361f95f0778d9590912599f154c36",
+      "f7d737b4e6e64881dabc22f3e4a7e6ba10ed226bf12a4e92d2918e0cb38c25fb"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Option key that limits thumbnail size",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "f91f12d48c02d96553bc9e4ff12c81d8bc6aad693bdcf585c38efe4945c9b709"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: x1 at thumbnail entry, image index",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "1b7319a3de8112fbd72eba1dd8ee3cdf06c768067e2bcc0fe3e8fec803ad253e"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: return x0 from CGImageGetWidth",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "c7c1493bf006380dc9789e3ba64fc7daf0eaa38d693481134b54230f043c5414"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "Thumbnail height printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "c7c1493bf006380dc9789e3ba64fc7daf0eaa38d693481134b54230f043c5414"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "bits_per_pixel printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "904fd13d9e05de30c35a3f3fd6b2a59497dbe74a4d6b879334aad5735f61ad7f"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "Source image width in pixels (PNG IHDR)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "55a36e4cb1270b85ed01ff389401851f8794e18b56eef342a8c3dc1a6b94f19a",
+      "7a285e804db8feea820bf541ab8a790609428fcef538a3418a4a2c165f85f252",
+      "dfb964f9f293736b7e51f6b4fb1e47faaceab08fb2c26379722cf36cc2c6f067"
+     ]
+    },
+    {
+     "id": "d6",
+     "label": "Who must release the thumbnail: caller or callee?",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "9834344d8a9a0ab5d327cf732bd173391ad5d596dbdeb3bc1bbee3f2937f290a",
+      "cb8f840430f3a48851a441ef6fd6c3debff423636f23241c31649c1a3263b4f1",
+      "f174a58aaa79becb7ed27dd9fc7097bc498aaa0f2ea75c721c02ebfe8e57af44"
+     ]
+    }
+   ]
   }
  ]
 }
