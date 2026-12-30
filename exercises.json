@@ -773,6 +773,119 @@
      ]
     }
    ]
+  },
+  {
+   "day": 9,
+   "date": "2026-12-30",
+   "framework": "CoreAudio / AudioToolbox",
+   "title": "A WAV with no file",
+   "theme": "AudioFileOpenWithCallbacks",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-009-coreaudio-audiofile-wav.md",
+   "mission": "Open an in-memory WAV through callbacks and determine the FourCC hint and property registers, the format description, and the packet count.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that opens the in-memory WAV",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8fd6ef80778ef67e5021da2e2d283cf6e0f7be23f85412f2db97fb9c3d23f232"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that provides it",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "b38f0d16e7ad97fb619f65e1745649fff0cb21e47254d157c0d153b5363138f7",
+      "e8fdb1e09af04b1a5fbde65793250d478bdb96c45c023c3edbb8bf0075de4823"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Property constant that asks for the format description",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "8dc4d61beb255e3070aba9c557e815413a7901b30ab083899d1c76732b7a8256"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: w5 at open entry, file-type hint (hex or FourCC)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "06219f86c2f59b775c8ec6d033d9702fcd62c2d228666aa59883d9d5981e85c5",
+      "47abf093450e1200bdaaba7cf55036e4758bc73bbf51ffb1b82b0f35603801a3",
+      "6ddf92d442bd261c87f31e3ee4f856d306c7f8af488f6e9ac6d269f519d88aaa"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: w0 return from the open call",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "1b7319a3de8112fbd72eba1dd8ee3cdf06c768067e2bcc0fe3e8fec803ad253e"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: w1 at first AudioFileGetProperty entry (hex or FourCC)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "7eeb751a24881598583275fc02a6b6baf0f73faadf098d27f4f4c5e9f9cba554",
+      "98130106e753c299c80fa53e8afce49a49b0fdb6e37ad823cbb3afa20f8543a1",
+      "ad40aafb056dee2e93946fb03351ed7e682901efb5694445341ed6486ceab956"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "sample_rate printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "e9a369dc64f8e2bb2fc31bff36cf44a1c7079eec510cfa6e63cb9c296b9d1b61"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "packet_count printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "f7fbd13d83c8116d8d7931bb5b508f07f0b843832c0868cbb90f2a15b47980d3"
+     ]
+    },
+    {
+     "id": "d6",
+     "label": "bits_per_channel printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "dfb964f9f293736b7e51f6b4fb1e47faaceab08fb2c26379722cf36cc2c6f067"
+     ]
+    },
+    {
+     "id": "d7",
+     "label": "Bug class if packet_count * bytes_per_packet is allocated unchecked",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "41b7f301b1778a6355e60a6318c1390d48f8d376bc1608daa0cb492a932e5bb2",
+      "a117c4ed7f3b5d992712a05564d51466fe02d926bfc0ddd2e89d430b435a3e3d",
+      "bde725407a3b7413b381bb24c04ed758eb06bd6092475cc898d979c44c038cf7"
+     ]
+    }
+   ]
   }
  ]
 }
