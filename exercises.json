@@ -886,6 +886,114 @@
      ]
     }
    ]
+  },
+  {
+   "day": 10,
+   "date": "2026-12-31",
+   "framework": "CoreText",
+   "title": "Characters in, glyphs out",
+   "theme": "CTFont / CTLine glyph count",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-010-coretext-ctline-glyphs.md",
+   "mission": "Create a font and a shaped line and determine which registers carry the size and matrix, the units-per-em, and the glyph and run counts.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that creates the line from the attributed string",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8dff49b0eb04b2f37caab7efbda3e2486435875751e07e1b055f3816436d14bd"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that provides the CT symbols",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "2d64fd9e96ac7ae7ddb878d4fb0e263e63a024490034354e057c645cc8882111",
+      "879861bf29b7d3690f5a58753d8aa3b0fc9d94386c3c3478021e07b4dfe00447"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Attribute key that attaches the font to the string",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "75c26256d7b57ccc9f86c72f02fa12b0e2bc03f777e85c6272ba9ac6a1e6432e"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: d0 at CTFontCreateWithName entry, point size",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "6e5c90ff843d74ee424abea99563232664801ac835e07c385822a641ed3ea9d8",
+      "87dcbc8a19ea173a995d60ba5aa098f6164614fdf5a339c8981eb099f3edad33"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: x1 at CTFontCreateWithName entry, matrix argument",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "1b7319a3de8112fbd72eba1dd8ee3cdf06c768067e2bcc0fe3e8fec803ad253e",
+      "69f56999c0ab6be4987e2a3297d7c85429ad3c4b28e8fff7e34a5a6f0eff9ca5",
+      "b65ba5e8a8d167b883adb4bda6b6e1666ebf11dce15ef7c6523d8e6d29118553"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: return x0 from CTFontGetUnitsPerEm (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "5af45b3f4a9f76d314c01d3b785f734c3b1bd96d6db4665796ed27b6b6c11f83",
+      "6a1f09a33bf202cf56bfa6a0d4a594c352243d5528ae8a8fe6cf8cf22aed9c51",
+      "f7fbd13d83c8116d8d7931bb5b508f07f0b843832c0868cbb90f2a15b47980d3"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "LLDB: return x0 from CTLineGetGlyphCount",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "e4dee42a99fc241426d5297c65e8a93701c856e1152d280133c39d8cdfb01cc3"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "run_count printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4"
+     ]
+    },
+    {
+     "id": "d6",
+     "label": "Attack class: bidi controls making source display in a different order than the compiler reads",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "07c31f35f3ad1e3320f7131e0943b723b311a20ff7505a0860f226cf3d359e6f",
+      "2dce11fb50559899744c4d2232a4698c9570ff73386ad13e24ce3afdefcd9c7c",
+      "53830dd3b04972cea86faec5dd7391be445a26237d4706e05f4cb5fe7734d8f7",
+      "61c5e192508cc9a8cb93d8026ed1f0ad6d633fae137438bada5a4c5359701b7d",
+      "a96376c572e228c61d6730afa4b07e0993a49df815d03fcd8d049a0b0f323c46",
+      "c56e51585856fca08ef81a28f414d474d193fd7182ba3dc2a737a4495f3f7178"
+     ]
+    }
+   ]
   }
  ]
 }
