@@ -994,6 +994,116 @@
      ]
     }
    ]
+  },
+  {
+   "day": 11,
+   "date": "2027-01-01",
+   "framework": "AVFoundation / CoreMedia",
+   "title": "Time is a fraction",
+   "theme": "CMTime value/timescale",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-011-avfoundation-cmtime.md",
+   "mission": "Build a media timestamp as a rational number and determine the argument registers, the indirect struct return, and the comparison result.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that creates a CMTime from value and timescale",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "4686b418ab109af1b48984cb9e58115fe33f95608fd74dd170b015d0ceea8650"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Framework that provides the CMTime symbols",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "4b17e2fa92c7dd87bb6ec8defeb940a5fa5306f7dc46b8e857cf2b06b8a76c63",
+      "ac3b38377c1508b8a2738d7398766a62bf19fa0a21f0e695e761fd10be51c8da"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Flag constant that marks a time as valid",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "8579885eda35e35cf3e8c0bfba90b1b197d3d44f32f6e01a46f3c6f71e6acca5",
+      "fd2b1022948fd68de31faae08d15a0c025660f9cf4283b2a5889e334a05a362e"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: x0 at first CMTimeMake entry, value (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "1dfcbfa517c5c43619c48287ee08232ab8ed963cec6a6c9384e1b1fd7e38965a",
+      "73707cdd211c998acb01f27fe9aaad22b8857989cf676eb9b524c0154011ffba",
+      "8852970da03901c2d0751a25381c19841e0eef8bb69fa4135c3411c5868275b9"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: w1 at first CMTimeMake entry, timescale (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "6385c160d701cb124bf82cdc6d450a20b9c76e4176dfe73bf7851dbab5b2684e",
+      "650839488833dc4b8a129ad67d286f4ea1ac809ff9b57b0494b10e126efb0d2a",
+      "b8ffe512c97a61cb24eb5e34bbf33c92054866d9ae6072356d547d42e0fb7dc4"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: d0 return from CMTimeGetSeconds",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "2735ff79e4c2e79f2eb8e642b95f0ebc07e983f96d31368dc8bed75c811f157e",
+      "51dcca548430cbf4c167accbc6611db196d3b4937791e0943181c1e21d4c335f"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "LLDB: w0 return from CMTimeCompare against 2 seconds (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "22e4a0dbb603061f24d0befb22f3a160b7cb48f82b09561f6f58a8e4fab5c320",
+      "3c67dd8074efb5b10e82bf2015e74e03ea23296f9d44474b7bc05d3b3292b205",
+      "7366422b1392d4929f518b1214a71effe2304bd8e9a5b4907e78be78109e8873",
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4",
+      "adc4cfcf4d372fc5e0ab5aff4af84b50a70cf1d867287621c475d2318793919e"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "flags printed",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4"
+     ]
+    },
+    {
+     "id": "d6",
+     "label": "Bug class if timescale conversion multiplication is unchecked",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "41b7f301b1778a6355e60a6318c1390d48f8d376bc1608daa0cb492a932e5bb2",
+      "a117c4ed7f3b5d992712a05564d51466fe02d926bfc0ddd2e89d430b435a3e3d",
+      "bde725407a3b7413b381bb24c04ed758eb06bd6092475cc898d979c44c038cf7"
+     ]
+    }
+   ]
   }
  ]
 }
