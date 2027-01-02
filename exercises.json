@@ -1104,6 +1104,124 @@
      ]
     }
    ]
+  },
+  {
+   "day": 12,
+   "date": "2027-01-02",
+   "framework": "libarchive",
+   "title": "An archive is a stream of headers",
+   "theme": "archive_read_next_header / ustar in memory",
+   "minutes": "30-60",
+   "difficulty": "Junior",
+   "macos": "macOS 27.2.1 arm64 (verified)",
+   "sheet": "exercises/day-012-libarchive-tar-memory.md",
+   "mission": "Write a one-file ustar archive to memory and read it back, determining the entry size argument, the archive byte count, and the header return codes.",
+   "static": [
+    {
+     "id": "s1",
+     "label": "Function that advances the reader to the next entry",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "7d1c07581d9d98c8af1d49823ed7fa83fa6ca59eb13f6395da5fb7250f38527c",
+      "e655421dc98c08a84da89e70c9d39cfd39681dce6155447e6e6608494ebe4a16"
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Library that provides the archive symbols",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "141d36b09650c38e4fa2d64bc8973e4337c263902962e9a5fa7e932d71f2550f",
+      "7d258ca51a4c1fe60e00afefe34f859c953f4b63dad44bacc0119a2f6e66f2d4",
+      "f4882c2c548a2a7f290b3f85bb795603d40f6eeb0783b320ee70649af0ec736e"
+     ]
+    },
+    {
+     "id": "s3",
+     "label": "Return-code constant meaning no more entries",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "c2744ab173ff8b1c9c1a180b95b7c89f745e5f05b5e7f7fa11f47112a87740ec",
+      "de4fe60fe3705afff1e780cc558fa0c3e4eea3acd2f5e2394576ec53cf3055f8"
+     ]
+    }
+   ],
+   "dynamic": [
+    {
+     "id": "d1",
+     "label": "LLDB: x1 at archive_entry_set_size entry, entry size",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "e4dee42a99fc241426d5297c65e8a93701c856e1152d280133c39d8cdfb01cc3"
+     ]
+    },
+    {
+     "id": "d2",
+     "label": "LLDB: w0 return from archive_write_header",
+     "points": 5,
+     "hint": "",
+     "hashes": [
+      "1b7319a3de8112fbd72eba1dd8ee3cdf06c768067e2bcc0fe3e8fec803ad253e"
+     ]
+    },
+    {
+     "id": "d3",
+     "label": "LLDB: x2 at archive_read_open_memory entry, archive size (decimal or hex)",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "5af45b3f4a9f76d314c01d3b785f734c3b1bd96d6db4665796ed27b6b6c11f83",
+      "6a1f09a33bf202cf56bfa6a0d4a594c352243d5528ae8a8fe6cf8cf22aed9c51",
+      "f7fbd13d83c8116d8d7931bb5b508f07f0b843832c0868cbb90f2a15b47980d3"
+     ]
+    },
+    {
+     "id": "d4",
+     "label": "LLDB: w0 return from first archive_read_next_header",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "1b7319a3de8112fbd72eba1dd8ee3cdf06c768067e2bcc0fe3e8fec803ad253e"
+     ]
+    },
+    {
+     "id": "d5",
+     "label": "filetype printed (octal)",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "0fa66524cddfdf603457701d58f4ad4095873e6396de3f6260e32ebfe186f406",
+      "41f7f336dbc9f554316b61147e6a2b2323beeb3ca3f4f765bda555670547903f"
+     ]
+    },
+    {
+     "id": "d6",
+     "label": "LLDB: w0 return from second archive_read_next_header",
+     "points": 10,
+     "hint": "",
+     "hashes": [
+      "8b071cca80b220b9df4ad5a30a0ccee4f92962c0f5cda048d52f228101d0e9c4"
+     ]
+    },
+    {
+     "id": "d7",
+     "label": "Attack class: crafted entry pathname writing outside the destination directory",
+     "points": 15,
+     "hint": "",
+     "hashes": [
+      "1a532341e6f3c907b0a7596893479e62d04e99527c4544425d68ef325d4fdf87",
+      "3c1375435eb09edc67328a4710429aed184c4b57932ae6dcef9a35c6f6a4f24f",
+      "8e649740880a592b6b0d8a5b7a2d3ac52784fb2f1e117b1306756aa6589e1068",
+      "adc00b140bf7157d4e817a8732fab0caf4f48ef19b974575419ff8d6ff7996e1",
+      "c06377b7e826faf2bec1094e8da42d0330ff2c67d13ce73cc1489246d2114551",
+      "e1fbe50b93da3b9376d07abff883e09db24f1c48e8fdb47e2e9e30ddee546840"
+     ]
+    }
+   ]
   }
  ]
 }
